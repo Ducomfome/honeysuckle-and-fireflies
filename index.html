@@ -931,12 +931,30 @@
     .mixtape-deck.playing .mix-ctrl.play .icon-play { display: none; }
     .mixtape-deck.playing .mix-ctrl.play .icon-pause { display: block; }
 
+    .yt-monitor {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .yt-monitor iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .mix-error {
       display: none;
       text-align: center;
       font-size: 0.78rem;
       color: var(--led);
-      margin: -0.45rem 0 0.85rem;
+      margin: -0.35rem 0 0.85rem;
     }
     .mix-error.show { display: block; }
 
@@ -1645,7 +1663,7 @@
       <div class="mix-progress-row">
         <span class="mix-time" id="mix-cur">0:00</span>
         <input type="range" class="mix-seek" id="mix-seek" min="0" max="100" value="0" aria-label="Progresso da música" />
-        <span class="mix-time" id="mix-dur" style="text-align:right">0:30</span>
+        <span class="mix-time" id="mix-dur" style="text-align:right">3:30</span>
       </div>
 
       <div class="mix-controls">
@@ -1661,12 +1679,16 @@
         </button>
       </div>
 
-      <p class="mix-error" id="mix-error">Não foi possível tocar a prévia agora — clique em ↗ para ouvir completa.</p>
+      <div class="yt-monitor" id="yt-monitor">
+        <div id="yt-player-host"></div>
+      </div>
+
+      <p class="mix-error" id="mix-error">Não foi possível tocar agora — clique em ↗ para ouvir completa.</p>
 
       <audio id="mix-audio" preload="none" playsinline></audio>
 
       <ul class="tracklist" id="tracklist"></ul>
-      <p class="mix-footnote">Prévias oficiais de 30s · clique em ↗ para abrir a faixa inteira</p>
+      <p class="mix-footnote">Faixas completas via YouTube · ↗ abrir no YouTube Music</p>
     </div>
   </section>
 
@@ -2248,16 +2270,16 @@
       document.getElementById('intro-skip-btn').addEventListener('click', () => closeIntro(0));
       document.getElementById('replay-intro-btn').addEventListener('click', reopenIntro);
 
-      /* ---------- Mixtape '96 (áudio real HTML5) ---------- */
+      /* ---------- Mixtape '96 (YouTube completo + fallback prévia .m4a) ---------- */
       const TRACKS = [
-        { num: '01', title: 'Violet',               artist: 'Hole',                   audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7f/b2/1c7fb226-a92f-37b6-1340-2d8e84e6a8c1/mzaf_4245308207088709241.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Hole+Violet' },
-        { num: '02', title: 'Down by the Water',    artist: 'PJ Harvey',              audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/04/2e/ae042e17-8d3d-eb63-bb62-d31085bae82e/mzaf_15941729863414158524.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=PJ+Harvey+Down+by+the+Water' },
-        { num: '03', title: 'Glory Box',            artist: 'Portishead',             audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Portishead+Glory+Box' },
-        { num: '04', title: 'Today',                artist: 'The Smashing Pumpkins',  audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/dd/f7/c2ddf7dd-f8d5-18ee-0ea1-658a7441145b/mzaf_5814503050448650956.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=The+Smashing+Pumpkins+Today' },
-        { num: '05', title: 'Something in the Way', artist: 'Nirvana',                audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Nirvana+Something+in+the+Way' },
-        { num: '06', title: "Ain't You",            artist: 'Kleenex / Liliput',      audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/00/ac/4e/00ac4ed9-395f-6f92-deb5-1adcf99ab818/mzaf_2514770197902099696.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Kleenex+Liliput+Aint+You' },
-        { num: '07', title: 'Waltz #1',             artist: 'Elliott Smith',          audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/1b/27/c01b278d-2647-bd6c-f4c7-1b8a9a94b3ba/mzaf_17346331277540167406.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Elliott+Smith+Waltz+1' },
-        { num: '08', title: 'Pivot & Scrape',       artist: 'Sophie Thatcher',        audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/67/0e/10670e02-2a5d-24c2-2154-7624cf64c2b7/mzaf_11145866784585108055.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Sophie+Thatcher+Pivot+and+Scrape' }
+        { num: '01', title: 'Violet',               artist: 'Hole',                  yt: 'cH_rfGBwamc', dur: 210, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7f/b2/1c7fb226-a92f-37b6-1340-2d8e84e6a8c1/mzaf_4245308207088709241.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=cH_rfGBwamc' },
+        { num: '02', title: 'Down by the Water',    artist: 'PJ Harvey',             yt: 'BtLLzAaNrcE', dur: 195, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/04/2e/ae042e17-8d3d-eb63-bb62-d31085bae82e/mzaf_15941729863414158524.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=BtLLzAaNrcE' },
+        { num: '03', title: 'Glory Box',            artist: 'Portishead',            yt: '4qQyUi4zfDs', dur: 212, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=4qQyUi4zfDs' },
+        { num: '04', title: 'Today',                artist: 'The Smashing Pumpkins', yt: 'xmUZ6nCFNoU', dur: 240, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/dd/f7/c2ddf7dd-f8d5-18ee-0ea1-658a7441145b/mzaf_5814503050448650956.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=xmUZ6nCFNoU' },
+        { num: '05', title: 'Something in the Way', artist: 'Nirvana',               yt: '4VxdufqB9zg', dur: 231, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=4VxdufqB9zg' },
+        { num: '06', title: "Ain't You",            artist: 'Kleenex / Liliput',     yt: 'HqAmC5NZbZg', dur: 182, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/00/ac/4e/00ac4ed9-395f-6f92-deb5-1adcf99ab818/mzaf_2514770197902099696.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=HqAmC5NZbZg' },
+        { num: '07', title: 'Waltz #1',             artist: 'Elliott Smith',         yt: 'nwzMkPfQjRQ', dur: 202, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/1b/27/c01b278d-2647-bd6c-f4c7-1b8a9a94b3ba/mzaf_17346331277540167406.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=nwzMkPfQjRQ' },
+        { num: '08', title: 'Pivot & Scrape',       artist: 'Sophie Thatcher',       yt: 'VHgQp_SCDNQ', dur: 213, audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/67/0e/10670e02-2a5d-24c2-2154-7624cf64c2b7/mzaf_11145866784585108055.plus.aac.p.m4a', ext: 'https://music.youtube.com/watch?v=VHgQp_SCDNQ' }
       ];
 
       const audio = document.getElementById('mix-audio');
@@ -2273,13 +2295,47 @@
       const miniLabel = document.getElementById('mini-label');
       const miniIcon = document.getElementById('mini-icon');
       const mixSection = document.getElementById('mixtape');
+
       let currentIdx = 0;
+      let mode = 'yt';
+      let ytPlayer = null;
+      let ytReady = false;
+      let pendingPlay = false;
+      let isPlayingNow = false;
+      let seeking = false;
+      let ytPoll = null;
+      let fbTimer = null;
 
       function fmtTime(sec) {
         if (!isFinite(sec) || sec < 0) return '0:00';
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return m + ':' + String(s).padStart(2, '0');
+      }
+
+      function showMixError(msg) {
+        mixError.textContent = msg;
+        mixError.classList.add('show');
+      }
+
+      function stopYtPoll() {
+        if (ytPoll) { clearInterval(ytPoll); ytPoll = null; }
+      }
+
+      function startYtPoll() {
+        stopYtPoll();
+        ytPoll = setInterval(() => {
+          if (mode !== 'yt' || !ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+          const dur = ytPlayer.getDuration() || TRACKS[currentIdx].dur || 0;
+          const cur = ytPlayer.getCurrentTime() || 0;
+          if (dur > 0) {
+            mixDur.textContent = fmtTime(dur);
+            if (!seeking) {
+              mixCur.textContent = fmtTime(cur);
+              mixSeek.value = String(Math.max(0, Math.min(100, (cur / dur) * 100)));
+            }
+          }
+        }, 400);
       }
 
       TRACKS.forEach((t, i) => {
@@ -2294,7 +2350,7 @@
               '<span class="track-artist">' + t.artist + '</span>' +
             '</span>' +
           '</button>' +
-          '<a class="track-ext" href="' + t.ext + '" target="_blank" rel="noopener noreferrer" aria-label="Ouvir completa">↗</a>';
+          '<a class="track-ext" href="' + t.ext + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube Music">↗</a>';
         li.querySelector('.track-btn').addEventListener('click', () => loadTrack(i, true));
         tracklistEl.appendChild(li);
       });
@@ -2308,58 +2364,182 @@
       }
 
       function setPlayingUI(isPlaying) {
-        deck.classList.toggle('playing', isPlaying);
-        miniIcon.innerHTML = isPlaying
+        isPlayingNow = !!isPlaying;
+        deck.classList.toggle('playing', isPlayingNow);
+        miniIcon.innerHTML = isPlayingNow
           ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
           : '<path d="M8 5v14l11-7z"/>';
         updateMiniVisibility();
+      }
+
+      function playAudioFallback(idx) {
+        const t = TRACKS[(idx + TRACKS.length) % TRACKS.length];
+        mode = 'audio';
+        stopYtPoll();
+        clearTimeout(fbTimer);
+        audio.src = t.audio;
+        audio.currentTime = 0;
+        mixCur.textContent = '0:00';
+        mixDur.textContent = '0:30';
+        mixSeek.value = 0;
+        showMixError('YouTube indisponível aqui — tocando prévia de 30s (↗ para ouvir completa).');
+        audio.play().catch(() => {
+          setPlayingUI(false);
+          showMixError('Não foi possível tocar agora — clique em ↗ para ouvir no YouTube Music.');
+        });
+      }
+
+      function scheduleYtFallback() {
+        clearTimeout(fbTimer);
+        fbTimer = setTimeout(() => {
+          if (!ytReady) playAudioFallback(currentIdx);
+        }, 3500);
       }
 
       function loadTrack(idx, autoPlay) {
         currentIdx = (idx + TRACKS.length) % TRACKS.length;
         const t = TRACKS[currentIdx];
         mixError.classList.remove('show');
-        audio.src = t.audio;
-        audio.currentTime = 0;
+        clearTimeout(fbTimer);
+        audio.pause();
         mixCur.textContent = '0:00';
+        mixDur.textContent = fmtTime(t.dur);
         mixSeek.value = 0;
         updateTrackUI();
-        if (autoPlay) {
-          audio.play().catch(() => {
+
+        if (ytReady && ytPlayer) {
+          mode = 'yt';
+          if (autoPlay) {
+            ytPlayer.loadVideoById(t.yt);
+          } else {
+            stopYtPoll();
+            ytPlayer.cueVideoById(t.yt);
             setPlayingUI(false);
-            mixError.classList.add('show');
-          });
+          }
+        } else {
+          pendingPlay = !!autoPlay;
+          if (autoPlay) scheduleYtFallback();
         }
       }
 
       function togglePlay() {
-        if (!audio.src) { loadTrack(currentIdx, true); return; }
-        if (audio.paused) {
+        if (ytReady && mode === 'yt' && ytPlayer) {
           mixError.classList.remove('show');
-          audio.play().catch(() => { setPlayingUI(false); mixError.classList.add('show'); });
-        } else {
-          audio.pause();
+          if (isPlayingNow) ytPlayer.pauseVideo();
+          else ytPlayer.playVideo();
+          return;
         }
+        if (mode === 'audio' && audio.src) {
+          if (audio.paused) {
+            audio.play().catch(() => { setPlayingUI(false); showMixError('Não foi possível tocar agora — clique em ↗ para ouvir completa.'); });
+          } else {
+            audio.pause();
+          }
+          return;
+        }
+        pendingPlay = true;
+        scheduleYtFallback();
       }
 
-      audio.addEventListener('play', () => setPlayingUI(true));
-      audio.addEventListener('pause', () => setPlayingUI(false));
-      audio.addEventListener('loadedmetadata', () => { mixDur.textContent = fmtTime(audio.duration); });
+      /* Carrega YouTube IFrame Player API */
+      function initYouTubePlayer() {
+        if (typeof window.YT === 'undefined' || typeof window.YT.Player !== 'function') return;
+        const playerVars = { rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1 };
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          playerVars.origin = window.location.origin;
+        }
+        ytPlayer = new window.YT.Player('yt-player-host', {
+          width: '100%',
+          height: '100%',
+          videoId: TRACKS[0].yt,
+          playerVars: playerVars,
+          events: {
+            onReady: function () {
+              ytReady = true;
+              clearTimeout(fbTimer);
+              if (pendingPlay && mode === 'yt') {
+                pendingPlay = false;
+                ytPlayer.loadVideoById(TRACKS[currentIdx].yt);
+              }
+            },
+            onStateChange: function (e) {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (e.data === window.YT.PlayerState.PLAYING) {
+                clearTimeout(fbTimer);
+                audio.pause();
+                mode = 'yt';
+                mixError.classList.remove('show');
+                setPlayingUI(true);
+                startYtPoll();
+              } else if (e.data === window.YT.PlayerState.PAUSED) {
+                setPlayingUI(false);
+                stopYtPoll();
+              } else if (e.data === window.YT.PlayerState.ENDED) {
+                stopYtPoll();
+                loadTrack(currentIdx + 1, true);
+              }
+            },
+            onError: function () {
+              playAudioFallback(currentIdx);
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = initYouTubePlayer;
+      if (window.YT && window.YT.Player) {
+        initYouTubePlayer();
+      } else if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const ytScript = document.createElement('script');
+        ytScript.src = 'https://www.youtube.com/iframe_api';
+        ytScript.async = true;
+        document.head.appendChild(ytScript);
+      }
+
+      audio.addEventListener('play', () => { if (mode === 'audio') setPlayingUI(true); });
+      audio.addEventListener('pause', () => { if (mode === 'audio') setPlayingUI(false); });
+      audio.addEventListener('loadedmetadata', () => { if (mode === 'audio') mixDur.textContent = fmtTime(audio.duration); });
       audio.addEventListener('timeupdate', () => {
-        if (audio.duration > 0) {
+        if (mode === 'audio' && audio.duration > 0 && !seeking) {
           mixCur.textContent = fmtTime(audio.currentTime);
           mixSeek.value = String((audio.currentTime / audio.duration) * 100);
         }
       });
-      audio.addEventListener('ended', () => loadTrack(currentIdx + 1, true));
-      audio.addEventListener('error', () => { setPlayingUI(false); mixError.classList.add('show'); });
-
-      mixSeek.addEventListener('input', () => {
-        if (audio.duration > 0) audio.currentTime = (Number(mixSeek.value) / 100) * audio.duration;
+      audio.addEventListener('ended', () => {
+        if (mode === 'audio') loadTrack(currentIdx + 1, true);
+      });
+      audio.addEventListener('error', () => {
+        if (mode === 'audio') {
+          setPlayingUI(false);
+          showMixError('Não foi possível tocar agora — clique em ↗ para ouvir no YouTube Music.');
+        }
       });
 
+      function applySeek() {
+        const pct = Number(mixSeek.value) / 100;
+        if (mode === 'yt' && ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+          const dur = ytPlayer.getDuration() || TRACKS[currentIdx].dur || 0;
+          if (dur > 0) {
+            const sec = pct * dur;
+            mixCur.textContent = fmtTime(sec);
+            ytPlayer.seekTo(sec, true);
+          }
+        } else if (mode === 'audio' && audio.duration > 0) {
+          audio.currentTime = pct * audio.duration;
+        }
+      }
+      mixSeek.addEventListener('input', () => {
+        seeking = true;
+        const pct = Number(mixSeek.value) / 100;
+        const dur = (mode === 'yt' && ytReady && ytPlayer && ytPlayer.getDuration)
+          ? (ytPlayer.getDuration() || TRACKS[currentIdx].dur || 0)
+          : (audio.duration || TRACKS[currentIdx].dur || 0);
+        if (dur > 0) mixCur.textContent = fmtTime(pct * dur);
+      });
+      mixSeek.addEventListener('change', () => { applySeek(); seeking = false; });
+
       document.getElementById('mix-play').addEventListener('click', togglePlay);
-      document.getElementById('mix-prev').addEventListener('click', () => loadTrack(currentIdx - 1, !audio.paused));
+      document.getElementById('mix-prev').addEventListener('click', () => loadTrack(currentIdx - 1, isPlayingNow));
       document.getElementById('mix-next').addEventListener('click', () => loadTrack(currentIdx + 1, true));
       document.getElementById('mini-toggle').addEventListener('click', togglePlay);
       document.getElementById('mini-next').addEventListener('click', () => loadTrack(currentIdx + 1, true));
@@ -2368,7 +2548,7 @@
         if (!mixSection) return;
         const rect = mixSection.getBoundingClientRect();
         const offScreen = rect.bottom < 0 || rect.top > window.innerHeight;
-        miniPlayer.classList.toggle('visible', !audio.paused && offScreen && introStage.classList.contains('gone'));
+        miniPlayer.classList.toggle('visible', isPlayingNow && offScreen && introStage.classList.contains('gone'));
       }
 
       /* ---------- Sheets (Atos & Ajustes) ---------- */
