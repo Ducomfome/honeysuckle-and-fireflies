@@ -55,6 +55,11 @@
       --topbar-bg: rgba(8, 15, 11, 0.85);
       --backdrop: rgba(2, 6, 4, 0.72);
       --bm-bg: rgba(234, 179, 8, 0.12);
+      --polaroid-bg: #ebe4d3;
+      --polaroid-ink: #1e211b;
+      --polaroid-muted: #5a5d52;
+      --polaroid-tape: rgba(234, 215, 165, 0.56);
+      --polaroid-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
     [data-theme="vhs"] {
       --bg: #0f0a06;
@@ -78,6 +83,11 @@
       --topbar-bg: rgba(15, 10, 6, 0.88);
       --backdrop: rgba(8, 4, 2, 0.74);
       --bm-bg: rgba(245, 158, 11, 0.14);
+      --polaroid-bg: #ecdcc0;
+      --polaroid-ink: #241910;
+      --polaroid-muted: #6e5840;
+      --polaroid-tape: rgba(245, 200, 130, 0.5);
+      --polaroid-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
     }
     [data-theme="cream"] {
       --bg: #f6f0e2;
@@ -101,6 +111,11 @@
       --topbar-bg: rgba(246, 240, 226, 0.9);
       --backdrop: rgba(20, 18, 14, 0.48);
       --bm-bg: rgba(161, 98, 7, 0.11);
+      --polaroid-bg: #fffdf7;
+      --polaroid-ink: #1e241d;
+      --polaroid-muted: #666c61;
+      --polaroid-tape: rgba(212, 189, 134, 0.52);
+      --polaroid-shadow: 0 10px 24px rgba(34, 28, 18, 0.16);
     }
     [data-theme="oled"] {
       --bg: #030304;
@@ -124,6 +139,11 @@
       --topbar-bg: rgba(3, 3, 4, 0.9);
       --backdrop: rgba(0, 0, 0, 0.8);
       --bm-bg: rgba(212, 160, 23, 0.13);
+      --polaroid-bg: #e3ded2;
+      --polaroid-ink: #17171a;
+      --polaroid-muted: #58585f;
+      --polaroid-tape: rgba(220, 210, 180, 0.46);
+      --polaroid-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
     }
 
     [data-font="sans"]  { --active-font: var(--font-sans); }
@@ -232,52 +252,75 @@
 
     .intro-cards {
       width: 100%;
-      max-width: 680px;
+      max-width: 640px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(0.7rem, 3vw, 2rem);
+      gap: clamp(0.85rem, 3.6vw, 2.2rem);
+      padding-top: 0.75rem;
     }
 
     .char-card {
       position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      aspect-ratio: 3 / 4;
-      background: #0d1611;
-      border: 1px solid rgba(234, 179, 8, 0.32);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+      padding: clamp(8px, 1.8vw, 12px) clamp(8px, 1.8vw, 12px) clamp(38px, 5vw, 48px);
+      background: #efe8d6;
+      border-radius: 3px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    .char-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: clamp(54px, 14vw, 82px);
+      height: 22px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: rgba(234, 215, 165, 0.56);
+      border-radius: 1px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(2px);
+      z-index: 2;
+    }
+    .char-card.natalie::before {
+      transform: translateX(-50%) rotate(2.5deg);
+      background: rgba(186, 224, 245, 0.48);
     }
     .char-card.lottie {
       animation: enterL 0.8s var(--ease) 0.1s both, floatA 6.5s ease-in-out 1s infinite;
     }
     .char-card.natalie {
-      border-color: rgba(56, 189, 248, 0.36);
       animation: enterR 0.8s var(--ease) 0.22s both, floatB 7s ease-in-out 1.2s infinite;
     }
 
     @keyframes enterL {
-      from { opacity: 0; transform: translateX(-22px) translateY(14px) rotate(-2deg); }
-      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(-1deg); }
+      from { opacity: 0; transform: translateX(-22px) translateY(14px) rotate(-4deg); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(-2.2deg); }
     }
     @keyframes enterR {
-      from { opacity: 0; transform: translateX(22px) translateY(14px) rotate(2deg); }
-      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(1deg); }
+      from { opacity: 0; transform: translateX(22px) translateY(14px) rotate(4deg); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(2.2deg); }
     }
     @keyframes floatA {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50%      { transform: translateY(-6px) rotate(-0.3deg); }
+      0%, 100% { transform: translateY(0) rotate(-2.2deg); }
+      50%      { transform: translateY(-6px) rotate(-1.2deg); }
     }
     @keyframes floatB {
-      0%, 100% { transform: translateY(0) rotate(1deg); }
-      50%      { transform: translateY(-7px) rotate(0.2deg); }
+      0%, 100% { transform: translateY(0) rotate(2.2deg); }
+      50%      { transform: translateY(-7px) rotate(1.1deg); }
     }
 
+    .char-photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #141915;
+    }
     .char-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 16%;
       display: block;
+      filter: contrast(1.04) saturate(0.94);
       animation: drift 16s ease-in-out infinite alternate;
     }
     .char-card.natalie img { animation-delay: -6s; }
@@ -286,35 +329,30 @@
       to   { transform: scale(1.08) translateY(-1.5%); }
     }
 
-    .char-fade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 52%, rgba(5, 9, 7, 0.92) 100%);
-      pointer-events: none;
-    }
     .char-label {
       position: absolute;
-      left: 0;
-      right: 0;
+      left: clamp(10px, 2vw, 14px);
+      right: clamp(10px, 2vw, 14px);
       bottom: 0;
-      padding: 0.75rem 0.85rem;
+      height: clamp(38px, 5vw, 48px);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
     }
     .char-name {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(1.1rem, 3.6vw, 1.5rem);
-      color: #faf5e8;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3.4vw, 1.38rem);
+      color: #1b2019;
     }
     .char-num {
       font-family: var(--font-mono);
-      font-size: 1.15rem;
-      color: #facc15;
+      font-size: 1.2rem;
+      color: #9a6b08;
     }
-    .char-card.natalie .char-num { color: #7dd3fc; }
+    .char-card.natalie .char-num { color: #0b6391; }
 
     .intro-actions {
       display: flex;
@@ -538,6 +576,183 @@
     }
 
     /* ======================================================
+       FAIXA DE POLAROIDS (FOTOS REAIS) + LIGHTBOX
+       ====================================================== */
+    .polaroid-strip-wrap {
+      max-width: 960px;
+      margin: 0 auto 2.3rem;
+      padding: 0 calc(0.6rem + var(--safe-right)) 0 calc(0.6rem + var(--safe-left));
+    }
+    .polaroid-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      padding: 1.1rem 1rem 1.4rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .polaroid-strip::-webkit-scrollbar { height: 5px; }
+    .polaroid-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .polaroid {
+      position: relative;
+      flex: 0 0 116px;
+      scroll-snap-align: center;
+      padding: 6px 6px 26px;
+      margin: 0;
+      border: none;
+      border-radius: 2px;
+      background: var(--polaroid-bg);
+      color: var(--polaroid-ink);
+      box-shadow: var(--polaroid-shadow);
+      transform: rotate(var(--rot, -2deg));
+      transition: transform 220ms var(--ease), box-shadow 220ms ease;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 40px;
+      height: 14px;
+      transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+      background: var(--polaroid-tape);
+      border-radius: 1px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .polaroid:hover, .polaroid:focus-visible {
+      transform: translateY(-5px) rotate(0deg) scale(1.04);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      z-index: 3;
+    }
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: block;
+      object-fit: cover;
+      object-position: center 16%;
+      background: #1a1f1b;
+      filter: contrast(1.04) saturate(0.92);
+    }
+    .polaroid-cap {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 0;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+    .polaroid-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+      color: var(--polaroid-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .polaroid-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--polaroid-muted);
+      flex-shrink: 0;
+    }
+
+    /* Lightbox limpo */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(3, 6, 4, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(1.25rem + var(--safe-top)) calc(1.25rem + var(--safe-right)) calc(1.25rem + var(--safe-bottom)) calc(1.25rem + var(--safe-left));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .photo-lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox-card {
+      position: relative;
+      max-width: min(360px, 90vw);
+      width: 100%;
+      padding: 12px 12px 54px;
+      background: var(--polaroid-bg);
+      border-radius: 3px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+      transform: scale(0.94) rotate(-1deg);
+      transition: transform 240ms var(--ease);
+    }
+    .photo-lightbox.open .lightbox-card { transform: scale(1) rotate(-0.6deg); }
+    .lightbox-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      background: #141915;
+    }
+    .lightbox-cap {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .lightbox-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--polaroid-ink);
+    }
+    .lightbox-num {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      color: var(--polaroid-muted);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 1.3rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ======================================================
        SEÇÃO DEDICADA: MIXTAPE '96 (ÁUDIO REAL)
        ====================================================== */
     .mixtape-section {
@@ -575,15 +790,66 @@
       color: var(--accent);
     }
 
+    .mix-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
     .cassette-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 1.1rem;
+      flex: 1;
+      min-width: 0;
     }
     .cassette-svg {
       width: 100%;
       max-width: 340px;
       height: auto;
+    }
+    .mix-polaroid {
+      position: relative;
+      flex: 0 0 124px;
+      padding: 6px 6px 26px;
+      margin: 0;
+      border: none;
+      border-radius: 2px;
+      background: var(--polaroid-bg);
+      box-shadow: var(--polaroid-shadow);
+      transform: rotate(3.2deg);
+      cursor: pointer;
+      transition: transform 240ms var(--ease), box-shadow 300ms ease;
+    }
+    .mix-polaroid::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 42px;
+      height: 14px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: rgba(186, 224, 245, 0.52);
+      border-radius: 1px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+    .mix-polaroid:hover { transform: rotate(0deg) scale(1.04); }
+    .mix-polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+      background: #141915;
+    }
+    .mixtape-deck.playing .mix-polaroid {
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.42), 0 12px 30px rgba(0, 0, 0, 0.48);
+      animation: mixGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes mixGlow {
+      0%, 100% { transform: rotate(3.2deg) scale(1); }
+      50%      { transform: rotate(2.1deg) scale(1.028); }
     }
     .cassette-reel {
       transform-box: fill-box;
@@ -809,12 +1075,29 @@
     .act-section { scroll-margin-top: 78px; }
 
     .act-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
       margin: 1rem 0 2rem;
-      padding: 0.25rem 0 0.25rem 1rem;
+      padding: 0.25rem 0 0.25rem 0.9rem;
       border-left: 2.5px solid var(--accent);
     }
     .act-header.accent-nat { border-left-color: var(--accent-2); }
     .act-header.accent-ny  { border-left-color: var(--accent-ny); }
+    .act-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 16%;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+      background: var(--bg-elev);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .act-header.accent-nat .act-avatar { border-color: var(--accent-2); }
+    .act-header.accent-ny  .act-avatar { border-color: var(--accent-ny); }
+    .act-header-text { min-width: 0; }
 
     .act-kicker {
       display: block;
@@ -882,12 +1165,22 @@
     .am-header {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin-bottom: 0.7rem;
       font-family: var(--font-mono);
       font-size: 0.98rem;
       letter-spacing: 0.08em;
       color: var(--led);
+    }
+    .am-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 15%;
+      border: 1.5px solid var(--led);
+      background: var(--bg-elev);
+      flex-shrink: 0;
     }
     .am-led {
       width: 8px;
@@ -1140,8 +1433,11 @@
       .icon-btn span.hide-sm { display: none; }
       .icon-btn { width: 36px; padding: 0; }
       .tracklist { grid-template-columns: 1fr; }
-      .intro-cards { gap: 0.65rem; }
-      .char-label { padding: 0.55rem 0.65rem; }
+      .intro-cards { gap: 0.75rem; }
+      .mix-stage { flex-direction: column-reverse; gap: 1rem; }
+      .mix-polaroid { flex: 0 0 auto; width: 108px; }
+      .polaroid { flex: 0 0 104px; }
+      .polaroid-strip { gap: 0.78rem; padding: 0.95rem 0.75rem 1.25rem; }
       .reader-main { padding: 0.4rem calc(1.05rem + var(--safe-right)) 2.6rem calc(1.05rem + var(--safe-left)); }
       .mixtape-deck { padding: 1.1rem 0.95rem; }
     }
@@ -1151,7 +1447,7 @@
     }
 
     @media print {
-      .intro-stage, .topbar, .mobile-dock, .mini-player, .sheet, .sheet-backdrop, .toast, .mixtape-section, .act-nav { display: none !important; }
+      .intro-stage, .topbar, .mobile-dock, .mini-player, .sheet, .sheet-backdrop, .toast, .mixtape-section, .act-nav, .polaroid-strip-wrap, .photo-lightbox { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
     }
   </style>
@@ -1171,8 +1467,9 @@
 
       <div class="intro-cards">
         <figure class="char-card lottie" style="margin:0">
-          <img src="./assets/lottie.jpg" alt="Lottie Matthews" loading="eager" decoding="async" />
-          <div class="char-fade" aria-hidden="true"></div>
+          <div class="char-photo-frame">
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" alt="Lottie Matthews" referrerpolicy="no-referrer" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./assets/lottie.jpg';" />
+          </div>
           <figcaption class="char-label">
             <span class="char-name">Lottie</span>
             <span class="char-num">#5</span>
@@ -1180,8 +1477,9 @@
         </figure>
 
         <figure class="char-card natalie" style="margin:0">
-          <img src="./assets/natalie.jpg" alt="Natalie Scatorccio" loading="eager" decoding="async" />
-          <div class="char-fade" aria-hidden="true"></div>
+          <div class="char-photo-frame">
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" alt="Natalie Scatorccio" referrerpolicy="no-referrer" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./assets/natalie.jpg';" />
+          </div>
           <figcaption class="char-label">
             <span class="char-name">Natalie</span>
             <span class="char-num">#7</span>
@@ -1249,6 +1547,48 @@
     </nav>
   </section>
 
+  <!-- Faixa de Polaroids com fotos reais do elenco -->
+  <section class="polaroid-strip-wrap" id="polaroid-strip" aria-label="Polaroids das personagens">
+    <div class="polaroid-strip">
+      <button type="button" class="polaroid" style="--rot:-2.4deg;--tape-rot:-3deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" data-lb-name="Natalie" data-lb-num="#7" aria-label="Ampliar foto de Natalie">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" alt="Natalie Scatorccio" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/natalie.jpg';" />
+        <span class="polaroid-cap"><span class="polaroid-name">Natalie</span><span class="polaroid-num">#7</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:2.1deg;--tape-rot:2.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" data-lb-name="Lottie" data-lb-num="#5" aria-label="Ampliar foto de Lottie">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" alt="Lottie Matthews" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/lottie.jpg';" />
+        <span class="polaroid-cap"><span class="polaroid-name">Lottie</span><span class="polaroid-num">#5</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:-1.6deg;--tape-rot:2deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963681.jpg" data-lb-name="Taissa" data-lb-num="#8" aria-label="Ampliar foto de Taissa">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963681.jpg" alt="Taissa Turner" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Taissa</span><span class="polaroid-num">#8</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:2.6deg;--tape-rot:-2deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/459/1148896.jpg" data-lb-name="Van" data-lb-num="#1" aria-label="Ampliar foto de Van">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/459/1148896.jpg" alt="Van Palmer" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Van</span><span class="polaroid-num">#1</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:-2.8deg;--tape-rot:3deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963680.jpg" data-lb-name="Shauna" data-lb-num="#6" aria-label="Ampliar foto de Shauna">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963680.jpg" alt="Shauna Shipman" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Shauna</span><span class="polaroid-num">#6</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:1.7deg;--tape-rot:-3.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963687.jpg" data-lb-name="Jackie" data-lb-num="#9" aria-label="Ampliar foto de Jackie">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963687.jpg" alt="Jackie Taylor" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Jackie</span><span class="polaroid-num">#9</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:-1.9deg;--tape-rot:1.8deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963685.jpg" data-lb-name="Misty" data-lb-num="FBI" aria-label="Ampliar foto de Misty">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963685.jpg" alt="Misty Quigley" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Misty</span><span class="polaroid-num">FBI</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:2.3deg;--tape-rot:-2.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/453/1133985.jpg" data-lb-name="Travis" data-lb-num="NJ" aria-label="Ampliar foto de Travis">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/453/1133985.jpg" alt="Travis Martinez" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Travis</span><span class="polaroid-num">NJ</span></span>
+      </button>
+      <button type="button" class="polaroid" style="--rot:-2.1deg;--tape-rot:2.8deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/445/1112893.jpg" data-lb-name="Akilah" data-lb-num="#11" aria-label="Ampliar foto de Akilah">
+        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/445/1112893.jpg" alt="Akilah" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+        <span class="polaroid-cap"><span class="polaroid-name">Akilah</span><span class="polaroid-num">#11</span></span>
+      </button>
+    </div>
+  </section>
+
   <!-- Seção dedicada: Mixtape '96 com áudio real -->
   <section class="mixtape-section" id="mixtape" aria-label="Mixtape 96 da Nat">
     <div class="mixtape-deck" id="mixtape-deck">
@@ -1257,37 +1597,44 @@
         <span class="mix-sub">NAT #7 · SIDE A</span>
       </div>
 
-      <div class="cassette-wrap" aria-hidden="true">
-        <svg class="cassette-svg" viewBox="0 0 360 132" fill="none">
-          <rect x="2" y="2" width="356" height="128" rx="14" fill="var(--bg-elev)" stroke="var(--border)" stroke-width="2"/>
-          <rect x="18" y="14" width="324" height="72" rx="8" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="30" y="34" fill="var(--accent)" font-family="VT323, monospace" font-size="19" letter-spacing="1.2">NAT '96 · SIDE A</text>
-          <text x="330" y="34" text-anchor="end" fill="var(--text-muted)" font-family="VT323, monospace" font-size="17" letter-spacing="1">#7 · 90 MIN</text>
-          <line x1="30" y1="43" x2="330" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
+      <div class="mix-stage">
+        <div class="cassette-wrap" aria-hidden="true">
+          <svg class="cassette-svg" viewBox="0 0 360 132" fill="none">
+            <rect x="2" y="2" width="356" height="128" rx="14" fill="var(--bg-elev)" stroke="var(--border)" stroke-width="2"/>
+            <rect x="18" y="14" width="324" height="72" rx="8" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="30" y="34" fill="var(--accent)" font-family="VT323, monospace" font-size="19" letter-spacing="1.2">NAT '96 · SIDE A</text>
+            <text x="330" y="34" text-anchor="end" fill="var(--text-muted)" font-family="VT323, monospace" font-size="17" letter-spacing="1">#7 · 90 MIN</text>
+            <line x1="30" y1="43" x2="330" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
 
-          <!-- Carretel esquerdo -->
-          <g class="cassette-reel">
-            <circle cx="118" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
-            <circle cx="118" cy="64" r="4" fill="var(--accent)"/>
-            <path d="M118 53V57M118 71V75M107 64H111M125 64H129" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
-          </g>
+            <!-- Carretel esquerdo -->
+            <g class="cassette-reel">
+              <circle cx="118" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+              <circle cx="118" cy="64" r="4" fill="var(--accent)"/>
+              <path d="M118 53V57M118 71V75M107 64H111M125 64H129" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
 
-          <!-- Janela da fita -->
-          <rect x="148" y="54" width="64" height="20" rx="5" fill="var(--bg)" stroke="var(--border-soft)" stroke-width="1.2"/>
-          <path d="M156 64H204" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <!-- Janela da fita -->
+            <rect x="148" y="54" width="64" height="20" rx="5" fill="var(--bg)" stroke="var(--border-soft)" stroke-width="1.2"/>
+            <path d="M156 64H204" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
 
-          <!-- Carretel direito -->
-          <g class="cassette-reel">
-            <circle cx="242" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
-            <circle cx="242" cy="64" r="4" fill="var(--accent)"/>
-            <path d="M242 53V57M242 71V75M231 64H235M249 64H253" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
-          </g>
+            <!-- Carretel direito -->
+            <g class="cassette-reel">
+              <circle cx="242" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+              <circle cx="242" cy="64" r="4" fill="var(--accent)"/>
+              <path d="M242 53V57M242 71V75M231 64H235M249 64H253" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
 
-          <path d="M74 130L88 100H272L286 130" fill="var(--surface-solid)" stroke="var(--border-soft)" stroke-width="1.4"/>
-          <circle cx="112" cy="115" r="4" fill="var(--border)"/>
-          <circle cx="180" cy="115" r="5" fill="var(--accent)" opacity="0.7"/>
-          <circle cx="248" cy="115" r="4" fill="var(--border)"/>
-        </svg>
+            <path d="M74 130L88 100H272L286 130" fill="var(--surface-solid)" stroke="var(--border-soft)" stroke-width="1.4"/>
+            <circle cx="112" cy="115" r="4" fill="var(--border)"/>
+            <circle cx="180" cy="115" r="5" fill="var(--accent)" opacity="0.7"/>
+            <circle cx="248" cy="115" r="4" fill="var(--border)"/>
+          </svg>
+        </div>
+
+        <button type="button" class="mix-polaroid" id="mix-polaroid" data-lb-src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Sophie_Thatcher_at_Deauville_film_festival_for_Her_Private_Hell_2026_%28cropped%29.jpg" data-lb-name="Sophie · Nat" data-lb-num="#7" aria-label="Ampliar foto de Sophie Thatcher">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Sophie_Thatcher_at_Deauville_film_festival_for_Her_Private_Hell_2026_%28cropped%29.jpg" alt="Sophie Thatcher" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg';}else{this.onerror=null;this.src='./assets/natalie.jpg';}" />
+          <span class="polaroid-cap"><span class="polaroid-name">Sophie</span><span class="polaroid-num">#7</span></span>
+        </button>
       </div>
 
       <div class="now-playing">
@@ -1327,8 +1674,11 @@
   <main class="reader-main" id="chapter-content">
       <section class="act-section" id="ato-1" data-act-title="Ato I" data-pov="Lottie" data-act-num="1">
         <header class="act-header accent-lottie">
-          <span class="act-kicker">Ato I · 16:45 · Lottie #5</span>
-          <h2 class="act-place">Lanchonete da Diane</h2>
+          <img class="act-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" alt="Lottie" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/lottie.jpg';" />
+          <div class="act-header-text">
+            <span class="act-kicker">Ato I · 16:45 · Lottie #5</span>
+            <h2 class="act-place">Lanchonete da Diane</h2>
+          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-1" data-p-id="p-1">O ar simplesmente desaparece da traqueia de Lottie no meio da cabine de vinil vermelho.</p>
@@ -1398,8 +1748,11 @@
       <div class="scene-divider" aria-hidden="true"><span></span></div>
       <section class="act-section" id="ato-2" data-act-title="Ato II" data-pov="Natalie" data-act-num="2">
         <header class="act-header accent-nat">
-          <span class="act-kicker">Ato II · 17:15 · Natalie #7</span>
-          <h2 class="act-place">Estrada & Estufa</h2>
+          <img class="act-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" alt="Natalie" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/natalie.jpg';" />
+          <div class="act-header-text">
+            <span class="act-kicker">Ato II · 17:15 · Natalie #7</span>
+            <h2 class="act-place">Estrada & Estufa</h2>
+          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-63" data-p-id="p-63">A ressaca da coragem chega sempre depois que a porta bate.</p>
@@ -1469,8 +1822,11 @@
       <div class="scene-divider" aria-hidden="true"><span></span></div>
       <section class="act-section" id="ato-3" data-act-title="Ato III" data-pov="Taissa" data-act-num="3">
         <header class="act-header accent-ny">
-          <span class="act-kicker">Ato III · 20:30 · Taissa #8</span>
-          <h2 class="act-place">Nova York</h2>
+          <img class="act-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963681.jpg" alt="Taissa" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+          <div class="act-header-text">
+            <span class="act-kicker">Ato III · 20:30 · Taissa #8</span>
+            <h2 class="act-place">Nova York</h2>
+          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-125" data-p-id="p-125">Três horas à frente, a cidade de Nova York não apaga nem quando finge que dormiu.</p>
@@ -1558,6 +1914,7 @@
           <p id="p-207" data-p-id="p-207">Um chiado metálico antecede um bip agudo. Em seguida, uma voz estridente, polida até o brilho, transborda pelo apartamento com aquela energia inesgotavelmente alegre que faz qualquer sala inteira sentir o cheiro fantasma de café requentado, ozônio quente de impressora a laser e antisséptico de lavanda.</p>
           <div class="answering-machine" id="p-208" data-p-id="p-208">
             <div class="am-header" aria-hidden="true">
+              <img class="am-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963685.jpg" alt="Misty" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
               <span class="am-led"></span>
               <span>MSG 01 · 23:07 · FBI</span>
             </div>
@@ -1572,8 +1929,11 @@
       <div class="scene-divider" aria-hidden="true"><span></span></div>
       <section class="act-section" id="ato-4" data-act-title="Ato IV" data-pov="Natalie" data-act-num="4">
         <header class="act-header accent-nat">
-          <span class="act-kicker">Ato IV · 00:15 · Natalie #7</span>
-          <h2 class="act-place">Corredor Superior</h2>
+          <img class="act-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" alt="Natalie" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/natalie.jpg';" />
+          <div class="act-header-text">
+            <span class="act-kicker">Ato IV · 00:15 · Natalie #7</span>
+            <h2 class="act-place">Corredor Superior</h2>
+          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-213" data-p-id="p-213">A água quente bate forte demais contra a nuca no começo, quase queimando, mas Natalie não gira a torneira nem um milímetro.</p>
@@ -1597,8 +1957,11 @@
       <div class="scene-divider" aria-hidden="true"><span></span></div>
       <section class="act-section" id="ato-5" data-act-title="Ato V" data-pov="Lottie" data-act-num="5">
         <header class="act-header accent-lottie">
-          <span class="act-kicker">Ato V · 01:30 · Lottie #5</span>
-          <h2 class="act-place">Cozinha da Fazenda</h2>
+          <img class="act-avatar" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" alt="Lottie" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/lottie.jpg';" />
+          <div class="act-header-text">
+            <span class="act-kicker">Ato V · 01:30 · Lottie #5</span>
+            <h2 class="act-place">Cozinha da Fazenda</h2>
+          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-229" data-p-id="p-229">À uma e meia da madrugada, a única luz acesa no térreo inteiro é a lâmpada alaranjada sob o exaustor do fogão.</p>
@@ -1685,6 +2048,16 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto">×</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-cap">
+        <span class="lightbox-name" id="lightbox-name"></span>
+        <span class="lightbox-num" id="lightbox-num"></span>
+      </div>
+    </div>
+  </div>
   <div class="sheet-backdrop" id="sheet-backdrop"></div>
 
   <!-- Sheet: Atos -->
@@ -2019,6 +2392,33 @@
         body.classList.add('sheet-open');
       }
 
+      /* ---------- Lightbox de Polaroids ---------- */
+      const lightbox = document.getElementById('photo-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbName = document.getElementById('lightbox-name');
+      const lbNum = document.getElementById('lightbox-num');
+      function openLightbox(btn) {
+        if (!btn) return;
+        const innerImg = btn.querySelector('img');
+        lbImg.src = (innerImg && innerImg.currentSrc) || btn.dataset.lbSrc || '';
+        lbImg.alt = btn.dataset.lbName || '';
+        lbName.textContent = btn.dataset.lbName || '';
+        lbNum.textContent = btn.dataset.lbNum || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        body.classList.add('sheet-open');
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (!openSheet) body.classList.remove('sheet-open');
+      }
+      document.querySelectorAll('[data-lb-src]').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(btn));
+      });
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
       document.getElementById('open-toc-top').addEventListener('click', () => toggleSheet(tocSheet));
       document.getElementById('dock-toc').addEventListener('click', () => toggleSheet(tocSheet));
       document.getElementById('open-settings-top').addEventListener('click', () => toggleSheet(settingsSheet));
@@ -2027,7 +2427,8 @@
       document.querySelectorAll('[data-close-sheet]').forEach(b => b.addEventListener('click', closeSheets));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (!introStage.classList.contains('gone')) closeIntro(0);
+          if (lightbox.classList.contains('open')) closeLightbox();
+          else if (!introStage.classList.contains('gone')) closeIntro(0);
           else closeSheets();
         }
       });
