@@ -3,249 +3,360 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Honeysuckle &amp; Fireflies — Capítulo 5: O Peso da Água Doce</title>
-  <meta name="description" content="Continuação em português de Honeysuckle &amp; Fireflies (Yellowjackets · No Plane Crash AU). Capítulo 5: O Peso da Água Doce — 12.304 palavras." />
+  <title>Honeysuckle &amp; Fireflies — Capítulo 5</title>
+  <meta name="description" content="Honeysuckle &amp; Fireflies (Yellowjackets AU) — Capítulo 5: O Peso da Água Doce." />
   <meta name="theme-color" content="#080f0b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="H&amp;F · Cap. 5" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Honeysuckle &amp; Fireflies — Capítulo 5: O Peso da Água Doce" />
-  <meta property="og:description" content="Yellowjackets · No Plane Crash AU · Uma única tarde e noite contínua entre Washington e Nova York." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080f0b'/%3E%3Cpath d='M32 10L48 28L32 54L16 28Z' fill='%23eab308' fill-opacity='0.18' stroke='%23eab308' stroke-width='2.5'/%3E%3Cpath d='M22 28C15 24 12 18 18 16C23 14 28 20 32 27C36 20 41 14 46 16C52 18 49 24 42 28' stroke='%2338bdf8' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25 34H39M27 40H37' stroke='%23eab308' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='21' r='2.5' fill='%23fef08a'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23080f0b'/%3E%3Cpath d='M90 26L136 78L90 154L44 78Z' fill='%23eab308' fill-opacity='0.2' stroke='%23eab308' stroke-width='7'/%3E%3Cpath d='M64 80C42 68 34 50 52 44C66 39 80 56 90 76C100 56 114 39 128 44C146 50 138 68 116 80' stroke='%2338bdf8' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M70 96H110M75 114H105' stroke='%23eab308' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta property="og:description" content="Yellowjackets AU · Leitura e Mixtape '96." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080f0b'/%3E%3Cpath d='M32 10L48 28L32 54L16 28Z' fill='%23eab308' fill-opacity='0.18' stroke='%23eab308' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='28' r='4' fill='%23facc15'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-serif: 'Lora', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Lora', 'Iowan Old Style', Georgia, serif;
       --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'VT323', ui-monospace, 'Courier New', monospace;
       --reader-size: 19px;
       --reader-lh: 1.82;
       --reader-gap: 1.4em;
-      --reader-width: 720px;
+      --reader-width: 700px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --transition-ui: 220ms var(--ease-out);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* TEMA 1: Wiskayok Dark / Vaga-Lumes (Padrão) */
     [data-theme="wiskayok"] {
       --bg: #080f0b;
-      --bg-elevated: #0e1813;
-      --surface: rgba(16, 26, 21, 0.88);
-      --surface-solid: #101a15;
-      --surface-sheet: #0e1712;
-      --border: rgba(234, 179, 8, 0.24);
-      --border-soft: rgba(235, 229, 213, 0.11);
+      --bg-elev: #0f1813;
+      --surface: rgba(16, 25, 20, 0.9);
+      --surface-solid: #101914;
+      --border: rgba(234, 179, 8, 0.28);
+      --border-soft: rgba(238, 232, 216, 0.11);
       --text: #eee8d8;
-      --text-soft: #bcb5a2;
-      --text-muted: #889386;
+      --text-soft: #b6b09f;
+      --text-muted: #7f8a7e;
       --accent: #eab308;
       --accent-ink: #0a110c;
-      --accent-glow: rgba(234, 179, 8, 0.3);
       --accent-2: #38bdf8;
-      --accent-2-soft: rgba(56, 189, 248, 0.14);
       --accent-ny: #fb923c;
       --badge-bg: rgba(234, 179, 8, 0.13);
-      --badge-text: #facc15;
-      --dialogue-bar: rgba(234, 179, 8, 0.26);
-      --am-bg: linear-gradient(180deg, rgba(22, 12, 14, 0.96), rgba(11, 17, 14, 0.98));
-      --am-border: rgba(239, 68, 68, 0.45);
-      --am-text: #f7f0e2;
+      --dialogue-bar: rgba(234, 179, 8, 0.28);
+      --am-bg: rgba(24, 13, 15, 0.92);
+      --am-border: rgba(239, 68, 68, 0.42);
       --led: #ef4444;
-      --hero-grad: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(234, 179, 8, 0.16), rgba(56, 189, 248, 0.07) 44%, transparent 78%);
-      --forest-fill: #0b140f;
-      --firefly-rgb: 250, 204, 21;
-      --topbar-bg: rgba(8, 15, 11, 0.84);
-      --backdrop: rgba(2, 6, 4, 0.68);
+      --topbar-bg: rgba(8, 15, 11, 0.85);
+      --backdrop: rgba(2, 6, 4, 0.72);
       --bm-bg: rgba(234, 179, 8, 0.12);
     }
-
-    /* TEMA 2: VHS '96 / Âmbar Noturno */
     [data-theme="vhs"] {
       --bg: #0f0a06;
-      --bg-elevated: #1a120b;
-      --surface: rgba(28, 19, 12, 0.91);
+      --bg-elev: #1a120b;
+      --surface: rgba(28, 19, 12, 0.92);
       --surface-solid: #1b130c;
-      --surface-sheet: #19110a;
-      --border: rgba(245, 158, 11, 0.3);
+      --border: rgba(245, 158, 11, 0.34);
       --border-soft: rgba(254, 243, 199, 0.12);
       --text: #f5e7ce;
-      --text-soft: #cdb692;
-      --text-muted: #9b8361;
+      --text-soft: #cbb592;
+      --text-muted: #9a8362;
       --accent: #f59e0b;
       --accent-ink: #120c06;
-      --accent-glow: rgba(245, 158, 11, 0.35);
       --accent-2: #fbbf24;
-      --accent-2-soft: rgba(251, 191, 36, 0.14);
       --accent-ny: #f97316;
       --badge-bg: rgba(245, 158, 11, 0.16);
-      --badge-text: #fcd34d;
       --dialogue-bar: rgba(245, 158, 11, 0.36);
-      --am-bg: linear-gradient(180deg, rgba(28, 15, 10, 0.97), rgba(15, 10, 6, 0.99));
-      --am-border: rgba(249, 115, 22, 0.56);
-      --am-text: #ffedd5;
+      --am-bg: rgba(28, 15, 10, 0.95);
+      --am-border: rgba(249, 115, 22, 0.5);
       --led: #f97316;
-      --hero-grad: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(245, 158, 11, 0.2), rgba(120, 53, 15, 0.13) 48%, transparent 80%);
-      --forest-fill: #150e08;
-      --firefly-rgb: 251, 191, 36;
-      --topbar-bg: rgba(15, 10, 6, 0.86);
-      --backdrop: rgba(8, 4, 2, 0.72);
+      --topbar-bg: rgba(15, 10, 6, 0.88);
+      --backdrop: rgba(8, 4, 2, 0.74);
       --bm-bg: rgba(245, 158, 11, 0.14);
     }
-
-    /* TEMA 3: Carta Creme / Dia na Fazenda */
     [data-theme="cream"] {
       --bg: #f6f0e2;
-      --bg-elevated: #ece3cf;
-      --surface: rgba(252, 248, 239, 0.94);
+      --bg-elev: #ece3cf;
+      --surface: rgba(252, 248, 239, 0.95);
       --surface-solid: #fcf8ef;
-      --surface-sheet: #faf4e6;
-      --border: rgba(146, 98, 14, 0.28);
+      --border: rgba(146, 98, 14, 0.32);
       --border-soft: rgba(27, 34, 29, 0.12);
       --text: #1b231d;
       --text-soft: #435045;
       --text-muted: #667367;
       --accent: #a16207;
       --accent-ink: #fcf8ef;
-      --accent-glow: rgba(161, 98, 7, 0.2);
       --accent-2: #0369a1;
-      --accent-2-soft: rgba(3, 105, 161, 0.1);
       --accent-ny: #c2410c;
       --badge-bg: rgba(161, 98, 7, 0.1);
-      --badge-text: #854d0e;
       --dialogue-bar: rgba(161, 98, 7, 0.3);
-      --am-bg: linear-gradient(180deg, #f1e5d6, #e9dac7);
-      --am-border: rgba(185, 28, 28, 0.38);
-      --am-text: #2a1814;
+      --am-bg: #efe4d6;
+      --am-border: rgba(185, 28, 28, 0.36);
       --led: #dc2626;
-      --hero-grad: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(234, 179, 8, 0.18), rgba(3, 105, 161, 0.05) 45%, transparent 80%);
-      --forest-fill: #e8dec8;
-      --firefly-rgb: 161, 98, 7;
       --topbar-bg: rgba(246, 240, 226, 0.9);
-      --backdrop: rgba(20, 18, 14, 0.45);
+      --backdrop: rgba(20, 18, 14, 0.48);
       --bm-bg: rgba(161, 98, 7, 0.11);
     }
-
-    /* TEMA 4: Meia-Noite (OLED / Leitura no Escuro no Celular) */
     [data-theme="oled"] {
       --bg: #030304;
-      --bg-elevated: #0b0b0e;
-      --surface: rgba(14, 14, 18, 0.92);
+      --bg-elev: #0c0c10;
+      --surface: rgba(14, 14, 18, 0.94);
       --surface-solid: #0f0f13;
-      --surface-sheet: #101014;
-      --border: rgba(212, 160, 23, 0.25);
+      --border: rgba(212, 160, 23, 0.28);
       --border-soft: rgba(255, 255, 255, 0.1);
       --text: #dedad0;
       --text-soft: #9e9a90;
       --text-muted: #706d66;
       --accent: #d4a017;
       --accent-ink: #070709;
-      --accent-glow: rgba(212, 160, 23, 0.25);
       --accent-2: #60a5fa;
-      --accent-2-soft: rgba(96, 165, 250, 0.12);
       --accent-ny: #fb923c;
       --badge-bg: rgba(212, 160, 23, 0.12);
-      --badge-text: #eab308;
       --dialogue-bar: rgba(212, 160, 23, 0.24);
-      --am-bg: linear-gradient(180deg, #130b0c, #0a0a0d);
-      --am-border: rgba(239, 68, 68, 0.42);
-      --am-text: #ede9df;
+      --am-bg: #120b0c;
+      --am-border: rgba(239, 68, 68, 0.4);
       --led: #ef4444;
-      --hero-grad: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(212, 160, 23, 0.09), transparent 72%);
-      --forest-fill: #070709;
-      --firefly-rgb: 212, 160, 23;
-      --topbar-bg: rgba(3, 3, 4, 0.88);
-      --backdrop: rgba(0, 0, 0, 0.78);
+      --topbar-bg: rgba(3, 3, 4, 0.9);
+      --backdrop: rgba(0, 0, 0, 0.8);
       --bm-bg: rgba(212, 160, 23, 0.13);
     }
 
     [data-font="sans"]  { --active-font: var(--font-sans); }
     [data-font="serif"] { --active-font: var(--font-serif); }
 
-    [data-width="compact"] { --reader-width: 600px; }
-    [data-width="normal"]  { --reader-width: 720px; }
-    [data-width="wide"]    { --reader-width: 860px; }
+    [data-width="compact"] { --reader-width: 590px; }
+    [data-width="normal"]  { --reader-width: 700px; }
+    [data-width="wide"]    { --reader-width: 840px; }
 
     [data-spacing="compact"] { --reader-lh: 1.62; --reader-gap: 1.12em; }
     [data-spacing="normal"]  { --reader-lh: 1.82; --reader-gap: 1.4em; }
     [data-spacing="airy"]    { --reader-lh: 2.02; --reader-gap: 1.65em; }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--text);
-      -webkit-text-size-adjust: 100%;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 0;
       min-height: 100vh;
-      font-family: var(--font-sans);
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      transition: background-color 260ms ease, color 260ms ease;
+      font-family: var(--font-sans);
       overflow-x: clip;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+    body.sheet-open, body.intro-locked { overflow: hidden; }
+
+    /* ======================================================
+       ABERTURA ANIMADA LIMPA (Lottie #5 & Natalie #7)
+       ====================================================== */
+    .intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      min-height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(ellipse 65% 50% at 25% 32%, rgba(234, 179, 8, 0.14), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 75% 36%, rgba(56, 189, 248, 0.12), transparent 65%),
+        #070d09;
+      color: #eee8d8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(1rem + var(--safe-top)) calc(1.1rem + var(--safe-right)) calc(1.8rem + var(--safe-bottom)) calc(1.1rem + var(--safe-left));
+      transition: opacity 520ms var(--ease), transform 580ms var(--ease);
+    }
+    .intro-stage.closing { opacity: 0; transform: translateY(-18px) scale(1.02); pointer-events: none; }
+    .intro-stage.gone { display: none !important; }
+
+    .intro-shell {
+      width: 100%;
+      max-width: 780px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.35rem;
+    }
+
+    .intro-top {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .intro-skip {
+      background: transparent;
+      border: 1px solid rgba(238, 232, 216, 0.2);
+      color: #c2bba8;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .intro-skip:hover { border-color: #eab308; color: #fff; }
+
+    .intro-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+    .intro-work {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+      color: #cfc7b2;
+    }
+    .intro-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.95rem, 5.4vw, 3.15rem);
+      line-height: 1.06;
+      color: #faf5e8;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-cards {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.7rem, 3vw, 2rem);
+    }
+
+    .char-card {
       position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #0d1611;
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+    }
+    .char-card.lottie {
+      animation: enterL 0.8s var(--ease) 0.1s both, floatA 6.5s ease-in-out 1s infinite;
+    }
+    .char-card.natalie {
+      border-color: rgba(56, 189, 248, 0.36);
+      animation: enterR 0.8s var(--ease) 0.22s both, floatB 7s ease-in-out 1.2s infinite;
     }
 
-    body.sheet-open { overflow: hidden; }
-
-    /* Grão analógico sutil */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    @keyframes enterL {
+      from { opacity: 0; transform: translateX(-22px) translateY(14px) rotate(-2deg); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(-1deg); }
+    }
+    @keyframes enterR {
+      from { opacity: 0; transform: translateX(22px) translateY(14px) rotate(2deg); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) rotate(1deg); }
+    }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-6px) rotate(-0.3deg); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0) rotate(1deg); }
+      50%      { transform: translateY(-7px) rotate(0.2deg); }
     }
 
-    /* Linhas sutis CRT apenas no modo VHS '96 */
-    [data-theme="vhs"] body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.14) 0px,
-        rgba(0, 0, 0, 0.14) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      opacity: 0.34;
-    }
-
-    #fireflies-canvas {
-      position: fixed;
-      inset: 0;
+    .char-card img {
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.72;
-      transition: opacity 350ms ease;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+      animation: drift 16s ease-in-out infinite alternate;
     }
-    body.no-fireflies #fireflies-canvas { opacity: 0; }
+    .char-card.natalie img { animation-delay: -6s; }
+    @keyframes drift {
+      from { transform: scale(1.02); }
+      to   { transform: scale(1.08) translateY(-1.5%); }
+    }
 
-    /* Barra superior fixa (auto-hide no celular ao rolar para baixo) */
+    .char-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 52%, rgba(5, 9, 7, 0.92) 100%);
+      pointer-events: none;
+    }
+    .char-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .char-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3.6vw, 1.5rem);
+      color: #faf5e8;
+    }
+    .char-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: #facc15;
+    }
+    .char-card.natalie .char-num { color: #7dd3fc; }
+
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      animation: fadeUp 0.7s var(--ease) 0.36s both;
+    }
+    .intro-enter {
+      min-height: 48px;
+      padding: 0.65rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      background: #eab308;
+      color: #09100b;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(234, 179, 8, 0.32);
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+    .intro-enter:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .intro-resume {
+      display: none;
+      min-height: 48px;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .intro-resume.visible { display: inline-flex; align-items: center; }
+
+    /* ======================================================
+       BARRA SUPERIOR FIXA & DOCK MOBILE
+       ====================================================== */
     .topbar {
       position: fixed;
       top: 0;
@@ -257,34 +368,22 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
-      transform: translateY(0);
-      transition: transform 280ms var(--ease-out), background-color 260ms ease;
+      transition: transform 260ms var(--ease);
     }
+    .topbar.hidden { transform: translateY(-102%); }
 
-    .topbar.hidden {
-      transform: translateY(-102%);
-    }
-
-    .progress-track {
-      height: 3px;
-      width: 100%;
-      background: rgba(128, 128, 128, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-
+    .progress-track { height: 2.5px; background: rgba(128, 128, 128, 0.14); }
     .progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      box-shadow: 0 0 12px var(--accent-glow);
       transition: width 90ms linear;
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.58rem calc(1rem + var(--safe-right)) 0.58rem calc(1rem + var(--safe-left));
+      padding: 0.55rem calc(1rem + var(--safe-right)) 0.55rem calc(1rem + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -293,36 +392,20 @@
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-width: 0;
+      flex-direction: column;
       text-decoration: none;
       color: var(--text);
-    }
-
-    .brand-icon {
-      width: 29px;
-      height: 29px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
       min-width: 0;
-      line-height: 1.18;
+      line-height: 1.15;
     }
-
     .brand-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.04rem;
-      letter-spacing: 0.015em;
+      font-size: 1.06rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .brand-meta {
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -331,18 +414,20 @@
       text-overflow: ellipsis;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
+    .topbar-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+    .pct-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      min-width: 3ch;
+      text-align: right;
     }
-
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
+      gap: 0.35rem;
       height: 36px;
       min-width: 36px;
       padding: 0 0.72rem;
@@ -353,62 +438,518 @@
       font-family: var(--font-sans);
       font-size: 0.78rem;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
-      transition: all var(--transition-ui);
+    }
+    .icon-btn:hover, .icon-btn.active { border-color: var(--accent); color: var(--text); }
+
+    .mobile-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(0.65rem + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 39;
+      display: flex;
+      gap: 0.15rem;
+      padding: 0.32rem;
+      border-radius: 999px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 260ms var(--ease), opacity 200ms ease;
+    }
+    .mobile-dock.hidden { transform: translateX(-50%) translateY(150%); opacity: 0; pointer-events: none; }
+    .dock-btn {
+      min-width: 58px;
+      height: 44px;
+      padding: 0 0.65rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14rem;
+      cursor: pointer;
+    }
+    .dock-btn.active { background: var(--badge-bg); color: var(--accent); }
+    @media (min-width: 768px) { .mobile-dock { display: none; } }
+
+    /* ======================================================
+       CAPA MINIMALISTA
+       ====================================================== */
+    .hero {
+      padding: calc(5.4rem + var(--safe-top)) calc(1.2rem + var(--safe-right)) 2rem calc(1.2rem + var(--safe-left));
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .work-title {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      color: var(--text-soft);
+    }
+    .chapter-title {
+      margin: 0 auto 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .hero-meta {
+      margin: 0 auto 1.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
 
-    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
-    .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .icon-btn.active {
+    .act-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .act-pill {
+      padding: 0.4rem 0.82rem;
+      border-radius: 999px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 180ms ease;
+    }
+    .act-pill:hover, .act-pill.active {
       border-color: var(--accent);
       background: var(--badge-bg);
-      color: var(--badge-text);
+      color: var(--text);
     }
 
-    .pct-badge {
-      font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
+    /* ======================================================
+       SEÇÃO DEDICADA: MIXTAPE '96 (ÁUDIO REAL)
+       ====================================================== */
+    .mixtape-section {
+      max-width: var(--reader-width);
+      margin: 0 auto 2.8rem;
+      padding: 0 calc(1.2rem + var(--safe-right)) 0 calc(1.2rem + var(--safe-left));
+      scroll-margin-top: 76px;
+    }
+    .mixtape-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem 1.25rem;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+    }
+    .mix-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+      flex-wrap: wrap;
+    }
+    .mix-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
       font-weight: 700;
+      color: var(--text);
+    }
+    .mix-sub {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      min-width: 3.2ch;
-      text-align: right;
     }
 
-    /* Backdrop compartilhado dos painéis mobile/desktop */
+    .cassette-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+    .cassette-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+    .cassette-reel {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .mixtape-deck.playing .cassette-reel {
+      animation: spinReel 2.2s linear infinite;
+    }
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .now-playing {
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+    .np-track {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .np-artist {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .mix-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+    .mix-time {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      min-width: 3.4ch;
+      font-variant-numeric: tabular-nums;
+    }
+    .mix-seek {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .mix-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .mix-ctrl {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .mix-ctrl:hover { border-color: var(--accent); }
+    .mix-ctrl.play {
+      width: 56px;
+      height: 56px;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.3);
+    }
+    .mix-ctrl.play .icon-pause { display: none; }
+    .mixtape-deck.playing .mix-ctrl.play .icon-play { display: none; }
+    .mixtape-deck.playing .mix-ctrl.play .icon-pause { display: block; }
+
+    .mix-error {
+      display: none;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--led);
+      margin: -0.45rem 0 0.85rem;
+    }
+    .mix-error.show { display: block; }
+
+    .tracklist {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem 0 0;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.38rem;
+    }
+    .track-row {
+      display: flex;
+      align-items: center;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: all 160ms ease;
+    }
+    .track-row:hover { background: var(--bg-elev); }
+    .track-row.active {
+      background: var(--badge-bg);
+      border-color: var(--border);
+    }
+    .track-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.56rem 0.5rem 0.56rem 0.72rem;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--accent);
+      min-width: 2ch;
+      flex-shrink: 0;
+    }
+    .track-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .track-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-ext {
+      width: 34px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .track-ext:hover { color: var(--accent); }
+
+    .mix-footnote {
+      margin: 0.8rem 0 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Mini-player discreto ao rolar */
+    .mini-player {
+      position: fixed;
+      left: 50%;
+      top: calc(58px + var(--safe-top));
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.36rem 0.5rem 0.36rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      max-width: calc(100vw - 1.5rem);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms var(--ease), opacity 200ms ease;
+    }
+    .mini-player.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .mini-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mini-btn.play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* ======================================================
+       CORPO DE LEITURA (LIMPO & EDITORIAL)
+       ====================================================== */
+    .reader-main {
+      max-width: var(--reader-width);
+      margin: 0 auto;
+      padding: 0.5rem calc(1.3rem + var(--safe-right)) 3.5rem calc(1.3rem + var(--safe-left));
+      transition: max-width 240ms ease;
+    }
+    .act-section { scroll-margin-top: 78px; }
+
+    .act-header {
+      margin: 1rem 0 2rem;
+      padding: 0.25rem 0 0.25rem 1rem;
+      border-left: 2.5px solid var(--accent);
+    }
+    .act-header.accent-nat { border-left-color: var(--accent-2); }
+    .act-header.accent-ny  { border-left-color: var(--accent-ny); }
+
+    .act-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.22rem;
+    }
+    .act-header.accent-nat .act-kicker { color: var(--accent-2); }
+    .act-header.accent-ny  .act-kicker { color: var(--accent-ny); }
+
+    .act-place {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.8vw, 1.65rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .prose-block {
+      font-family: var(--active-font);
+      font-size: var(--reader-size);
+      line-height: var(--reader-lh);
+      color: var(--text);
+    }
+    .prose-block p {
+      margin: 0 0 var(--reader-gap);
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+      border-radius: 6px;
+    }
+    .prose-block p.lead-para::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 3.45em;
+      line-height: 0.78;
+      padding-right: 0.13em;
+      padding-top: 0.06em;
+      color: var(--accent);
+    }
+    .prose-block p.dialogue {
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--dialogue-bar);
+    }
+    .prose-block p.bookmarked,
+    .answering-machine.bookmarked {
+      background: var(--bm-bg);
+      box-shadow: -3px 0 0 var(--accent);
+      padding: 0.5rem 0.7rem;
+      margin-left: -0.7rem;
+      margin-right: -0.7rem;
+    }
+
+    .answering-machine {
+      margin: 2rem -0.35rem;
+      padding: 1.05rem 1.2rem 1.15rem;
+      border-radius: 12px;
+      background: var(--am-bg);
+      border: 1px solid var(--am-border);
+    }
+    .am-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      color: var(--led);
+    }
+    .am-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--led);
+      box-shadow: 0 0 8px var(--led);
+      animation: ledPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+    .prose-block p.am-voice {
+      margin: 0;
+      padding-left: 0;
+      border-left: none;
+      font-style: italic;
+    }
+
+    .scene-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 3.2rem 0 2.8rem;
+    }
+    .scene-divider span {
+      width: 72px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ======================================================
+       SHEETS (TOC & AJUSTES)
+       ====================================================== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 55;
       background: var(--backdrop);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 240ms ease;
+      transition: opacity 220ms ease;
     }
     .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
 
-    /* Sheets (Bottom-Sheet no celular, Modal/Panel elegante no desktop) */
     .sheet {
       position: fixed;
       z-index: 60;
       left: 0;
       right: 0;
       bottom: 0;
-      max-height: 84vh;
-      background: var(--surface-sheet);
+      max-height: 82vh;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-bottom: none;
-      border-radius: 22px 22px 0 0;
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.48);
+      border-radius: 20px 20px 0 0;
       padding: 0.65rem calc(1.1rem + var(--safe-right)) calc(1.3rem + var(--safe-bottom)) calc(1.1rem + var(--safe-left));
       transform: translateY(104%);
-      transition: transform 300ms var(--ease-out);
+      transition: transform 280ms var(--ease);
       overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
     }
-
     .sheet.open { transform: translateY(0); }
 
     @media (min-width: 768px) {
@@ -417,51 +958,39 @@
         right: auto;
         bottom: auto;
         top: 66px;
-        width: min(600px, calc(100vw - 2rem));
-        max-height: calc(100vh - 96px);
-        border-radius: 18px;
+        width: min(500px, calc(100vw - 2rem));
+        border-radius: 16px;
         border-bottom: 1px solid var(--border);
-        padding: 1.15rem 1.35rem 1.35rem;
-        transform: translateX(-50%) translateY(-16px) scale(0.98);
+        padding: 1.1rem 1.25rem 1.25rem;
+        transform: translateX(-50%) translateY(-12px);
         opacity: 0;
         pointer-events: none;
-        transition: transform 240ms var(--ease-out), opacity 200ms ease;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
       }
-      .sheet.open {
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-        pointer-events: auto;
-      }
+      .sheet.open { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
       .sheet-handle { display: none; }
     }
 
     .sheet-handle {
-      width: 42px;
+      width: 38px;
       height: 4px;
       border-radius: 99px;
       background: var(--border);
-      margin: 0.25rem auto 0.85rem;
+      margin: 0.2rem auto 0.8rem;
     }
-
     .sheet-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
-      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border-soft);
     }
-
     .sheet-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text);
       margin: 0;
-      letter-spacing: 0.01em;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
     }
-
     .sheet-close {
       width: 34px;
       height: 34px;
@@ -470,229 +999,91 @@
       background: transparent;
       color: var(--text-soft);
       font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
     }
-    .sheet-close:hover { border-color: var(--accent); color: var(--text); }
 
-    /* Controles dentro do sheet de ajustes */
-    .settings-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.05rem;
-    }
-
-    .ctrl-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.48rem;
-    }
-
+    .settings-grid { display: flex; flex-direction: column; gap: 0.95rem; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 0.42rem; }
     .ctrl-label {
       font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
       font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
-
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
-      gap: 0.42rem;
-    }
-
+    .segmented { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 0.38rem; }
     .seg-btn {
-      min-height: 42px;
-      padding: 0.45rem 0.65rem;
+      min-height: 40px;
+      padding: 0.4rem 0.6rem;
       border-radius: 10px;
       border: 1px solid var(--border-soft);
-      background: var(--surface);
+      background: var(--bg-elev);
       color: var(--text-soft);
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
+    }
+    .seg-btn.active { border-color: var(--accent); background: var(--badge-bg); color: var(--accent); }
+
+    .toc-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.72rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .toc-item.active { border-color: var(--accent); background: var(--badge-bg); }
+    .toc-badge {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      transition: all var(--transition-ui);
-    }
-
-    .seg-btn:hover { border-color: var(--border); color: var(--text); }
-    .seg-btn.active {
+      font-family: var(--font-display);
+      font-weight: 700;
       background: var(--badge-bg);
-      border-color: var(--accent);
-      color: var(--badge-text);
+      color: var(--accent);
     }
-
-    .theme-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    .sheet-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-    }
-
-    .sheet-toggle-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
-    .sheet-toggle-text strong { font-size: 0.86rem; color: var(--text); }
-    .sheet-toggle-text span { font-size: 0.74rem; color: var(--text-muted); }
-
-    .switch-btn {
-      width: 48px;
-      height: 28px;
-      border-radius: 99px;
-      border: 1px solid var(--border-soft);
-      background: rgba(128, 128, 128, 0.22);
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 200ms ease, border-color 200ms ease;
-    }
-    .switch-btn::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
+    .toc-body { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 0.1rem; }
+    .toc-title { font-size: 0.88rem; font-weight: 600; }
+    .toc-meta { font-size: 0.73rem; color: var(--text-muted); }
+    .toc-check {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: var(--text);
-      transition: transform 200ms var(--ease-out);
-    }
-    .switch-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .switch-btn.active::after {
-      transform: translateX(20px);
-      background: var(--accent-ink);
-    }
-
-    /* Itens do índice de atos (TOC) */
-    .toc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.52rem;
-    }
-
-    .toc-item {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 0.78rem 0.9rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: all var(--transition-ui);
-    }
-
-    .toc-item:hover { border-color: var(--accent); }
-    .toc-item.active {
-      border-color: var(--accent);
-      background: var(--badge-bg);
-    }
-
-    .toc-badge {
-      flex-shrink: 0;
-      min-width: 54px;
-      text-align: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.3rem 0.45rem;
-      border-radius: 8px;
-      background: rgba(234, 179, 8, 0.14);
-      color: var(--accent);
-    }
-    .toc-item.accent-nat .toc-badge { background: var(--accent-2-soft); color: var(--accent-2); }
-    .toc-item.accent-ny  .toc-badge { background: rgba(251, 146, 60, 0.15); color: var(--accent-ny); }
-
-    .toc-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
-      min-width: 0;
-      flex: 1;
-    }
-    .toc-title {
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .toc-meta {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-    }
-
-    .toc-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
       border: 1px solid var(--border-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: transparent;
-      flex-shrink: 0;
     }
-    .toc-item.read .toc-check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-    }
+    .toc-item.read .toc-check { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
     .bookmark-box {
-      margin-top: 0.95rem;
-      padding: 0.8rem 0.9rem;
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.85rem;
       border-radius: 12px;
       border: 1px dashed var(--border);
       background: var(--bm-bg);
-      display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
     .bookmark-box.has-bm { display: flex; }
-    .bookmark-box-text {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .bookmark-box-text strong { color: var(--accent); }
-    .bookmark-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
-    .bm-mini-btn {
-      padding: 0.36rem 0.7rem;
+    .bookmark-text { font-size: 0.78rem; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bm-btn {
+      padding: 0.34rem 0.68rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-solid);
@@ -701,1337 +1092,243 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .bm-mini-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
+    .bm-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-    /* Barra inferior mobile (thumb-friendly) */
-    .mobile-dock {
-      position: fixed;
-      left: 50%;
-      bottom: calc(0.65rem + var(--safe-bottom));
-      transform: translateX(-50%) translateY(0);
-      z-index: 39;
-      display: flex;
-      align-items: center;
-      gap: 0.2rem;
-      padding: 0.34rem;
+    .chapter-end {
+      padding: 2rem calc(1.2rem + var(--safe-right)) calc(5.4rem + var(--safe-bottom)) calc(1.2rem + var(--safe-left));
+      text-align: center;
+      border-top: 1px solid var(--border-soft);
+    }
+    @media (min-width: 768px) { .chapter-end { padding-bottom: 3rem; } }
+    .end-mark { font-family: var(--font-display); font-style: italic; font-size: 1.65rem; color: var(--accent); margin: 0 0 1rem; }
+    .end-actions { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+    .end-btn {
+      padding: 0.56rem 1.2rem;
       border-radius: 999px;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      transition: transform 280ms var(--ease-out), opacity 220ms ease;
-    }
-
-    .mobile-dock.hidden {
-      transform: translateX(-50%) translateY(150%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .dock-btn {
-      min-width: 60px;
-      height: 44px;
-      padding: 0 0.75rem;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
+      background: var(--surface);
+      color: var(--text);
       font-family: var(--font-sans);
-      font-size: 0.68rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.14rem;
+      text-decoration: none;
       cursor: pointer;
-      transition: all 180ms ease;
     }
-    .dock-btn:active { transform: scale(0.94); }
-    .dock-btn.active {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-    }
+    .end-btn:hover { border-color: var(--accent); }
 
-    @media (min-width: 768px) {
-      .mobile-dock { display: none; }
-    }
-
-    /* Toast discreto */
     .toast {
       position: fixed;
       left: 50%;
-      top: calc(70px + var(--safe-top));
-      transform: translateX(-50%) translateY(-16px);
+      top: calc(68px + var(--safe-top));
+      transform: translateX(-50%) translateY(-14px);
       z-index: 80;
-      padding: 0.52rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
       background: var(--surface-solid);
       border: 1px solid var(--accent);
       color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 240ms var(--ease-out), opacity 220ms ease;
-      max-width: calc(100vw - 2rem);
-      text-align: center;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Banner de continuar leitura */
-    .resume-banner {
-      position: fixed;
-      left: 50%;
-      bottom: calc(4.8rem + var(--safe-bottom));
-      transform: translateX(-50%) translateY(150%);
-      z-index: 44;
-      background: var(--surface-solid);
-      border: 1px solid var(--accent);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
-      border-radius: 999px;
-      padding: 0.48rem 0.55rem 0.48rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      max-width: calc(100vw - 1.5rem);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 320ms var(--ease-out), opacity 240ms ease;
-    }
-
-    @media (min-width: 768px) {
-      .resume-banner { bottom: 1.4rem; }
-    }
-
-    .resume-banner.visible {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .resume-text {
-      font-size: 0.8rem;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .resume-go {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      border-radius: 999px;
-      padding: 0.38rem 0.85rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .resume-close {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0.2rem 0.4rem;
-    }
-
-    /* Hero / Capa editorial com silhueta de pinheiros */
-    .hero {
-      position: relative;
-      z-index: 3;
-      background-image: var(--hero-grad);
-      padding: calc(5.2rem + var(--safe-top)) calc(1.15rem + var(--safe-right)) 3.4rem calc(1.15rem + var(--safe-left));
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-forest {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 58px;
-      z-index: 1;
-      pointer-events: none;
-      color: var(--forest-fill);
-    }
-
-    .hero-divider-bar {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-      position: relative;
-      z-index: 3;
-    }
-
-    .vhs-stamp {
-      display: none;
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 0.85rem;
-      text-shadow: 0 0 10px var(--accent-glow);
-    }
-    [data-theme="vhs"] .vhs-stamp { display: inline-block; }
-
-    .crest-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.05rem;
-    }
-
-    .crest-svg {
-      width: 80px;
-      height: 80px;
-      filter: drop-shadow(0 0 22px var(--accent-glow));
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.55rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
-    }
-
-    .eyebrow-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent-2);
-    }
-
-    .work-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(1.22rem, 3vw, 1.75rem);
-      letter-spacing: 0.04em;
-      color: var(--text-soft);
-      margin: 0 0 0.35rem;
-      font-style: italic;
-    }
-
-    .chapter-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(2.15rem, 7vw, 3.95rem);
-      line-height: 1.05;
-      letter-spacing: -0.015em;
-      margin: 0 auto 1.15rem;
-      color: var(--text);
-      max-width: 17ch;
-    }
-
-    .hero-subtitle {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(0.95rem, 2.6vw, 1.05rem);
-      color: var(--text-soft);
-      max-width: 54ch;
-      margin: 0 auto 1.5rem;
-      line-height: 1.62;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0.6rem 1.25rem;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all var(--transition-ui);
-    }
-
-    .hero-btn.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      box-shadow: 0 8px 24px var(--accent-glow);
-    }
-    .hero-btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .hero-btn.secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .hero-btn.secondary:hover { border-color: var(--accent); }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem 0.55rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.32rem 0.75rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      color: var(--text-soft);
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-    .stat-chip strong { color: var(--text); font-weight: 700; }
-    .stat-chip.rating {
-      border-color: var(--border);
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-weight: 700;
-    }
-
-    /* Ficha AO3 expansível */
-    .ao3-details {
-      max-width: 680px;
-      margin: 0 auto 1.45rem;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .ao3-details summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 0.85rem 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-soft);
-      user-select: none;
-    }
-    .ao3-details summary::-webkit-details-marker { display: none; }
-    .ao3-details summary::after {
-      content: "+";
-      font-size: 1.2rem;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .ao3-details[open] summary::after { content: "–"; }
-
-    .ao3-body {
-      padding: 0 1.05rem 1.05rem;
-      border-top: 1px solid var(--border-soft);
-      font-size: 0.84rem;
-      line-height: 1.6;
-      color: var(--text-soft);
-    }
-
-    .ao3-grid {
-      display: grid;
-      grid-template-columns: 118px 1fr;
-      gap: 0.5rem 0.85rem;
-      margin-top: 0.85rem;
-    }
-
-    .ao3-key {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding-top: 0.12rem;
-    }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-
-    .tag-pill {
-      display: inline-block;
-      padding: 0.2rem 0.58rem;
-      border-radius: 6px;
-      background: var(--accent-2-soft);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      color: var(--text);
-      font-size: 0.73rem;
-    }
-    [data-theme="vhs"] .tag-pill { border-color: rgba(251, 191, 36, 0.28); }
-    [data-theme="cream"] .tag-pill { border-color: rgba(3, 105, 161, 0.22); }
-    [data-theme="oled"] .tag-pill { border-color: rgba(96, 165, 250, 0.25); }
-
-    /* Barra de navegação entre atos */
-    .act-nav {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: center;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding: 0.25rem 0.2rem 0.35rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .act-nav::-webkit-scrollbar { display: none; }
-
-    .act-pill {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      min-height: 38px;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      color: var(--text-soft);
       font-size: 0.78rem;
-      transition: all var(--transition-ui);
-    }
-
-    .act-pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .act-pill.accent-nat .act-pill-dot { background: var(--accent-2); }
-    .act-pill.accent-ny  .act-pill-dot { background: var(--accent-ny); }
-
-    .act-pill:hover, .act-pill.active {
-      border-color: var(--accent);
-      background: var(--badge-bg);
-      color: var(--text);
-    }
-
-    .act-pill-num {
-      font-family: var(--font-display);
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.9rem;
-    }
-    .act-pill.accent-nat .act-pill-num { color: var(--accent-2); }
-    .act-pill.accent-ny  .act-pill-num { color: var(--accent-ny); }
-
-    /* Corpo principal do capítulo */
-    .reader-main {
-      position: relative;
-      z-index: 3;
-      max-width: var(--reader-width);
-      margin: 0 auto;
-      padding: 2.2rem calc(1.35rem + var(--safe-right)) 3.5rem calc(1.35rem + var(--safe-left));
-      transition: max-width 250ms ease;
-    }
-
-    .act-section { scroll-margin-top: 76px; }
-
-    .act-header {
-      margin: 0.8rem 0 2.15rem;
-      padding: 1.15rem 1.25rem 1.15rem 1.3rem;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-left: 3px solid var(--accent);
-    }
-    .act-header.accent-nat { border-left-color: var(--accent-2); }
-    .act-header.accent-ny  { border-left-color: var(--accent-ny); }
-
-    .act-kicker {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.6rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .act-numeral {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.16rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .act-header.accent-nat .act-numeral { color: var(--accent-2); }
-    .act-header.accent-ny  .act-numeral { color: var(--accent-ny); }
-
-    .act-sep { width: 22px; height: 1px; background: var(--border); }
-
-    .act-time {
-      font-family: var(--font-mono);
-      font-size: 1.08rem;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .act-readtime {
-      margin-left: auto;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .act-place {
-      margin: 0 0 0.6rem;
-      font-family: var(--font-display);
-      font-size: clamp(1.22rem, 3.6vw, 1.48rem);
       font-weight: 600;
-      color: var(--text);
-      line-height: 1.24;
-    }
-
-    .act-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.9rem;
-    }
-
-    .act-pov {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-soft);
-    }
-
-    .act-location {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.14rem 0.55rem;
-      border-radius: 999px;
-      background: var(--border-soft);
-      color: var(--text-soft);
-    }
-
-    /* Selo de camisa varsity de Wiskayok High */
-    .jersey-tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.84rem;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      padding: 0.22rem 0.5rem;
-      border-radius: 6px;
-      background: var(--badge-bg);
-      border: 1px solid var(--border);
-      color: var(--badge-text);
-      font-variant-numeric: tabular-nums;
-    }
-    .act-header.accent-nat .jersey-tag {
-      background: var(--accent-2-soft);
-      border-color: rgba(56, 189, 248, 0.36);
-      color: var(--accent-2);
-    }
-    .act-header.accent-ny .jersey-tag {
-      background: rgba(251, 146, 60, 0.14);
-      border-color: rgba(251, 146, 60, 0.38);
-      color: var(--accent-ny);
-    }
-    [data-theme="vhs"] .act-header.accent-nat .jersey-tag {
-      border-color: rgba(251, 191, 36, 0.38);
-    }
-    [data-theme="cream"] .act-header.accent-nat .jersey-tag {
-      border-color: rgba(3, 105, 161, 0.32);
-    }
-
-    /* Fita K7 · Mixtape '96 da Nat (Vibe Sophie Thatcher) */
-    .cassette-details {
-      margin-top: -0.7rem;
-      margin-bottom: 1.45rem;
-    }
-    .cassette-shell {
-      margin-top: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-    .cassette-art-wrap {
-      display: flex;
-      justify-content: center;
-    }
-    .cassette-svg {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-    }
-    .cassette-intro {
-      margin: 0;
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--text-soft);
-      text-align: center;
-    }
-    .mixtape-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.45rem;
-    }
-    .mixtape-link {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.56rem 0.72rem;
-      border-radius: 10px;
-      text-decoration: none;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      transition: all var(--transition-ui);
-    }
-    .mixtape-link:hover {
-      border-color: var(--accent);
-      background: var(--badge-bg);
-      transform: translateY(-1px);
-    }
-    .mixtape-num {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      color: var(--accent);
-      flex-shrink: 0;
-      min-width: 2ch;
-    }
-    .mixtape-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      flex: 1;
-      line-height: 1.25;
-    }
-    .mixtape-song {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .mixtape-artist {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .mixtape-note {
-      display: block;
-      margin-top: 0.12rem;
-      font-size: 0.68rem;
-      color: var(--accent-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    [data-theme="vhs"] .mixtape-note { color: var(--accent); }
-    .mixtape-go {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-    .mixtape-link:hover .mixtape-go { color: var(--accent); }
-
-    .pov-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-    }
-    .act-header.accent-nat .pov-dot { background: var(--accent-2); box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
-    .act-header.accent-ny  .pov-dot { background: var(--accent-ny); box-shadow: 0 0 8px rgba(251, 146, 60, 0.4); }
-
-    /* Tipografia literária */
-    .prose-block {
-      font-family: var(--active-font);
-      font-size: var(--reader-size);
-      line-height: var(--reader-lh);
-      color: var(--text);
-      letter-spacing: 0.002em;
-    }
-
-    .prose-block p {
-      margin: 0 0 var(--reader-gap);
-      text-wrap: pretty;
-      overflow-wrap: anywhere;
-      position: relative;
-      border-radius: 8px;
-      transition: background-color 220ms ease;
-    }
-
-    .prose-block p.bookmarked,
-    .answering-machine.bookmarked {
-      background: var(--bm-bg);
-      box-shadow: -3px 0 0 var(--accent);
-      padding: 0.55rem 0.75rem;
-      margin-left: -0.75rem;
-      margin-right: -0.75rem;
-    }
-
-    .prose-block p.bookmarked::after {
-      content: "Marcado";
-      display: inline-block;
-      margin-left: 0.55rem;
-      font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent-ink);
-      background: var(--accent);
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-      vertical-align: middle;
-    }
-
-    .prose-block em { font-style: italic; }
-
-    .prose-block p.lead-para::first-letter {
-      float: left;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 3.55em;
-      line-height: 0.78;
-      padding-right: 0.14em;
-      padding-top: 0.06em;
-      color: var(--accent);
-    }
-
-    .prose-block p.dialogue {
-      padding-left: 0.95rem;
-      border-left: 2px solid var(--dialogue-bar);
-    }
-
-    /* Bloco temático: Secretária eletrônica interativa da Misty (23:07 EDT) */
-    .answering-machine {
-      margin: 2rem -0.5rem;
-      padding: 1.1rem 1.25rem 1.25rem;
-      border-radius: 16px;
-      background: var(--am-bg);
-      border: 1px solid var(--am-border);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      position: relative;
-    }
-
-    .am-header {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 0.8rem;
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      letter-spacing: 0.07em;
-      color: var(--led);
-      flex-wrap: wrap;
-    }
-
-    .am-led {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--led);
-      box-shadow: 0 0 10px var(--led);
-      animation: ledPulse 1.5s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes ledPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.32; transform: scale(0.86); }
-    }
-
-    .am-bars {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 15px;
-    }
-
-    .am-bars i {
-      display: block;
-      width: 3px;
-      border-radius: 2px;
-      background: var(--led);
-      opacity: 0.45;
-      height: 5px;
-      transition: height 180ms ease, opacity 180ms ease;
-    }
-
-    .am-bars.playing i {
-      opacity: 0.95;
-      animation: eq 0.95s ease-in-out infinite;
-    }
-    .am-bars.playing i:nth-child(1) { height: 7px; animation-delay: 0s; }
-    .am-bars.playing i:nth-child(2) { height: 14px; animation-delay: 0.16s; }
-    .am-bars.playing i:nth-child(3) { height: 9px; animation-delay: 0.32s; }
-    .am-bars.playing i:nth-child(4) { height: 15px; animation-delay: 0.1s; }
-    .am-bars.playing i:nth-child(5) { height: 10px; animation-delay: 0.24s; }
-
-    @keyframes eq {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1.1); }
-    }
-
-    .am-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px dashed var(--am-border);
-    }
-
-    .am-play-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      min-height: 36px;
-      padding: 0 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--led);
-      background: rgba(239, 68, 68, 0.14);
-      color: var(--am-text);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 180ms ease;
-    }
-    .am-play-btn:hover { background: var(--led); color: #fff; }
-    .am-play-btn .icon-pause { display: none; }
-    .am-play-btn.playing .icon-play { display: none; }
-    .am-play-btn.playing .icon-pause { display: block; }
-
-    .am-track {
-      flex: 1;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-    [data-theme="cream"] .am-track { background: rgba(42, 24, 20, 0.14); }
-
-    .am-progress {
-      height: 100%;
-      width: 0%;
-      background: var(--led);
-      box-shadow: 0 0 8px var(--led);
-      transition: width 220ms linear;
-    }
-
-    .am-timer {
-      font-family: var(--font-mono);
-      font-size: 0.98rem;
-      color: var(--led);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .prose-block p.am-voice {
-      margin: 0;
-      padding-left: 0;
-      border-left: none;
-      color: var(--am-text);
-      font-style: italic;
-    }
-
-    /* Divisor de cenas */
-    .scene-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      margin: 3.4rem 0 3rem;
-      color: var(--accent);
-      opacity: 0.85;
-    }
-
-    .div-line {
-      flex: 1;
-      max-width: 150px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-    }
-
-    /* Rodapé */
-    .chapter-end {
-      margin-top: 2.5rem;
-      padding: 2.4rem calc(1.25rem + var(--safe-right)) calc(5.5rem + var(--safe-bottom)) calc(1.25rem + var(--safe-left));
-      text-align: center;
-      border-top: 1px solid var(--border-soft);
-      position: relative;
-      z-index: 3;
-      background-image: radial-gradient(ellipse 70% 60% at 50% 100%, var(--accent-glow), transparent 72%);
-    }
-
-    @media (min-width: 768px) {
-      .chapter-end { padding-bottom: 3.8rem; }
-    }
-
-    .end-card {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 2rem 1.45rem;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-    }
-
-    .end-mark {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.6rem, 4vw, 2rem);
-      color: var(--accent);
-      margin: 0 0 0.45rem;
-    }
-
-    .end-sub {
-      font-size: 0.88rem;
-      color: var(--text-soft);
-      margin: 0 auto 1.45rem;
-      max-width: 44ch;
-      line-height: 1.6;
-    }
-
-    .end-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-    }
-
-    .end-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0.6rem 1.15rem;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      border: 1px solid var(--accent);
-      color: var(--badge-text);
-      text-decoration: none;
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all var(--transition-ui);
-    }
-    .end-btn:hover { background: var(--accent); color: var(--accent-ink); }
-    .end-btn.primary { background: var(--accent); color: var(--accent-ink); }
-    .end-btn.primary:hover { filter: brightness(1.08); }
-
-    .credits {
-      margin-top: 1.85rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Botão flutuante de topo (desktop) */
-    .to-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 38;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--accent);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       opacity: 0;
-      transform: translateY(14px);
       pointer-events: none;
-      transition: all var(--transition-ui);
+      transition: all 220ms var(--ease);
     }
-    @media (min-width: 768px) { .to-top { display: flex; } }
-    .to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .to-top:hover { background: var(--accent); color: var(--accent-ink); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Mobile refinement */
-    @media (max-width: 767px) {
-      .hero { padding-top: calc(4.7rem + var(--safe-top)); padding-bottom: 2.8rem; }
+    @media (max-width: 640px) {
       .brand-meta { display: none; }
       .icon-btn span.hide-sm { display: none; }
-      .icon-btn { padding: 0; width: 38px; height: 38px; }
-      .ao3-grid { grid-template-columns: 1fr; gap: 0.2rem 0; }
-      .ao3-key { margin-top: 0.5rem; }
-      .act-nav { justify-content: flex-start; }
-      .act-header { padding: 1rem 1rem 1rem 1.05rem; margin-bottom: 1.7rem; }
-      .act-readtime { width: 100%; margin-left: 0; }
-      .reader-main { padding: 1.65rem calc(1.05rem + var(--safe-right)) 2.5rem calc(1.05rem + var(--safe-left)); }
-      .prose-block p.dialogue { padding-left: 0.72rem; }
-      .prose-block p.lead-para::first-letter { font-size: 3.1em; padding-right: 0.12em; }
-      .prose-block p.bookmarked,
-      .answering-machine.bookmarked {
-        margin-left: -0.45rem;
-        margin-right: -0.45rem;
-        padding: 0.5rem 0.55rem;
-      }
-      .answering-machine { margin: 1.6rem 0; padding: 0.95rem 1rem 1.05rem; }
-      .am-controls { flex-wrap: wrap; }
-      .am-timer { margin-left: auto; }
-      .am-track { min-width: 110px; }
-      .end-card { padding: 1.6rem 1.15rem; }
-    }
-
-    @media (max-width: 380px) {
-      .crest-svg { width: 64px; height: 64px; }
-      .hero-btn { width: 100%; }
-      .dock-btn { min-width: 54px; padding: 0 0.55rem; }
+      .icon-btn { width: 36px; padding: 0; }
+      .tracklist { grid-template-columns: 1fr; }
+      .intro-cards { gap: 0.65rem; }
+      .char-label { padding: 0.55rem 0.65rem; }
+      .reader-main { padding: 0.4rem calc(1.05rem + var(--safe-right)) 2.6rem calc(1.05rem + var(--safe-left)); }
+      .mixtape-deck { padding: 1.1rem 0.95rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      #fireflies-canvas { display: none; }
     }
 
     @media print {
-      .topbar, .to-top, .mobile-dock, .resume-banner, .sheet, .sheet-backdrop, .toast, #fireflies-canvas, .act-nav, .hero-cta-row, .am-controls { display: none !important; }
+      .intro-stage, .topbar, .mobile-dock, .mini-player, .sheet, .sheet-backdrop, .toast, .mixtape-section, .act-nav { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
-      body::before, body::after { display: none !important; }
-      .hero { padding: 1rem 0; border-bottom: 1px solid #ccc; }
-      .hero-forest { display: none; }
-      .reader-main { max-width: 100%; padding: 0; }
-      .act-header { border: 1px solid #ccc; background: #f8f8f8; }
-      .answering-machine { border: 1px solid #999; background: #f5f5f5; box-shadow: none; }
-      .prose-block { font-size: 11.5pt !important; line-height: 1.55 !important; }
     }
   </style>
 </head>
-<body>
-  <canvas id="fireflies-canvas" aria-hidden="true"></canvas>
+<body class="intro-locked">
+  <!-- Abertura animada limpa com Lottie (#5) e Natalie (#7) -->
+  <section class="intro-stage" id="intro-stage" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-shell">
+      <div class="intro-top">
+        <button type="button" class="intro-skip" id="intro-skip-btn">Pular</button>
+      </div>
 
-  <!-- Barra fixa de leitura -->
+      <div class="intro-heading">
+        <p class="intro-work">Honeysuckle &amp; Fireflies</p>
+        <h2 class="intro-title" id="intro-title">Capítulo 5: O Peso da Água Doce</h2>
+      </div>
+
+      <div class="intro-cards">
+        <figure class="char-card lottie" style="margin:0">
+          <img src="./assets/lottie.jpg" alt="Lottie Matthews" loading="eager" decoding="async" />
+          <div class="char-fade" aria-hidden="true"></div>
+          <figcaption class="char-label">
+            <span class="char-name">Lottie</span>
+            <span class="char-num">#5</span>
+          </figcaption>
+        </figure>
+
+        <figure class="char-card natalie" style="margin:0">
+          <img src="./assets/natalie.jpg" alt="Natalie Scatorccio" loading="eager" decoding="async" />
+          <div class="char-fade" aria-hidden="true"></div>
+          <figcaption class="char-label">
+            <span class="char-name">Natalie</span>
+            <span class="char-num">#7</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="intro-actions">
+        <button type="button" class="intro-enter" id="enter-chapter-btn">Abrir Capítulo 5</button>
+        <button type="button" class="intro-resume" id="intro-resume-btn">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra superior -->
   <header class="topbar" id="topbar">
     <div class="progress-track" aria-hidden="true">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
     <div class="topbar-inner">
-      <a href="#topo" class="brand" aria-label="Voltar ao início">
-        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 6L52 27L32 58L12 27L32 6Z" fill="rgba(234,179,8,0.14)" stroke="var(--accent)" stroke-width="2.4"/>
-          <path d="M22 27C14 23 11 16 18 14C23 12 28 19 32 26C36 19 41 12 46 14C53 16 50 23 42 27" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M24 35H40M26 42H38" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="32" cy="19" r="2.6" fill="var(--accent)"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-title">Honeysuckle &amp; Fireflies</span>
-          <span class="brand-meta" id="live-status">Capítulo 5 · Ato I · ~56 min restantes</span>
-        </div>
+      <a href="#topo" class="brand">
+        <span class="brand-title">Honeysuckle &amp; Fireflies</span>
+        <span class="brand-meta" id="live-status">Capítulo 5 · ~56 min</span>
       </a>
-
       <div class="topbar-actions">
         <span class="pct-badge" id="pct-badge">0%</span>
-        <button class="icon-btn" id="open-toc-top" type="button" aria-label="Índice dos atos" aria-controls="toc-sheet" aria-expanded="false">
+        <a href="#mixtape" class="icon-btn" aria-label="Mixtape 96">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="hide-sm">Mixtape</span>
+        </a>
+        <button class="icon-btn" id="open-toc-top" type="button" aria-label="Atos">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
           <span class="hide-sm">Atos</span>
         </button>
-        <button class="icon-btn" id="open-settings-top" type="button" aria-label="Ajustes de leitura" aria-controls="settings-sheet" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--surface-solid)"/><circle cx="15" cy="17" r="2.2" fill="var(--surface-solid)"/></svg>
+        <button class="icon-btn" id="open-settings-top" type="button" aria-label="Ajustes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface-solid)"/><circle cx="15" cy="17" r="2" fill="var(--surface-solid)"/></svg>
           <span class="hide-sm">Leitura</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Capa editorial Yellowjackets × Honeysuckle & Fireflies -->
-  <section class="hero" id="topo">
-    <div class="hero-inner">
-      <div class="vhs-stamp">PLAY ▷ SP · 1996 / AU · 00:05:00</div>
+  <!-- Mini-player flutuante quando a música toca fora da seção -->
+  <div class="mini-player" id="mini-player">
+    <span class="mini-label" id="mini-label">Violet — Hole</span>
+    <button type="button" class="mini-btn play" id="mini-toggle" aria-label="Tocar ou pausar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" id="mini-icon"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <button type="button" class="mini-btn" id="mini-next" aria-label="Próxima faixa">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+    </button>
+  </div>
 
-      <div class="crest-wrap" aria-hidden="true">
-        <svg class="crest-svg" viewBox="0 0 96 96" fill="none">
-          <path d="M48 8L78 24V50C78 68 64 81 48 88C32 81 18 68 18 50V24L48 8Z" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="2.2"/>
-          <path d="M48 16L70 28V49C70 63 59 73 48 79C37 73 26 63 26 49V28L48 16Z" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <path d="M48 44C39 32 25 27 25 36C25 43 35 46 48 48" stroke="var(--accent-2)" stroke-width="2.1" stroke-linecap="round"/>
-          <path d="M48 44C57 32 71 27 71 36C71 43 61 46 48 48" stroke="var(--accent-2)" stroke-width="2.1" stroke-linecap="round"/>
-          <ellipse cx="48" cy="52" rx="7.5" ry="13.5" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2"/>
-          <path d="M41.5 48H54.5M40.8 53H55.2M42.2 58H53.8" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="48" cy="34" r="3.2" fill="var(--accent)"/>
-          <circle cx="33" cy="24" r="1.8" fill="var(--accent)" opacity="0.85"/>
-          <circle cx="63" cy="24" r="1.8" fill="var(--accent)" opacity="0.85"/>
-          <circle cx="48" cy="72" r="1.6" fill="var(--accent-2)" opacity="0.8"/>
-          <path d="M37 68C40 71 44 72 48 72C52 72 56 71 59 68" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+  <!-- Capa limpa -->
+  <section class="hero" id="topo">
+    <p class="work-title">Honeysuckle &amp; Fireflies</p>
+    <h1 class="chapter-title">Capítulo 5: O Peso da Água Doce</h1>
+    <p class="hero-meta">Yellowjackets AU · 12.304 palavras · ~56 min</p>
+    <nav class="act-nav" aria-label="Atos do capítulo">
+        <a href="#ato-1" class="act-pill accent-lottie" data-act-link="ato-1">Ato I</a>
+        <a href="#ato-2" class="act-pill accent-nat" data-act-link="ato-2">Ato II</a>
+        <a href="#ato-3" class="act-pill accent-ny" data-act-link="ato-3">Ato III</a>
+        <a href="#ato-4" class="act-pill accent-nat" data-act-link="ato-4">Ato IV</a>
+        <a href="#ato-5" class="act-pill accent-lottie" data-act-link="ato-5">Ato V</a>
+    </nav>
+  </section>
+
+  <!-- Seção dedicada: Mixtape '96 com áudio real -->
+  <section class="mixtape-section" id="mixtape" aria-label="Mixtape 96 da Nat">
+    <div class="mixtape-deck" id="mixtape-deck">
+      <div class="mix-head">
+        <h2 class="mix-title">Mixtape '96</h2>
+        <span class="mix-sub">NAT #7 · SIDE A</span>
+      </div>
+
+      <div class="cassette-wrap" aria-hidden="true">
+        <svg class="cassette-svg" viewBox="0 0 360 132" fill="none">
+          <rect x="2" y="2" width="356" height="128" rx="14" fill="var(--bg-elev)" stroke="var(--border)" stroke-width="2"/>
+          <rect x="18" y="14" width="324" height="72" rx="8" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="30" y="34" fill="var(--accent)" font-family="VT323, monospace" font-size="19" letter-spacing="1.2">NAT '96 · SIDE A</text>
+          <text x="330" y="34" text-anchor="end" fill="var(--text-muted)" font-family="VT323, monospace" font-size="17" letter-spacing="1">#7 · 90 MIN</text>
+          <line x1="30" y1="43" x2="330" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <!-- Carretel esquerdo -->
+          <g class="cassette-reel">
+            <circle cx="118" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="118" cy="64" r="4" fill="var(--accent)"/>
+            <path d="M118 53V57M118 71V75M107 64H111M125 64H129" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Janela da fita -->
+          <rect x="148" y="54" width="64" height="20" rx="5" fill="var(--bg)" stroke="var(--border-soft)" stroke-width="1.2"/>
+          <path d="M156 64H204" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+
+          <!-- Carretel direito -->
+          <g class="cassette-reel">
+            <circle cx="242" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="242" cy="64" r="4" fill="var(--accent)"/>
+            <path d="M242 53V57M242 71V75M231 64H235M249 64H253" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <path d="M74 130L88 100H272L286 130" fill="var(--surface-solid)" stroke="var(--border-soft)" stroke-width="1.4"/>
+          <circle cx="112" cy="115" r="4" fill="var(--border)"/>
+          <circle cx="180" cy="115" r="5" fill="var(--accent)" opacity="0.7"/>
+          <circle cx="248" cy="115" r="4" fill="var(--border)"/>
         </svg>
       </div>
 
-      <div class="eyebrow">
-        <span>Yellowjackets</span>
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>No Plane Crash AU</span>
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>PT-BR</span>
+      <div class="now-playing">
+        <div class="np-track" id="np-track">01 · Violet</div>
+        <div class="np-artist" id="np-artist">Hole</div>
       </div>
 
-      <p class="work-title">Honeysuckle &amp; Fireflies</p>
-      <h1 class="chapter-title">Capítulo 5: O Peso da Água Doce</h1>
-      <p class="hero-subtitle">Uma única tarde e noite contínua entre o vinil vermelho da lanchonete de Diane, o cascalho morno da fazenda em Washington e o zumbido elétrico de Nova York.</p>
+      <div class="mix-progress-row">
+        <span class="mix-time" id="mix-cur">0:00</span>
+        <input type="range" class="mix-seek" id="mix-seek" min="0" max="100" value="0" aria-label="Progresso da música" />
+        <span class="mix-time" id="mix-dur" style="text-align:right">0:30</span>
+      </div>
 
-      <div class="hero-cta-row">
-        <a href="#ato-1" class="hero-btn primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          Começar leitura
-        </a>
-        <button type="button" class="hero-btn secondary" id="hero-open-toc">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
-          Ver os 5 atos
+      <div class="mix-controls">
+        <button type="button" class="mix-ctrl" id="mix-prev" aria-label="Faixa anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="mix-ctrl play" id="mix-play" aria-label="Tocar ou pausar">
+          <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button type="button" class="mix-ctrl" id="mix-next" aria-label="Próxima faixa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
       </div>
 
-      <div class="stats-row">
-        <span class="stat-chip rating">Mature (Não Explícito)</span>
-        <span class="stat-chip"><strong>12.304</strong> palavras</span>
-        <span class="stat-chip"><strong>~56 min</strong> de leitura</span>
-        <span class="stat-chip"><strong>Terça 16:45</strong> → Quarta 02:30</span>
-      </div>
+      <p class="mix-error" id="mix-error">Não foi possível tocar a prévia agora — clique em ↗ para ouvir completa.</p>
 
-      <details class="ao3-details">
-        <summary>Ficha do Capítulo &amp; Avisos de Conteúdo</summary>
-        <div class="ao3-body">
-          <div class="ao3-grid">
-            <span class="ao3-key">Continuação de</span>
-            <span><em>Honeysuckle &amp; Fireflies</em> (obra original de <em>downbadalien</em> no AO3, retomada exatamente do final do Capítulo 4: <em>City Grown Willow</em>)</span>
+      <audio id="mix-audio" preload="none" playsinline></audio>
 
-            <span class="ao3-key">Relações</span>
-            <div class="tag-list">
-              <span class="tag-pill">Lottie Matthews / Natalie Scatorccio</span>
-              <span class="tag-pill">Taissa Turner / Van Palmer</span>
-              <span class="tag-pill">Shauna Shipman / Jackie Taylor</span>
-              <span class="tag-pill">Mari Ibarra &amp; Lottie</span>
-              <span class="tag-pill">Laura Lee &amp; Lottie</span>
-              <span class="tag-pill">Akilah / Travis</span>
-            </div>
-
-            <span class="ao3-key">Tags</span>
-            <div class="tag-list">
-              <span class="tag-pill">Slow Burn</span>
-              <span class="tag-pill">Farmer Lottie</span>
-              <span class="tag-pill">Medicated Lottie</span>
-              <span class="tag-pill">FBI Misty Quigley</span>
-              <span class="tag-pill">Tempo Presente</span>
-              <span class="tag-pill">Recuperação &amp; Trauma</span>
-            </div>
-
-            <span class="ao3-key">Camisas '96</span>
-            <span>#7 Nat · #5 Lottie · #8 Tai · #1 Van · #9 Jackie · #6 Shauna · #10 Mari · #2 Laura Lee · #11 Akilah</span>
-
-            <span class="ao3-key">Avisos</span>
-            <span>Menções não gráficas a violência doméstica passada, ansiedade diante do espelho, insônia, sonambulismo contido e vigilância à distância. Sem conteúdo sexual explícito.</span>
-
-            <span class="ao3-key">Dica mobile</span>
-            <span>Dê um <strong>duplo toque</strong> em qualquer parágrafo (ou use o botão <strong>Marcar</strong> na barra inferior) para salvar seu marcador de cena!</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="ao3-details cassette-details">
-        <summary>Fita K7 · Mixtape '96 da Nat (Vibe Sophie Thatcher)</summary>
-        <div class="ao3-body">
-          <div class="cassette-shell">
-            <div class="cassette-art-wrap" aria-hidden="true">
-              <svg class="cassette-svg" viewBox="0 0 320 120" fill="none">
-                <rect x="2" y="2" width="316" height="116" rx="12" fill="var(--surface-solid)" stroke="var(--border)" stroke-width="2"/>
-                <rect x="16" y="14" width="288" height="62" rx="6" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="1.2"/>
-                <text x="28" y="34" fill="var(--accent)" font-family="VT323, monospace" font-size="18" letter-spacing="1.4">NAT '96 · SIDE A · #7</text>
-                <text x="292" y="34" text-anchor="end" fill="var(--text-muted)" font-family="VT323, monospace" font-size="15">90 MIN</text>
-                <line x1="28" y1="42" x2="292" y2="42" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
-                <circle cx="104" cy="60" r="11" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
-                <circle cx="104" cy="60" r="3.5" fill="var(--accent)"/>
-                <circle cx="216" cy="60" r="11" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
-                <circle cx="216" cy="60" r="3.5" fill="var(--accent)"/>
-                <rect x="128" y="51" width="64" height="18" rx="4" fill="var(--bg)" stroke="var(--border-soft)" stroke-width="1.2"/>
-                <path d="M136 60H184" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-                <path d="M62 118L76 92H244L258 118" fill="var(--bg-elevated)" stroke="var(--border-soft)" stroke-width="1.4"/>
-                <circle cx="96" cy="105" r="3.5" fill="var(--border)"/>
-                <circle cx="224" cy="105" r="3.5" fill="var(--border)"/>
-                <circle cx="160" cy="105" r="4.5" fill="var(--accent)" opacity="0.65"/>
-              </svg>
-            </div>
-            <p class="cassette-intro">Trilha sonora sugerida para ler o capítulo — clássicos de <em>Yellowjackets</em> e referências musicais reais da <strong>Sophie Thatcher</strong>.</p>
-            <ul class="mixtape-list">
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Hole+Violet" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">01</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Violet</span>
-                    <span class="mixtape-artist">Hole</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=PJ+Harvey+Down+by+the+Water" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">02</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Down by the Water</span>
-                    <span class="mixtape-artist">PJ Harvey</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Portishead+Glory+Box" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">03</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Glory Box</span>
-                    <span class="mixtape-artist">Portishead</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=The+Smashing+Pumpkins+Today" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">04</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Today</span>
-                    <span class="mixtape-artist">The Smashing Pumpkins</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Nirvana+Something+in+the+Way" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">05</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Something in the Way</span>
-                    <span class="mixtape-artist">Nirvana</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Kleenex+Liliput+Aint+You" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">06</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Ain't You</span>
-                    <span class="mixtape-artist">Kleenex / Liliput</span>
-                    <span class="mixtape-note">Inspiração visual/sonora da Sophie p/ a Nat</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Elliott+Smith+Waltz+1" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">07</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Waltz #1</span>
-                    <span class="mixtape-artist">Elliott Smith</span>
-                    <span class="mixtape-note">Uma das maiores influências da Sophie</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a class="mixtape-link" href="https://music.youtube.com/search?q=Sophie+Thatcher+Pivot+and+Scrape" target="_blank" rel="noopener noreferrer">
-                  <span class="mixtape-num">08</span>
-                  <span class="mixtape-info">
-                    <span class="mixtape-song">Pivot &amp; Scrape</span>
-                    <span class="mixtape-artist">Sophie Thatcher</span>
-                    <span class="mixtape-note">EP solo da própria Sophie</span>
-                  </span>
-                  <span class="mixtape-go" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </details>
-
-      <nav class="act-nav" aria-label="Navegar entre atos do capítulo">
-        <a href="#ato-1" class="act-pill accent-lottie" data-act-link="ato-1"><span class="act-pill-dot" aria-hidden="true"></span><span class="act-pill-num">Ato I</span><span class="act-pill-label">Diane & Mari</span></a>
-        <a href="#ato-2" class="act-pill accent-nat" data-act-link="ato-2"><span class="act-pill-dot" aria-hidden="true"></span><span class="act-pill-num">Ato II</span><span class="act-pill-label">Lucille & Estufa</span></a>
-        <a href="#ato-3" class="act-pill accent-ny" data-act-link="ato-3"><span class="act-pill-dot" aria-hidden="true"></span><span class="act-pill-num">Ato III</span><span class="act-pill-label">Nova York</span></a>
-        <a href="#ato-4" class="act-pill accent-nat" data-act-link="ato-4"><span class="act-pill-dot" aria-hidden="true"></span><span class="act-pill-num">Ato IV</span><span class="act-pill-label">O Espelho</span></a>
-        <a href="#ato-5" class="act-pill accent-lottie" data-act-link="ato-5"><span class="act-pill-dot" aria-hidden="true"></span><span class="act-pill-num">Ato V</span><span class="act-pill-label">Madrugada</span></a>
-      </nav>
+      <ul class="tracklist" id="tracklist"></ul>
+      <p class="mix-footnote">Prévias oficiais de 30s · clique em ↗ para abrir a faixa inteira</p>
     </div>
-
-    <!-- Silhueta sutil da floresta de Washington / Yellowjackets -->
-    <svg class="hero-forest" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0,64 L0,46 L22,22 L38,44 L54,18 L72,46 L94,30 L110,48 L142,20 L162,48 L188,36 L206,50 L236,12 L258,48 L286,32 L308,52 L344,24 L366,46 L392,38 L420,52 L456,16 L478,48 L512,34 L536,50 L568,26 L592,48 L628,14 L650,48 L684,36 L710,50 L748,22 L772,48 L804,34 L828,50 L862,18 L884,48 L918,32 L944,52 L978,24 L1002,48 L1036,14 L1060,48 L1094,34 L1120,48 L1156,22 L1178,46 L1200,32 L1200,64 Z"/>
-    </svg>
   </section>
-  <div class="hero-divider-bar" aria-hidden="true"></div>
 
   <!-- Texto integral do Capítulo 5 -->
   <main class="reader-main" id="chapter-content">
-      <section class="act-section" id="ato-1" data-act-title="Ato I · Diane & Mari" data-pov="Lottie Matthews" data-time="16:45 PDT" data-act-num="1">
+      <section class="act-section" id="ato-1" data-act-title="Ato I" data-pov="Lottie" data-act-num="1">
         <header class="act-header accent-lottie">
-          <div class="act-kicker">
-            <span class="act-numeral">Ato I</span>
-            <span class="act-sep" aria-hidden="true"></span>
-            <span class="act-time">16:45 PDT</span>
-            <span class="act-readtime">2.791 palavras · ~13 min</span>
-          </div>
-          <h2 class="act-place">Lanchonete da Diane & Estacionamento</h2>
-          <div class="act-meta-row">
-            <span class="act-pov"><span class="pov-dot" aria-hidden="true"></span>POV · Lottie Matthews</span>
-            <span class="jersey-tag" title="Camisa oficial de Wiskayok High">#5</span>
-            <span class="act-location">Washington</span>
-          </div>
+          <span class="act-kicker">Ato I · 16:45 · Lottie #5</span>
+          <h2 class="act-place">Lanchonete da Diane</h2>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-1" data-p-id="p-1">O ar simplesmente desaparece da traqueia de Lottie no meio da cabine de vinil vermelho.</p>
@@ -2098,30 +1395,11 @@
           <p id="p-62" data-p-id="p-62">As palavras acertam Lottie com uma doçura que quase dói, mas ela não insiste. Só fecha a porta do passageiro com firmeza cuidadosa, contorna a frente larga e azulada de <em>Lucille</em> e se acomoda atrás do volante de baquelite gasto, com as mãos enfim encontrando um ritmo conhecido.</p>
         </div>
       </section>
-      <div class="scene-divider" aria-hidden="true">
-        <span class="div-line"></span>
-        <svg class="div-emblem" viewBox="0 0 88 26" width="72" height="22" fill="none">
-          <path d="M44 3L51 13L44 23L37 13L44 3Z" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="44" cy="13" r="2.4" fill="currentColor"/>
-          <path d="M34 13L25 8M34 13L25 18M54 13L63 8M54 13L63 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-          <path d="M6 13H21M67 13H82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
-        </svg>
-        <span class="div-line"></span>
-      </div>
-      <section class="act-section" id="ato-2" data-act-title="Ato II · Lucille & Estufa" data-pov="Natalie Scatorccio" data-time="17:15 PDT" data-act-num="2">
+      <div class="scene-divider" aria-hidden="true"><span></span></div>
+      <section class="act-section" id="ato-2" data-act-title="Ato II" data-pov="Natalie" data-act-num="2">
         <header class="act-header accent-nat">
-          <div class="act-kicker">
-            <span class="act-numeral">Ato II</span>
-            <span class="act-sep" aria-hidden="true"></span>
-            <span class="act-time">17:15 PDT</span>
-            <span class="act-readtime">2.912 palavras · ~14 min</span>
-          </div>
-          <h2 class="act-place">Estrada em Lucille & Estufa da Fazenda</h2>
-          <div class="act-meta-row">
-            <span class="act-pov"><span class="pov-dot" aria-hidden="true"></span>POV · Natalie Scatorccio</span>
-            <span class="jersey-tag" title="Camisa oficial de Wiskayok High">#7</span>
-            <span class="act-location">Washington</span>
-          </div>
+          <span class="act-kicker">Ato II · 17:15 · Natalie #7</span>
+          <h2 class="act-place">Estrada & Estufa</h2>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-63" data-p-id="p-63">A ressaca da coragem chega sempre depois que a porta bate.</p>
@@ -2188,30 +1466,11 @@
           <p id="p-124" data-p-id="p-124">Natalie segue dois passos atrás, ouvindo o cascalho ranger sob os tênis gastos, carregando consigo o gosto doce das amoras e a sensação estranha de que o portão atrás delas continua aberto — e que, dessa vez, ninguém parece ter motivo para trancá-lo.</p>
         </div>
       </section>
-      <div class="scene-divider" aria-hidden="true">
-        <span class="div-line"></span>
-        <svg class="div-emblem" viewBox="0 0 88 26" width="72" height="22" fill="none">
-          <path d="M44 3L51 13L44 23L37 13L44 3Z" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="44" cy="13" r="2.4" fill="currentColor"/>
-          <path d="M34 13L25 8M34 13L25 18M54 13L63 8M54 13L63 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-          <path d="M6 13H21M67 13H82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
-        </svg>
-        <span class="div-line"></span>
-      </div>
-      <section class="act-section" id="ato-3" data-act-title="Ato III · Nova York" data-pov="Taissa Turner" data-time="20:30–00:40 EDT" data-act-num="3">
+      <div class="scene-divider" aria-hidden="true"><span></span></div>
+      <section class="act-section" id="ato-3" data-act-title="Ato III" data-pov="Taissa" data-act-num="3">
         <header class="act-header accent-ny">
-          <div class="act-kicker">
-            <span class="act-numeral">Ato III</span>
-            <span class="act-sep" aria-hidden="true"></span>
-            <span class="act-time">20:30–00:40 EDT</span>
-            <span class="act-readtime">3.886 palavras · ~18 min</span>
-          </div>
-          <h2 class="act-place">Washington Square, Nova York</h2>
-          <div class="act-meta-row">
-            <span class="act-pov"><span class="pov-dot" aria-hidden="true"></span>POV · Taissa Turner</span>
-            <span class="jersey-tag" title="Camisa oficial de Wiskayok High">#8</span>
-            <span class="act-location">Nova York</span>
-          </div>
+          <span class="act-kicker">Ato III · 20:30 · Taissa #8</span>
+          <h2 class="act-place">Nova York</h2>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-125" data-p-id="p-125">Três horas à frente, a cidade de Nova York não apaga nem quando finge que dormiu.</p>
@@ -2300,17 +1559,7 @@
           <div class="answering-machine" id="p-208" data-p-id="p-208">
             <div class="am-header" aria-hidden="true">
               <span class="am-led"></span>
-              <span class="am-label">SECRETÁRIA · MSG 01 · 23:07 EDT · FBI</span>
-              <span class="am-bars" id="am-bars"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="am-controls">
-              <button type="button" class="am-play-btn" id="am-play-btn" aria-label="Reproduzir efeito visual do recado">
-                <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                <span id="am-btn-text">Ouvir fita</span>
-              </button>
-              <div class="am-track"><div class="am-progress" id="am-progress"></div></div>
-              <span class="am-timer" id="am-timer">00:00 / 00:48</span>
+              <span>MSG 01 · 23:07 · FBI</span>
             </div>
             <p class="dialogue am-voice">— <em>"Oi, meninas! Aqui é a Misty! Desculpa ligar tão tarde, mas estou saindo agora do escritório — sim, eu sei, mais um turno heroico do FBI, não se preocupem com o curativo no meu polegar, a lagosta agressiva do buffet de comemoração já aprendeu a lição e eu mesma fiz a assepsia! Enfim, eu só passei o olho por uma checagem de rotina cruzando umas placas antigas aqui no sistema regional —"</em> um clique sutil de tecla de computador escapa ao fundo antes de ela continuar com a voz ainda mais doce — <em>"nada demais, juro, eu adoro manter minhas planilhas atualizadas — e o nome do Gunner apareceu numa ocorrência boba de oficina de beira de estrada em Nova Jersey ontem à noite! Aparentemente ele estava bem nervoso fazendo perguntas estranhas para o frentista sobre uma viagem recente… Nada preocupante de verdade, claro! Mas já que estou separando um dossiê todinho codificado por cor — amarelo para cronologia, azul para recibos, lilás para coincidências estatísticas fascinantes — pensei que seria maravilhoso a gente marcar um chá com biscoitos amanteigados amanhã à tarde para revisar tudo com calma! Me liguem assim que acordarem! Beijinhos, e cuidado com as correntes de vento!"</em></p>
           </div>
@@ -2320,30 +1569,11 @@
           <p id="p-212" data-p-id="p-212">Tai não responde. Apenas fica descalça diante do aparador, os dedos ainda frios da corrente metálica, encarando a luz vermelha piscar no escuro enquanto a distância entre Nova Jersey e Washington parece, de repente, pequena demais.</p>
         </div>
       </section>
-      <div class="scene-divider" aria-hidden="true">
-        <span class="div-line"></span>
-        <svg class="div-emblem" viewBox="0 0 88 26" width="72" height="22" fill="none">
-          <path d="M44 3L51 13L44 23L37 13L44 3Z" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="44" cy="13" r="2.4" fill="currentColor"/>
-          <path d="M34 13L25 8M34 13L25 18M54 13L63 8M54 13L63 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-          <path d="M6 13H21M67 13H82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
-        </svg>
-        <span class="div-line"></span>
-      </div>
-      <section class="act-section" id="ato-4" data-act-title="Ato IV · O Espelho" data-pov="Natalie Scatorccio" data-time="00:15 PDT" data-act-num="4">
+      <div class="scene-divider" aria-hidden="true"><span></span></div>
+      <section class="act-section" id="ato-4" data-act-title="Ato IV" data-pov="Natalie" data-act-num="4">
         <header class="act-header accent-nat">
-          <div class="act-kicker">
-            <span class="act-numeral">Ato IV</span>
-            <span class="act-sep" aria-hidden="true"></span>
-            <span class="act-time">00:15 PDT</span>
-            <span class="act-readtime">729 palavras · ~4 min</span>
-          </div>
-          <h2 class="act-place">Corredor Superior, Fazenda</h2>
-          <div class="act-meta-row">
-            <span class="act-pov"><span class="pov-dot" aria-hidden="true"></span>POV · Natalie Scatorccio</span>
-            <span class="jersey-tag" title="Camisa oficial de Wiskayok High">#7</span>
-            <span class="act-location">Washington</span>
-          </div>
+          <span class="act-kicker">Ato IV · 00:15 · Natalie #7</span>
+          <h2 class="act-place">Corredor Superior</h2>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-213" data-p-id="p-213">A água quente bate forte demais contra a nuca no começo, quase queimando, mas Natalie não gira a torneira nem um milímetro.</p>
@@ -2364,30 +1594,11 @@
           <p id="p-228" data-p-id="p-228">E desce a escada com o livro inteiramente à mostra, encostado contra o peito.</p>
         </div>
       </section>
-      <div class="scene-divider" aria-hidden="true">
-        <span class="div-line"></span>
-        <svg class="div-emblem" viewBox="0 0 88 26" width="72" height="22" fill="none">
-          <path d="M44 3L51 13L44 23L37 13L44 3Z" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="44" cy="13" r="2.4" fill="currentColor"/>
-          <path d="M34 13L25 8M34 13L25 18M54 13L63 8M54 13L63 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-          <path d="M6 13H21M67 13H82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
-        </svg>
-        <span class="div-line"></span>
-      </div>
-      <section class="act-section" id="ato-5" data-act-title="Ato V · Madrugada" data-pov="Lottie Matthews" data-time="01:30 PDT" data-act-num="5">
+      <div class="scene-divider" aria-hidden="true"><span></span></div>
+      <section class="act-section" id="ato-5" data-act-title="Ato V" data-pov="Lottie" data-act-num="5">
         <header class="act-header accent-lottie">
-          <div class="act-kicker">
-            <span class="act-numeral">Ato V</span>
-            <span class="act-sep" aria-hidden="true"></span>
-            <span class="act-time">01:30 PDT</span>
-            <span class="act-readtime">1.980 palavras · ~9 min</span>
-          </div>
+          <span class="act-kicker">Ato V · 01:30 · Lottie #5</span>
           <h2 class="act-place">Cozinha da Fazenda</h2>
-          <div class="act-meta-row">
-            <span class="act-pov"><span class="pov-dot" aria-hidden="true"></span>POV · Lottie Matthews</span>
-            <span class="jersey-tag" title="Camisa oficial de Wiskayok High">#5</span>
-            <span class="act-location">Washington</span>
-          </div>
         </header>
         <div class="prose-block">
           <p class="lead-para" id="p-229" data-p-id="p-229">À uma e meia da madrugada, a única luz acesa no térreo inteiro é a lâmpada alaranjada sob o exaustor do fogão.</p>
@@ -2446,216 +1657,170 @@
   </main>
 
   <footer class="chapter-end">
-    <div class="end-card">
-      <p class="end-mark">Fim do Capítulo 5</p>
-      <p class="end-sub">Você concluiu a leitura integral de <em>O Peso da Água Doce</em> (12.304 palavras). Seu progresso e marcador ficam salvos neste aparelho.</p>
-      <div class="end-actions">
-        <a href="#topo" class="end-btn primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          Voltar ao topo
-        </a>
-        <button type="button" class="end-btn" id="share-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-          Compartilhar
-        </button>
-      </div>
-      <p class="credits">Wiskayok High · Yellowjackets AU · Edição Mobile-First</p>
+    <p class="end-mark">Fim do Capítulo 5</p>
+    <div class="end-actions">
+      <a href="#topo" class="end-btn">Topo</a>
+      <button type="button" class="end-btn" id="replay-intro-btn">Abertura</button>
     </div>
   </footer>
 
-  <!-- Botão voltar ao topo (desktop) -->
-  <button class="to-top" id="to-top" type="button" aria-label="Voltar ao topo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
-
-  <!-- Barra inferior flutuante (mobile) -->
-  <nav class="mobile-dock" id="mobile-dock" aria-label="Ações rápidas de leitura">
-    <button type="button" class="dock-btn" id="dock-toc" aria-label="Abrir índice dos atos">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
+  <!-- Barra inferior mobile -->
+  <nav class="mobile-dock" id="mobile-dock" aria-label="Atalhos de leitura">
+    <a href="#mixtape" class="dock-btn" id="dock-mix">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Som</span>
+    </a>
+    <button type="button" class="dock-btn" id="dock-toc">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
       <span>Atos</span>
     </button>
-    <button type="button" class="dock-btn" id="dock-bm" aria-label="Salvar marcador na posição atual">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    <button type="button" class="dock-btn" id="dock-bm">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       <span>Marcar</span>
     </button>
-    <button type="button" class="dock-btn" id="dock-settings" aria-label="Abrir ajustes de leitura">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--surface-solid)"/><circle cx="15" cy="17" r="2.2" fill="var(--surface-solid)"/></svg>
-      <span>Leitura</span>
-    </button>
-    <button type="button" class="dock-btn" id="dock-top" aria-label="Voltar ao topo">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-      <span>Topo</span>
+    <button type="button" class="dock-btn" id="dock-settings">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface-solid)"/><circle cx="15" cy="17" r="2" fill="var(--surface-solid)"/></svg>
+      <span>Ler</span>
     </button>
   </nav>
 
-  <!-- Banner de retomada automática -->
-  <div class="resume-banner" id="resume-banner" role="status" aria-live="polite">
-    <span class="resume-text" id="resume-text">Continuar de onde parou</span>
-    <button class="resume-go" id="resume-go" type="button">Retomar</button>
-    <button class="resume-close" id="resume-close" type="button" aria-label="Dispensar">×</button>
-  </div>
-
-  <!-- Toast de feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Backdrop dos sheets -->
   <div class="sheet-backdrop" id="sheet-backdrop"></div>
 
-  <!-- Sheet: Índice dos Atos & Marcador -->
-  <aside class="sheet" id="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" aria-hidden="true">
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <!-- Sheet: Atos -->
+  <aside class="sheet" id="toc-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <h2 class="sheet-title" id="toc-sheet-title">Atos do Capítulo</h2>
+      <h2 class="sheet-title">Atos</h2>
       <button type="button" class="sheet-close" data-close-sheet aria-label="Fechar">×</button>
     </div>
     <div class="toc-list">
           <button type="button" class="toc-item accent-lottie" data-jump-act="ato-1">
-            <span class="toc-badge">Ato I</span>
+            <span class="toc-badge">I</span>
             <span class="toc-body">
-              <span class="toc-title">Lanchonete da Diane & Estacionamento</span>
-              <span class="toc-meta">POV: Lottie Matthews (#5) · 16:45 PDT · 2.791 palavras (~13 min)</span>
+              <span class="toc-title">Lanchonete da Diane</span>
+              <span class="toc-meta">Lottie #5 · 16:45</span>
             </span>
             <span class="toc-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="toc-item accent-nat" data-jump-act="ato-2">
-            <span class="toc-badge">Ato II</span>
+            <span class="toc-badge">II</span>
             <span class="toc-body">
-              <span class="toc-title">Estrada em Lucille & Estufa da Fazenda</span>
-              <span class="toc-meta">POV: Natalie Scatorccio (#7) · 17:15 PDT · 2.912 palavras (~14 min)</span>
+              <span class="toc-title">Estrada & Estufa</span>
+              <span class="toc-meta">Natalie #7 · 17:15</span>
             </span>
             <span class="toc-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="toc-item accent-ny" data-jump-act="ato-3">
-            <span class="toc-badge">Ato III</span>
+            <span class="toc-badge">III</span>
             <span class="toc-body">
-              <span class="toc-title">Washington Square, Nova York</span>
-              <span class="toc-meta">POV: Taissa Turner (#8) · 20:30–00:40 EDT · 3.886 palavras (~18 min)</span>
+              <span class="toc-title">Nova York</span>
+              <span class="toc-meta">Taissa #8 · 20:30</span>
             </span>
             <span class="toc-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="toc-item accent-nat" data-jump-act="ato-4">
-            <span class="toc-badge">Ato IV</span>
+            <span class="toc-badge">IV</span>
             <span class="toc-body">
-              <span class="toc-title">Corredor Superior, Fazenda</span>
-              <span class="toc-meta">POV: Natalie Scatorccio (#7) · 00:15 PDT · 729 palavras (~4 min)</span>
+              <span class="toc-title">Corredor Superior</span>
+              <span class="toc-meta">Natalie #7 · 00:15</span>
             </span>
             <span class="toc-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="toc-item accent-lottie" data-jump-act="ato-5">
-            <span class="toc-badge">Ato V</span>
+            <span class="toc-badge">V</span>
             <span class="toc-body">
               <span class="toc-title">Cozinha da Fazenda</span>
-              <span class="toc-meta">POV: Lottie Matthews (#5) · 01:30 PDT · 1.980 palavras (~9 min)</span>
+              <span class="toc-meta">Lottie #5 · 01:30</span>
             </span>
             <span class="toc-check" aria-hidden="true">✓</span>
           </button>
     </div>
     <div class="bookmark-box" id="bookmark-box">
-      <span class="bookmark-box-text" id="bookmark-box-text"><strong>Marcador:</strong> salvo</span>
-      <div class="bookmark-actions">
-        <button type="button" class="bm-mini-btn primary" id="bm-jump">Ir</button>
-        <button type="button" class="bm-mini-btn" id="bm-clear">Limpar</button>
+      <span class="bookmark-text" id="bookmark-box-text">Marcador salvo</span>
+      <div style="display:flex;gap:0.35rem;flex-shrink:0">
+        <button type="button" class="bm-btn primary" id="bm-jump">Ir</button>
+        <button type="button" class="bm-btn" id="bm-clear">Limpar</button>
       </div>
     </div>
   </aside>
 
-  <!-- Sheet: Ajustes de Leitura -->
-  <aside class="sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title" aria-hidden="true">
-    <div class="sheet-handle" aria-hidden="true"></div>
+  <!-- Sheet: Ajustes -->
+  <aside class="sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <h2 class="sheet-title" id="settings-sheet-title">Ajustes de Leitura</h2>
+      <h2 class="sheet-title">Leitura</h2>
       <button type="button" class="sheet-close" data-close-sheet aria-label="Fechar">×</button>
     </div>
     <div class="settings-grid">
       <div class="ctrl-group">
         <span class="ctrl-label">Tema</span>
-        <div class="segmented" role="group" aria-label="Tema de cores">
-          <button type="button" class="seg-btn" data-set-theme="wiskayok"><span class="theme-swatch" style="background:#080f0b;border-color:#eab308"></span>Wiskayok</button>
-          <button type="button" class="seg-btn" data-set-theme="vhs"><span class="theme-swatch" style="background:#1c140d;border-color:#f59e0b"></span>VHS '96</button>
-          <button type="button" class="seg-btn" data-set-theme="cream"><span class="theme-swatch" style="background:#f6f0e2;border-color:#a16207"></span>Creme</button>
-          <button type="button" class="seg-btn" data-set-theme="oled"><span class="theme-swatch" style="background:#030304;border-color:#d4a017"></span>OLED</button>
+        <div class="segmented">
+          <button type="button" class="seg-btn" data-set-theme="wiskayok">Wiskayok</button>
+          <button type="button" class="seg-btn" data-set-theme="vhs">VHS '96</button>
+          <button type="button" class="seg-btn" data-set-theme="cream">Creme</button>
+          <button type="button" class="seg-btn" data-set-theme="oled">OLED</button>
         </div>
       </div>
-
       <div class="ctrl-group">
         <span class="ctrl-label">Fonte</span>
-        <div class="segmented" role="group" aria-label="Tipo de fonte">
-          <button type="button" class="seg-btn" data-set-font="serif">Serifa (Livro)</button>
+        <div class="segmented">
+          <button type="button" class="seg-btn" data-set-font="serif">Serifa</button>
           <button type="button" class="seg-btn" data-set-font="sans">Sem Serifa</button>
         </div>
       </div>
-
       <div class="ctrl-group">
-        <span class="ctrl-label">Tamanho do Texto</span>
-        <div class="segmented" role="group" aria-label="Tamanho da fonte">
+        <span class="ctrl-label">Tamanho</span>
+        <div class="segmented">
           <button type="button" class="seg-btn" id="font-dec">A−</button>
           <button type="button" class="seg-btn" id="font-reset"><span id="font-readout">19px</span></button>
           <button type="button" class="seg-btn" id="font-inc">A+</button>
         </div>
       </div>
-
       <div class="ctrl-group">
         <span class="ctrl-label">Espaçamento</span>
-        <div class="segmented" role="group" aria-label="Espaçamento entre linhas">
-          <button type="button" class="seg-btn" data-set-spacing="compact">Compacto</button>
+        <div class="segmented">
+          <button type="button" class="seg-btn" data-set-spacing="compact">Curto</button>
           <button type="button" class="seg-btn" data-set-spacing="normal">Padrão</button>
           <button type="button" class="seg-btn" data-set-spacing="airy">Amplo</button>
         </div>
       </div>
-
       <div class="ctrl-group">
-        <span class="ctrl-label">Largura da Coluna (Desktop)</span>
-        <div class="segmented" role="group" aria-label="Largura da coluna">
+        <span class="ctrl-label">Largura</span>
+        <div class="segmented">
           <button type="button" class="seg-btn" data-set-width="compact">Estreita</button>
           <button type="button" class="seg-btn" data-set-width="normal">Padrão</button>
           <button type="button" class="seg-btn" data-set-width="wide">Ampla</button>
         </div>
-      </div>
-
-      <div class="sheet-toggle-row">
-        <div class="sheet-toggle-text">
-          <strong>Vaga-lumes no fundo</strong>
-          <span>Brilho suave flutuando pelas margens</span>
-        </div>
-        <button type="button" class="switch-btn active" id="toggle-fireflies" aria-pressed="true" aria-label="Ativar ou desativar vaga-lumes"></button>
       </div>
     </div>
   </aside>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'hf_cap05_reader_v2';
+      const STORAGE_KEY = 'hf_cap05_reader_v3';
       const TOTAL_MIN = 56;
       const html = document.documentElement;
       const body = document.body;
-      const isMobileInit = window.innerWidth < 640;
+      const isMobile = window.innerWidth < 640;
 
       const defaults = {
         theme: 'wiskayok',
         font: 'serif',
         width: 'normal',
         spacing: 'normal',
-        size: isMobileInit ? 17 : 19,
-        fireflies: true,
+        size: isMobile ? 17 : 19,
         scrollPct: 0,
         scrollY: 0,
         bookmarkId: '',
         bookmarkLabel: ''
       };
 
-      function loadState() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hf_cap05_reader_v1') || '{}');
-          return Object.assign({}, defaults, saved);
-        } catch (e) {
-          return Object.assign({}, defaults);
-        }
-      }
-
-      const state = loadState();
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
+      const state = (() => {
+        try { return Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); }
+        catch (e) { return Object.assign({}, defaults); }
+      })();
+      const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
 
       let toastTimer = null;
       const toastEl = document.getElementById('toast');
@@ -2663,147 +1828,231 @@
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
       }
 
-      const themeMetaColors = {
-        wiskayok: '#080f0b',
-        vhs: '#0f0a06',
-        cream: '#f6f0e2',
-        oled: '#030304'
-      };
-
-      function applyPreferences() {
+      const themeMeta = { wiskayok: '#080f0b', vhs: '#0f0a06', cream: '#f6f0e2', oled: '#030304' };
+      function applyPrefs() {
         html.setAttribute('data-theme', state.theme);
         html.setAttribute('data-font', state.font);
         html.setAttribute('data-width', state.width);
         html.setAttribute('data-spacing', state.spacing || 'normal');
-        const clamped = Math.max(14, Math.min(26, Number(state.size) || 18));
-        state.size = clamped;
-        html.style.setProperty('--reader-size', clamped + 'px');
-        document.getElementById('font-readout').textContent = clamped + 'px';
+        state.size = Math.max(14, Math.min(26, Number(state.size) || 18));
+        html.style.setProperty('--reader-size', state.size + 'px');
+        document.getElementById('font-readout').textContent = state.size + 'px';
+        const m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', themeMeta[state.theme] || '#080f0b');
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.dataset.setTheme === state.theme));
+        document.querySelectorAll('[data-set-font]').forEach(b => b.classList.toggle('active', b.dataset.setFont === state.font));
+        document.querySelectorAll('[data-set-width]').forEach(b => b.classList.toggle('active', b.dataset.setWidth === state.width));
+        document.querySelectorAll('[data-set-spacing]').forEach(b => b.classList.toggle('active', b.dataset.setSpacing === state.spacing));
+      }
+      applyPrefs();
 
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', themeMetaColors[state.theme] || '#080f0b');
+      /* ---------- Abertura animada ---------- */
+      const introStage = document.getElementById('intro-stage');
+      const introResumeBtn = document.getElementById('intro-resume-btn');
+      function closeIntro(scrollY) {
+        if (!introStage || introStage.classList.contains('gone')) return;
+        introStage.classList.add('closing');
+        body.classList.remove('intro-locked');
+        setTimeout(() => {
+          introStage.classList.add('gone');
+          if (typeof scrollY === 'number' && scrollY > 0) window.scrollTo({ top: scrollY, behavior: 'smooth' });
+        }, 500);
+      }
+      function reopenIntro() {
+        introStage.classList.remove('gone', 'closing');
+        introStage.scrollTop = 0;
+        body.classList.add('intro-locked');
+      }
+      if (state.scrollPct >= 4 && state.scrollPct <= 96 && state.scrollY > 320) {
+        introResumeBtn.textContent = 'Continuar (' + state.scrollPct + '%)';
+        introResumeBtn.classList.add('visible');
+        introResumeBtn.addEventListener('click', () => closeIntro(state.scrollY));
+      }
+      document.getElementById('enter-chapter-btn').addEventListener('click', () => closeIntro(0));
+      document.getElementById('intro-skip-btn').addEventListener('click', () => closeIntro(0));
+      document.getElementById('replay-intro-btn').addEventListener('click', reopenIntro);
 
-        body.classList.toggle('no-fireflies', !state.fireflies);
-        const ffBtn = document.getElementById('toggle-fireflies');
-        ffBtn.classList.toggle('active', state.fireflies);
-        ffBtn.setAttribute('aria-pressed', String(state.fireflies));
+      /* ---------- Mixtape '96 (áudio real HTML5) ---------- */
+      const TRACKS = [
+        { num: '01', title: 'Violet',               artist: 'Hole',                   audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7f/b2/1c7fb226-a92f-37b6-1340-2d8e84e6a8c1/mzaf_4245308207088709241.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Hole+Violet' },
+        { num: '02', title: 'Down by the Water',    artist: 'PJ Harvey',              audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/04/2e/ae042e17-8d3d-eb63-bb62-d31085bae82e/mzaf_15941729863414158524.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=PJ+Harvey+Down+by+the+Water' },
+        { num: '03', title: 'Glory Box',            artist: 'Portishead',             audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Portishead+Glory+Box' },
+        { num: '04', title: 'Today',                artist: 'The Smashing Pumpkins',  audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/dd/f7/c2ddf7dd-f8d5-18ee-0ea1-658a7441145b/mzaf_5814503050448650956.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=The+Smashing+Pumpkins+Today' },
+        { num: '05', title: 'Something in the Way', artist: 'Nirvana',                audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Nirvana+Something+in+the+Way' },
+        { num: '06', title: "Ain't You",            artist: 'Kleenex / Liliput',      audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/00/ac/4e/00ac4ed9-395f-6f92-deb5-1adcf99ab818/mzaf_2514770197902099696.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Kleenex+Liliput+Aint+You' },
+        { num: '07', title: 'Waltz #1',             artist: 'Elliott Smith',          audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/1b/27/c01b278d-2647-bd6c-f4c7-1b8a9a94b3ba/mzaf_17346331277540167406.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Elliott+Smith+Waltz+1' },
+        { num: '08', title: 'Pivot & Scrape',       artist: 'Sophie Thatcher',        audio: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/67/0e/10670e02-2a5d-24c2-2154-7624cf64c2b7/mzaf_11145866784585108055.plus.aac.p.m4a', ext: 'https://music.youtube.com/search?q=Sophie+Thatcher+Pivot+and+Scrape' }
+      ];
 
-        document.querySelectorAll('[data-set-theme]').forEach(btn => btn.classList.toggle('active', btn.dataset.setTheme === state.theme));
-        document.querySelectorAll('[data-set-font]').forEach(btn => btn.classList.toggle('active', btn.dataset.setFont === state.font));
-        document.querySelectorAll('[data-set-width]').forEach(btn => btn.classList.toggle('active', btn.dataset.setWidth === state.width));
-        document.querySelectorAll('[data-set-spacing]').forEach(btn => btn.classList.toggle('active', btn.dataset.setSpacing === state.spacing));
+      const audio = document.getElementById('mix-audio');
+      const deck = document.getElementById('mixtape-deck');
+      const npTrack = document.getElementById('np-track');
+      const npArtist = document.getElementById('np-artist');
+      const mixCur = document.getElementById('mix-cur');
+      const mixDur = document.getElementById('mix-dur');
+      const mixSeek = document.getElementById('mix-seek');
+      const mixError = document.getElementById('mix-error');
+      const tracklistEl = document.getElementById('tracklist');
+      const miniPlayer = document.getElementById('mini-player');
+      const miniLabel = document.getElementById('mini-label');
+      const miniIcon = document.getElementById('mini-icon');
+      const mixSection = document.getElementById('mixtape');
+      let currentIdx = 0;
+
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
       }
 
-      applyPreferences();
+      TRACKS.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.className = 'track-row' + (i === 0 ? ' active' : '');
+        li.dataset.idx = String(i);
+        li.innerHTML =
+          '<button type="button" class="track-btn">' +
+            '<span class="track-num">' + t.num + '</span>' +
+            '<span class="track-info">' +
+              '<span class="track-title">' + t.title + '</span>' +
+              '<span class="track-artist">' + t.artist + '</span>' +
+            '</span>' +
+          '</button>' +
+          '<a class="track-ext" href="' + t.ext + '" target="_blank" rel="noopener noreferrer" aria-label="Ouvir completa">↗</a>';
+        li.querySelector('.track-btn').addEventListener('click', () => loadTrack(i, true));
+        tracklistEl.appendChild(li);
+      });
 
-      // Gerenciamento dos Sheets (Bottom Sheet no mobile / Painel no desktop)
+      function updateTrackUI() {
+        const t = TRACKS[currentIdx];
+        npTrack.textContent = t.num + ' · ' + t.title;
+        npArtist.textContent = t.artist;
+        miniLabel.textContent = t.title + ' — ' + t.artist;
+        document.querySelectorAll('.track-row').forEach((row, i) => row.classList.toggle('active', i === currentIdx));
+      }
+
+      function setPlayingUI(isPlaying) {
+        deck.classList.toggle('playing', isPlaying);
+        miniIcon.innerHTML = isPlaying
+          ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        updateMiniVisibility();
+      }
+
+      function loadTrack(idx, autoPlay) {
+        currentIdx = (idx + TRACKS.length) % TRACKS.length;
+        const t = TRACKS[currentIdx];
+        mixError.classList.remove('show');
+        audio.src = t.audio;
+        audio.currentTime = 0;
+        mixCur.textContent = '0:00';
+        mixSeek.value = 0;
+        updateTrackUI();
+        if (autoPlay) {
+          audio.play().catch(() => {
+            setPlayingUI(false);
+            mixError.classList.add('show');
+          });
+        }
+      }
+
+      function togglePlay() {
+        if (!audio.src) { loadTrack(currentIdx, true); return; }
+        if (audio.paused) {
+          mixError.classList.remove('show');
+          audio.play().catch(() => { setPlayingUI(false); mixError.classList.add('show'); });
+        } else {
+          audio.pause();
+        }
+      }
+
+      audio.addEventListener('play', () => setPlayingUI(true));
+      audio.addEventListener('pause', () => setPlayingUI(false));
+      audio.addEventListener('loadedmetadata', () => { mixDur.textContent = fmtTime(audio.duration); });
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration > 0) {
+          mixCur.textContent = fmtTime(audio.currentTime);
+          mixSeek.value = String((audio.currentTime / audio.duration) * 100);
+        }
+      });
+      audio.addEventListener('ended', () => loadTrack(currentIdx + 1, true));
+      audio.addEventListener('error', () => { setPlayingUI(false); mixError.classList.add('show'); });
+
+      mixSeek.addEventListener('input', () => {
+        if (audio.duration > 0) audio.currentTime = (Number(mixSeek.value) / 100) * audio.duration;
+      });
+
+      document.getElementById('mix-play').addEventListener('click', togglePlay);
+      document.getElementById('mix-prev').addEventListener('click', () => loadTrack(currentIdx - 1, !audio.paused));
+      document.getElementById('mix-next').addEventListener('click', () => loadTrack(currentIdx + 1, true));
+      document.getElementById('mini-toggle').addEventListener('click', togglePlay);
+      document.getElementById('mini-next').addEventListener('click', () => loadTrack(currentIdx + 1, true));
+
+      function updateMiniVisibility() {
+        if (!mixSection) return;
+        const rect = mixSection.getBoundingClientRect();
+        const offScreen = rect.bottom < 0 || rect.top > window.innerHeight;
+        miniPlayer.classList.toggle('visible', !audio.paused && offScreen && introStage.classList.contains('gone'));
+      }
+
+      /* ---------- Sheets (Atos & Ajustes) ---------- */
       const backdrop = document.getElementById('sheet-backdrop');
       const tocSheet = document.getElementById('toc-sheet');
       const settingsSheet = document.getElementById('settings-sheet');
-      const openTocTop = document.getElementById('open-toc-top');
-      const openSettingsTop = document.getElementById('open-settings-top');
-      const dockToc = document.getElementById('dock-toc');
-      const dockSettings = document.getElementById('dock-settings');
-      let openSheetEl = null;
+      let openSheet = null;
 
       function closeSheets() {
-        if (openSheetEl) {
-          openSheetEl.classList.remove('open');
-          openSheetEl.setAttribute('aria-hidden', 'true');
-          openSheetEl = null;
-        }
+        if (openSheet) { openSheet.classList.remove('open'); openSheet.setAttribute('aria-hidden', 'true'); openSheet = null; }
         backdrop.classList.remove('open');
         body.classList.remove('sheet-open');
-        openTocTop.classList.remove('active');
-        openSettingsTop.classList.remove('active');
-        dockToc.classList.remove('active');
-        dockSettings.classList.remove('active');
-        openTocTop.setAttribute('aria-expanded', 'false');
-        openSettingsTop.setAttribute('aria-expanded', 'false');
       }
-
       function toggleSheet(el) {
-        if (openSheetEl === el) {
-          closeSheets();
-          return;
-        }
+        if (openSheet === el) { closeSheets(); return; }
         closeSheets();
-        openSheetEl = el;
+        openSheet = el;
         el.classList.add('open');
         el.setAttribute('aria-hidden', 'false');
         backdrop.classList.add('open');
         body.classList.add('sheet-open');
-        if (el === tocSheet) {
-          openTocTop.classList.add('active');
-          dockToc.classList.add('active');
-          openTocTop.setAttribute('aria-expanded', 'true');
-        } else {
-          openSettingsTop.classList.add('active');
-          dockSettings.classList.add('active');
-          openSettingsTop.setAttribute('aria-expanded', 'true');
-        }
       }
 
-      openTocTop.addEventListener('click', () => toggleSheet(tocSheet));
-      document.getElementById('hero-open-toc').addEventListener('click', () => toggleSheet(tocSheet));
-      dockToc.addEventListener('click', () => toggleSheet(tocSheet));
-      openSettingsTop.addEventListener('click', () => toggleSheet(settingsSheet));
-      dockSettings.addEventListener('click', () => toggleSheet(settingsSheet));
+      document.getElementById('open-toc-top').addEventListener('click', () => toggleSheet(tocSheet));
+      document.getElementById('dock-toc').addEventListener('click', () => toggleSheet(tocSheet));
+      document.getElementById('open-settings-top').addEventListener('click', () => toggleSheet(settingsSheet));
+      document.getElementById('dock-settings').addEventListener('click', () => toggleSheet(settingsSheet));
       backdrop.addEventListener('click', closeSheets);
-      document.querySelectorAll('[data-close-sheet]').forEach(btn => btn.addEventListener('click', closeSheets));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheets(); });
+      document.querySelectorAll('[data-close-sheet]').forEach(b => b.addEventListener('click', closeSheets));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!introStage.classList.contains('gone')) closeIntro(0);
+          else closeSheets();
+        }
+      });
 
-      // Salto para os atos pelo sheet
-      document.querySelectorAll('[data-jump-act]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.jumpAct);
+      document.querySelectorAll('[data-jump-act]').forEach(b => {
+        b.addEventListener('click', () => {
+          const target = document.getElementById(b.dataset.jumpAct);
           closeSheets();
-          if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
         });
       });
 
-      // Controles de leitura
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.theme = btn.dataset.setTheme;
-          applyPreferences();
-          saveState();
-          updateFireflyColor();
-        });
-      });
-      document.querySelectorAll('[data-set-font]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.font = btn.dataset.setFont;
-          applyPreferences();
-          saveState();
-        });
-      });
-      document.querySelectorAll('[data-set-width]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.width = btn.dataset.setWidth;
-          applyPreferences();
-          saveState();
-        });
-      });
-      document.querySelectorAll('[data-set-spacing]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.spacing = btn.dataset.setSpacing;
-          applyPreferences();
-          saveState();
-        });
-      });
-      document.getElementById('font-dec').addEventListener('click', () => { state.size -= 1; applyPreferences(); saveState(); });
-      document.getElementById('font-inc').addEventListener('click', () => { state.size += 1; applyPreferences(); saveState(); });
-      document.getElementById('font-reset').addEventListener('click', () => { state.size = isMobileInit ? 17 : 19; applyPreferences(); saveState(); });
-      document.getElementById('toggle-fireflies').addEventListener('click', () => { state.fireflies = !state.fireflies; applyPreferences(); saveState(); });
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.setTheme; applyPrefs(); saveState(); }));
+      document.querySelectorAll('[data-set-font]').forEach(b => b.addEventListener('click', () => { state.font = b.dataset.setFont; applyPrefs(); saveState(); }));
+      document.querySelectorAll('[data-set-width]').forEach(b => b.addEventListener('click', () => { state.width = b.dataset.setWidth; applyPrefs(); saveState(); }));
+      document.querySelectorAll('[data-set-spacing]').forEach(b => b.addEventListener('click', () => { state.spacing = b.dataset.setSpacing; applyPrefs(); saveState(); }));
+      document.getElementById('font-dec').addEventListener('click', () => { state.size -= 1; applyPrefs(); saveState(); });
+      document.getElementById('font-inc').addEventListener('click', () => { state.size += 1; applyPrefs(); saveState(); });
+      document.getElementById('font-reset').addEventListener('click', () => { state.size = isMobile ? 17 : 19; applyPrefs(); saveState(); });
 
-      // Marcadores de parágrafo (duplo toque / botão Marcar)
-      const bookmarkBox = document.getElementById('bookmark-box');
-      const bookmarkBoxText = document.getElementById('bookmark-box-text');
+      /* ---------- Marcador por duplo toque ---------- */
+      const bmBox = document.getElementById('bookmark-box');
+      const bmText = document.getElementById('bookmark-box-text');
       const dockBm = document.getElementById('dock-bm');
+      const paras = Array.from(document.querySelectorAll('[data-p-id]'));
 
       function renderBookmark() {
         document.querySelectorAll('.bookmarked').forEach(el => el.classList.remove('bookmarked'));
@@ -2811,166 +2060,50 @@
           const el = document.getElementById(state.bookmarkId);
           if (el) {
             el.classList.add('bookmarked');
-            bookmarkBox.classList.add('has-bm');
-            bookmarkBoxText.innerHTML = '<strong>Marcador:</strong> ' + (state.bookmarkLabel || 'parágrafo salvo');
+            bmBox.classList.add('has-bm');
+            bmText.textContent = state.bookmarkLabel || 'Marcador salvo';
             dockBm.classList.add('active');
             return;
           }
         }
-        bookmarkBox.classList.remove('has-bm');
+        bmBox.classList.remove('has-bm');
         dockBm.classList.remove('active');
       }
-
-      function setBookmarkElement(el) {
-        if (!el || !el.dataset.pId) return;
+      function toggleBookmark(el) {
+        if (!el) return;
         if (state.bookmarkId === el.dataset.pId) {
-          state.bookmarkId = '';
-          state.bookmarkLabel = '';
+          state.bookmarkId = ''; state.bookmarkLabel = '';
           showToast('Marcador removido');
         } else {
           state.bookmarkId = el.dataset.pId;
           const sec = el.closest('.act-section');
-          const actLabel = sec ? sec.dataset.actTitle : 'Capítulo 5';
-          const snippet = (el.textContent || '').trim().slice(0, 32);
-          state.bookmarkLabel = actLabel + ' — "' + snippet + '…"';
-          showToast('Marcador salvo em ' + actLabel);
+          state.bookmarkLabel = (sec ? sec.dataset.actTitle + ' · ' : '') + (el.textContent || '').trim().slice(0, 28) + '…';
+          showToast('Marcador salvo');
         }
-        saveState();
-        renderBookmark();
+        saveState(); renderBookmark();
       }
-
-      // Duplo toque / clique duplo em parágrafos
-      const proseParas = Array.from(document.querySelectorAll('[data-p-id]'));
-      proseParas.forEach(p => {
-        p.addEventListener('dblclick', () => setBookmarkElement(p));
-      });
-
+      paras.forEach(p => p.addEventListener('dblclick', () => toggleBookmark(p)));
       dockBm.addEventListener('click', () => {
-        const probeY = window.innerHeight * 0.28;
-        let best = proseParas[0];
-        for (const p of proseParas) {
-          const rect = p.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom >= 0) { best = p; break; }
-          if (rect.top > probeY) { best = p; break; }
+        const y = window.innerHeight * 0.28;
+        let hit = paras[0];
+        for (const p of paras) {
+          const r = p.getBoundingClientRect();
+          if (r.top <= y && r.bottom >= 0) { hit = p; break; }
+          if (r.top > y) { hit = p; break; }
         }
-        setBookmarkElement(best);
+        toggleBookmark(hit);
       });
-
       document.getElementById('bm-jump').addEventListener('click', () => {
         const el = state.bookmarkId && document.getElementById(state.bookmarkId);
         closeSheets();
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
       });
       document.getElementById('bm-clear').addEventListener('click', () => {
-        state.bookmarkId = '';
-        state.bookmarkLabel = '';
-        saveState();
-        renderBookmark();
-        showToast('Marcador limpo');
+        state.bookmarkId = ''; state.bookmarkLabel = ''; saveState(); renderBookmark();
       });
-
       renderBookmark();
 
-      // Voltar ao topo
-      const toTop = document.getElementById('to-top');
-      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      document.getElementById('dock-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-      // Compartilhar
-      document.getElementById('share-btn').addEventListener('click', async () => {
-        const shareData = {
-          title: 'Honeysuckle & Fireflies — Capítulo 5',
-          text: 'Leia o Capítulo 5: O Peso da Água Doce (Yellowjackets AU)',
-          url: window.location.href
-        };
-        if (navigator.share) {
-          try { await navigator.share(shareData); return; } catch (e) {}
-        }
-        if (navigator.clipboard && window.location.href.startsWith('http')) {
-          try {
-            await navigator.clipboard.writeText(window.location.href);
-            showToast('Link copiado para compartilhar!');
-            return;
-          } catch (e) {}
-        }
-        showToast('Pronto para compartilhar assim que hospedado!');
-      });
-
-      // Player visual/sonoro da Secretária Eletrônica da Misty (23:07 EDT)
-      const amPlayBtn = document.getElementById('am-play-btn');
-      const amBars = document.getElementById('am-bars');
-      const amProgress = document.getElementById('am-progress');
-      const amTimer = document.getElementById('am-timer');
-      const amBtnText = document.getElementById('am-btn-text');
-      const AM_DURATION = 48;
-      let amPlaying = false;
-      let amElapsed = 0;
-      let amInterval = null;
-
-      function playBip() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ac = new AudioCtx();
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = 980;
-          gain.gain.setValueAtTime(0.06, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.16);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start();
-          osc.stop(ac.currentTime + 0.18);
-          setTimeout(() => { try { ac.close(); } catch (e) {} }, 250);
-        } catch (e) {}
-      }
-
-      function fmtSec(s) {
-        const mm = String(Math.floor(s / 60)).padStart(2, '0');
-        const ss = String(s % 60).padStart(2, '0');
-        return mm + ':' + ss;
-      }
-
-      function stopAm(reset) {
-        amPlaying = false;
-        clearInterval(amInterval);
-        amPlayBtn.classList.remove('playing');
-        amBars.classList.remove('playing');
-        amBtnText.textContent = reset ? 'Ouvir fita' : 'Continuar';
-        if (reset) {
-          amElapsed = 0;
-          amProgress.style.width = '0%';
-          amTimer.textContent = '00:00 / 00:48';
-        }
-      }
-
-      if (amPlayBtn) {
-        amPlayBtn.addEventListener('click', () => {
-          if (amPlaying) {
-            stopAm(false);
-            return;
-          }
-          if (amElapsed === 0) playBip();
-          amPlaying = true;
-          amPlayBtn.classList.add('playing');
-          amBars.classList.add('playing');
-          amBtnText.textContent = 'Pausar';
-          amInterval = setInterval(() => {
-            amElapsed += 1;
-            if (amElapsed >= AM_DURATION) {
-              stopAm(true);
-              playBip();
-              showToast('Fim do recado da Misty (23:07)');
-              return;
-            }
-            amProgress.style.width = ((amElapsed / AM_DURATION) * 100).toFixed(1) + '%';
-            amTimer.textContent = fmtSec(amElapsed) + ' / 00:48';
-          }, 1000);
-        });
-      }
-
-      // Progresso, ato ativo, auto-hide de barras no celular e salvamento
+      /* ---------- Progresso de leitura ---------- */
       const topbar = document.getElementById('topbar');
       const mobileDock = document.getElementById('mobile-dock');
       const fill = document.getElementById('progress-fill');
@@ -2978,156 +2111,49 @@
       const liveStatus = document.getElementById('live-status');
       const sections = Array.from(document.querySelectorAll('.act-section'));
       const navLinks = Array.from(document.querySelectorAll('[data-act-link]'));
-      const tocButtons = Array.from(document.querySelectorAll('[data-jump-act]'));
-      let saveTimer = null;
-      let lastScrollY = window.scrollY || 0;
-      let scrollAccum = 0;
+      const tocBtns = Array.from(document.querySelectorAll('[data-jump-act]'));
+      let saveTimer = null, lastY = window.scrollY || 0, acc = 0;
 
-      function updateReadingUI() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.max(0, Math.min(100, (scrollTop / maxScroll) * 100));
+      function onScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (y / max) * 100));
         const pctInt = Math.round(pct);
-
         fill.style.width = pct.toFixed(2) + '%';
         pctBadge.textContent = pctInt + '%';
-        toTop.classList.toggle('visible', scrollTop > 520);
 
-        // Auto-hide suave em telas estreitas para dar mais espaço à leitura
-        const delta = scrollTop - lastScrollY;
-        lastScrollY = scrollTop;
-        if (!openSheetEl && scrollTop > 180 && pctInt < 96) {
-          if (Math.sign(delta) !== Math.sign(scrollAccum)) scrollAccum = 0;
-          scrollAccum += delta;
-          if (scrollAccum > 28) {
-            topbar.classList.add('hidden');
-            mobileDock.classList.add('hidden');
-          } else if (scrollAccum < -22) {
-            topbar.classList.remove('hidden');
-            mobileDock.classList.remove('hidden');
-          }
+        const d = y - lastY;
+        lastY = y;
+        if (!openSheet && y > 180 && pctInt < 96) {
+          if (Math.sign(d) !== Math.sign(acc)) acc = 0;
+          acc += d;
+          if (acc > 28) { topbar.classList.add('hidden'); mobileDock.classList.add('hidden'); }
+          else if (acc < -22) { topbar.classList.remove('hidden'); mobileDock.classList.remove('hidden'); }
         } else {
           topbar.classList.remove('hidden');
           mobileDock.classList.remove('hidden');
         }
 
         let activeIdx = 0;
-        const marker = scrollTop + window.innerHeight * 0.28;
-        sections.forEach((sec, idx) => {
-          if (sec.offsetTop <= marker) activeIdx = idx;
-        });
-
-        const activeSection = sections[activeIdx];
-        if (activeSection) {
-          const leftMin = Math.max(0, Math.ceil(TOTAL_MIN * (1 - pct / 100)));
-          const statusTail = pctInt >= 99 ? 'Concluído' : ('~' + leftMin + ' min');
-          liveStatus.textContent = activeSection.dataset.actTitle + ' · ' + activeSection.dataset.pov + ' · ' + statusTail;
-          navLinks.forEach(a => a.classList.toggle('active', a.dataset.actLink === activeSection.id));
-          tocButtons.forEach((b, idx) => {
-            b.classList.toggle('active', idx === activeIdx);
-            b.classList.toggle('read', idx < activeIdx || pctInt >= 98);
-          });
+        const mark = y + window.innerHeight * 0.28;
+        sections.forEach((s, i) => { if (s.offsetTop <= mark) activeIdx = i; });
+        const cur = sections[activeIdx];
+        if (cur) {
+          const left = Math.max(0, Math.ceil(TOTAL_MIN * (1 - pct / 100)));
+          liveStatus.textContent = cur.dataset.actTitle + ' · ' + cur.dataset.pov + ' · ' + (pctInt >= 99 ? 'Fim' : '~' + left + ' min');
+          navLinks.forEach(a => a.classList.toggle('active', a.dataset.actLink === cur.id));
+          tocBtns.forEach((b, i) => { b.classList.toggle('active', i === activeIdx); b.classList.toggle('read', i < activeIdx || pctInt >= 98); });
         }
+
+        updateMiniVisibility();
 
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => {
-          state.scrollY = Math.round(scrollTop);
-          state.scrollPct = pctInt;
-          saveState();
-        }, 260);
+        saveTimer = setTimeout(() => { state.scrollY = Math.round(y); state.scrollPct = pctInt; saveState(); }, 250);
       }
 
-      window.addEventListener('scroll', updateReadingUI, { passive: true });
-      window.addEventListener('resize', updateReadingUI);
-      updateReadingUI();
-
-      // Toque no centro do texto no celular revela/oculta barras suavemente
-      const readerMain = document.getElementById('chapter-content');
-      readerMain.addEventListener('click', (e) => {
-        if (window.innerWidth >= 768) return;
-        if (e.target.closest('button, a, .answering-machine')) return;
-        if (window.scrollY > 180) {
-          topbar.classList.remove('hidden');
-          mobileDock.classList.remove('hidden');
-        }
-      });
-
-      // Banner para retomar leitura salva
-      const resumeBanner = document.getElementById('resume-banner');
-      if (state.scrollPct >= 4 && state.scrollPct <= 96 && state.scrollY > 360) {
-        document.getElementById('resume-text').textContent = 'Continuar de onde parou (' + state.scrollPct + '%)';
-        setTimeout(() => resumeBanner.classList.add('visible'), 650);
-        document.getElementById('resume-go').addEventListener('click', () => {
-          window.scrollTo({ top: state.scrollY, behavior: 'smooth' });
-          resumeBanner.classList.remove('visible');
-        });
-        document.getElementById('resume-close').addEventListener('click', () => {
-          resumeBanner.classList.remove('visible');
-        });
-      }
-
-      // Vaga-lumes suaves no canvas (econômico em bateria no celular)
-      const canvas = document.getElementById('fireflies-canvas');
-      const ctx = canvas.getContext && canvas.getContext('2d');
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let fireflyRgb = '250, 204, 21';
-
-      function updateFireflyColor() {
-        const val = getComputedStyle(html).getPropertyValue('--firefly-rgb').trim();
-        if (val) fireflyRgb = val;
-      }
-
-      if (ctx && !prefersReduced) {
-        let w = 0, h = 0;
-        const count = window.innerWidth < 640 ? 14 : 30;
-        const bugs = [];
-
-        function resizeCanvas() {
-          w = canvas.width = window.innerWidth;
-          h = canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        updateFireflyColor();
-        window.addEventListener('resize', resizeCanvas);
-
-        for (let i = 0; i < count; i++) {
-          bugs.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 1.1 + Math.random() * 2.0,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: (Math.random() - 0.5) * 0.16 - 0.03,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.008 + Math.random() * 0.014
-          });
-        }
-
-        function tick() {
-          if (state.fireflies && !document.hidden) {
-            ctx.clearRect(0, 0, w, h);
-            for (const b of bugs) {
-              b.x += b.vx;
-              b.y += b.vy;
-              b.phase += b.speed;
-              if (b.x < -10) b.x = w + 10;
-              if (b.x > w + 10) b.x = -10;
-              if (b.y < -10) b.y = h + 10;
-              if (b.y > h + 10) b.y = -10;
-
-              const glow = (Math.sin(b.phase) * 0.5 + 0.5) * 0.68 + 0.06;
-              const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 5.0);
-              grad.addColorStop(0, 'rgba(' + fireflyRgb + ',' + glow.toFixed(3) + ')');
-              grad.addColorStop(1, 'rgba(' + fireflyRgb + ',0)');
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(b.x, b.y, b.r * 5.0, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
     })();
   </script>
 </body>
