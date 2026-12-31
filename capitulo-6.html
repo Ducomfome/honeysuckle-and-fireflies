@@ -1788,6 +1788,52 @@
       .intro-fireflies { display: none !important; }
       .char-card img { filter: contrast(1.05) saturate(0.95) !important; }
     }
+
+    /* Botão limpo PT / EN */
+    .intro-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      height: 36px;
+      padding: 0 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 180ms ease;
+      flex-shrink: 0;
+    }
+    .lang-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .lang-toggle .lang-opt.active { color: var(--accent); }
+    .lang-toggle .lang-sep { opacity: 0.42; font-weight: 500; }
+    .intro-top .lang-toggle {
+      height: 30px;
+      padding: 0 0.56rem;
+      font-size: 0.7rem;
+      background: rgba(238, 232, 216, 0.06);
+      border-color: rgba(238, 232, 216, 0.2);
+      color: rgba(238, 232, 216, 0.6);
+      backdrop-filter: blur(6px);
+    }
+    .intro-top .lang-toggle:hover { border-color: #eab308; color: #fff; }
+    .intro-top .lang-toggle .lang-opt.active { color: #facc15; }
+    @media (max-width: 640px) {
+      .icon-btn.lang-toggle { width: auto; padding: 0 0.56rem; height: 34px; }
+    }
+    @media print {
+      .lang-toggle, .lang-settings-group { display: none !important; }
+    }
   </style>
 </head>
 <body class="intro-locked">
@@ -1812,7 +1858,10 @@
     <div class="intro-shell">
       <div class="intro-top">
         <span class="intro-rec" aria-hidden="true"><span class="rec-dot"></span>REC · '96</span>
-        <button type="button" class="intro-skip" id="intro-skip-btn">Pular</button>
+        <div class="intro-top-actions">
+          <button type="button" class="lang-toggle" data-toggle-lang aria-label="Mudar idioma / Switch language"><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
+          <button type="button" class="intro-skip" id="intro-skip-btn">Pular</button>
+        </div>
       </div>
 
       <div class="intro-heading">
@@ -1864,6 +1913,7 @@
       </a>
       <div class="topbar-actions">
         <span class="pct-badge" id="pct-badge">0%</span>
+        <button type="button" class="icon-btn lang-toggle" data-toggle-lang aria-label="Mudar idioma / Switch language"><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
         <a href="#mixtape" class="icon-btn" aria-label="Mixtape 96">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           <span class="hide-sm">Mixtape</span>
@@ -2537,6 +2587,13 @@
       <button type="button" class="sheet-close" data-close-sheet aria-label="Fechar">×</button>
     </div>
     <div class="settings-grid">
+      <div class="ctrl-group lang-settings-group">
+        <span class="ctrl-label" id="lbl-lang">Idioma</span>
+        <div class="segmented">
+          <button type="button" class="seg-btn active" data-set-lang="pt">Português</button>
+          <button type="button" class="seg-btn" data-set-lang="en">English</button>
+        </div>
+      </div>
       <div class="ctrl-group">
         <span class="ctrl-label">Tema</span>
         <div class="segmented">
@@ -2580,6 +2637,7 @@
     </div>
   </aside>
 
+  <script src="./assets/en-cap06.js"></script>
   <script>
     (function () {
       const STORAGE_KEY = 'hf_cap06_reader_v1';
@@ -3118,7 +3176,7 @@
         const cur = sections[activeIdx];
         if (cur) {
           const left = Math.max(0, Math.ceil(TOTAL_MIN * (1 - pct / 100)));
-          liveStatus.textContent = cur.dataset.actTitle + ' · ' + cur.dataset.pov + ' · ' + (pctInt >= 99 ? 'Fim' : '~' + left + ' min');
+          liveStatus.textContent = cur.dataset.actTitle + ' · ' + cur.dataset.pov + ' · ' + (pctInt >= 99 ? (curLang === 'en' ? 'End' : 'Fim') : '~' + left + ' min');
           navLinks.forEach(a => a.classList.toggle('active', a.dataset.actLink === cur.id));
           tocBtns.forEach((b, i) => { b.classList.toggle('active', i === activeIdx); b.classList.toggle('read', i < activeIdx || pctInt >= 98); });
         }
@@ -3128,6 +3186,192 @@
         clearTimeout(saveTimer);
         saveTimer = setTimeout(() => { state.scrollY = Math.round(y); state.scrollPct = pctInt; saveState(); }, 250);
       }
+
+      /* ---------- Idioma PT / EN (troca instantânea sem recarregar) ---------- */
+      const LANG_KEY = 'hf_lang_v1';
+      const CH_NUM = 6;
+      const EN_DATA = window.__HF_EN_CAP || null;
+      let curLang = (() => {
+        try { const v = localStorage.getItem(LANG_KEY); return (v === 'en' && EN_DATA) ? 'en' : 'pt'; }
+        catch (e) { return 'pt'; }
+      })();
+
+      function getParaTarget(el) {
+        return el.classList.contains('answering-machine') ? (el.querySelector('p.am-voice') || el) : el;
+      }
+
+      const ptSnap = {
+        docTitle: document.title,
+        chTitle: (document.querySelector('.chapter-title') || {}).textContent || '',
+        introTitle: (document.getElementById('intro-title') || {}).textContent || '',
+        heroMeta: (document.querySelector('.hero-meta') || {}).textContent || '',
+        acts: Array.from(document.querySelectorAll('.act-section')).map(sec => ({
+          numeral: sec.dataset.actTitle || '',
+          kicker: ((sec.querySelector('.act-kicker') || {}).textContent) || '',
+          place: ((sec.querySelector('.act-place') || {}).textContent) || ''
+        })),
+        paras: paras.map(p => getParaTarget(p).innerHTML)
+      };
+
+      const actNavLinks = Array.from(document.querySelectorAll('[data-act-link]'));
+      const tocItemsAll = Array.from(document.querySelectorAll('[data-jump-act]'));
+
+      function formatActLabelEn(ptLabel) {
+        return ptLabel ? ptLabel.replace(/^Ato\s+/i, 'Act ') : '';
+      }
+
+      function applyLang(lang, silent) {
+        if (lang === 'en' && !EN_DATA) return;
+        curLang = (lang === 'en') ? 'en' : 'pt';
+        try { localStorage.setItem(LANG_KEY, curLang); } catch (e) {}
+        html.setAttribute('lang', curLang === 'en' ? 'en' : 'pt-BR');
+
+        const isEn = curLang === 'en';
+        document.querySelectorAll('[data-lang-opt]').forEach(el => {
+          el.classList.toggle('active', el.dataset.langOpt === curLang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(el => {
+          el.classList.toggle('active', el.dataset.setLang === curLang);
+        });
+
+        // Titulos e meta
+        const nextTitle = isEn ? EN_DATA.title : ptSnap.chTitle;
+        document.title = 'Honeysuckle & Fireflies — ' + (isEn ? ('Chapter ' + CH_NUM) : ('Capítulo ' + CH_NUM));
+        const chEl = document.querySelector('.chapter-title');
+        if (chEl) chEl.textContent = nextTitle;
+        const introTitleEl = document.getElementById('intro-title');
+        if (introTitleEl) introTitleEl.textContent = nextTitle;
+        const heroMetaEl = document.querySelector('.hero-meta');
+        if (heroMetaEl) {
+          heroMetaEl.textContent = isEn
+            ? ('Yellowjackets AU · ' + EN_DATA.words + ' words · ~' + EN_DATA.readMin + ' min')
+            : ptSnap.heroMeta;
+        }
+
+        // Botoes de abertura e seletores de capitulo
+        const skipBtn = document.getElementById('intro-skip-btn');
+        if (skipBtn) skipBtn.textContent = isEn ? 'Skip' : 'Pular';
+        const enterBtn = document.getElementById('enter-chapter-btn');
+        if (enterBtn) enterBtn.textContent = isEn ? ('Open Chapter ' + CH_NUM) : ('Abrir Capítulo ' + CH_NUM);
+        const musicBtn = document.getElementById('enter-music-btn');
+        if (musicBtn) musicBtn.innerHTML = isEn ? '&#9654; With music' : '&#9654; Com música';
+        if (introResumeBtn && introResumeBtn.classList.contains('visible')) {
+          introResumeBtn.textContent = (isEn ? 'Resume (' : 'Continuar (') + state.scrollPct + '%)';
+        }
+        document.querySelectorAll('.ch-pill').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          const num = href.indexOf('capitulo-6') !== -1 ? '6' : '5';
+          a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + num;
+        });
+
+        // Topbar e dock mobile
+        const topLinks = document.querySelectorAll('.topbar-actions .hide-sm');
+        if (topLinks[0]) topLinks[0].textContent = 'Mixtape';
+        if (topLinks[1]) topLinks[1].textContent = isEn ? 'Acts' : 'Atos';
+        if (topLinks[2]) topLinks[2].textContent = isEn ? 'Read' : 'Leitura';
+        const dockMixSp = document.querySelector('#dock-mix span');
+        if (dockMixSp) dockMixSp.textContent = isEn ? 'Music' : 'Som';
+        const dockTocSp = document.querySelector('#dock-toc span');
+        if (dockTocSp) dockTocSp.textContent = isEn ? 'Acts' : 'Atos';
+        const dockBmSp = document.querySelector('#dock-bm span');
+        if (dockBmSp) dockBmSp.textContent = isEn ? 'Mark' : 'Marcar';
+        const dockSetSp = document.querySelector('#dock-settings span');
+        if (dockSetSp) dockSetSp.textContent = isEn ? 'Read' : 'Ler';
+
+        // Mixtape footnote & tags de ato
+        const mixFoot = document.querySelector('.mix-footnote');
+        if (mixFoot) {
+          mixFoot.textContent = isEn
+            ? 'Full tracks via YouTube · ↗ open in YouTube Music'
+            : 'Faixas completas via YouTube · ↗ abrir no YouTube Music';
+        }
+        document.querySelectorAll('.track-row').forEach((row, i) => {
+          const tag = row.querySelector('.track-act-tag');
+          const tr = TRACKS[i];
+          if (tag && tr && tr.actLabel) {
+            tag.textContent = '· ' + (isEn ? formatActLabelEn(tr.actLabel) : tr.actLabel);
+          }
+        });
+
+        // Atos, nav e TOC sheet
+        sections.forEach((sec, i) => {
+          const ptA = ptSnap.acts[i];
+          const enA = isEn ? EN_DATA.acts[i] : null;
+          const numText = isEn ? enA.numeral : ptA.numeral;
+          const kickerText = isEn ? (enA.numeral + ' · ' + enA.time + ' · ' + enA.pov + ' ' + enA.jersey) : ptA.kicker;
+          const placeText = isEn ? enA.place : ptA.place;
+          sec.dataset.actTitle = numText;
+          const kEl = sec.querySelector('.act-kicker');
+          if (kEl) kEl.textContent = kickerText;
+          const pEl = sec.querySelector('.act-place');
+          if (pEl) pEl.textContent = placeText;
+          if (actNavLinks[i]) actNavLinks[i].textContent = numText;
+          if (tocItemsAll[i]) {
+            const tt = tocItemsAll[i].querySelector('.toc-title');
+            const tm = tocItemsAll[i].querySelector('.toc-meta');
+            if (tt) tt.textContent = placeText;
+            if (tm) tm.textContent = isEn ? (enA.pov + ' ' + enA.jersey + ' · ' + enA.time) : (ptA.kicker.split(' · ').slice(2).join(' · ') + ' · ' + ptA.kicker.split(' · ')[1]);
+          }
+        });
+
+        // Paragrafos da historia (preservando header da secretária eletrônica da Misty!)
+        paras.forEach((p, i) => {
+          const target = getParaTarget(p);
+          const nextHtml = isEn ? EN_DATA.paragraphs[i] : ptSnap.paras[i];
+          if (typeof nextHtml === 'string') target.innerHTML = nextHtml;
+        });
+
+        // Rodape
+        const endMark = document.querySelector('.end-mark');
+        if (endMark) endMark.textContent = isEn ? ('End of Chapter ' + CH_NUM) : ('Fim do Capítulo ' + CH_NUM);
+        document.querySelectorAll('.chapter-end .end-btn').forEach(btn => {
+          const href = btn.getAttribute('href') || '';
+          if (btn.id === 'replay-intro-btn') btn.textContent = isEn ? 'Intro' : 'Abertura';
+          else if (href === '#topo') btn.textContent = isEn ? 'Top' : 'Topo';
+          else if (href.indexOf('capitulo-6') !== -1) btn.textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
+          else if (href.indexOf('index.html') !== -1) btn.textContent = isEn ? '← Chapter 5' : '← Capítulo 5';
+        });
+
+        // Sheets (Atos & Ajustes)
+        const tocTitle = document.querySelector('#toc-sheet .sheet-title');
+        if (tocTitle) tocTitle.textContent = isEn ? 'Acts' : 'Atos';
+        const setTitle = document.querySelector('#settings-sheet .sheet-title');
+        if (setTitle) setTitle.textContent = isEn ? 'Reading' : 'Leitura';
+        const bmJump = document.getElementById('bm-jump');
+        if (bmJump) bmJump.textContent = isEn ? 'Jump' : 'Ir';
+        const bmClear = document.getElementById('bm-clear');
+        if (bmClear) bmClear.textContent = isEn ? 'Clear' : 'Limpar';
+        const lblLang = document.getElementById('lbl-lang');
+        if (lblLang) lblLang.textContent = isEn ? 'Language' : 'Idioma';
+        const ctrlLabels = document.querySelectorAll('#settings-sheet .ctrl-label');
+        const mapLabels = isEn
+          ? { 'Idioma': 'Language', 'Language': 'Language', 'Tema': 'Theme', 'Theme': 'Theme', 'Fonte': 'Font', 'Font': 'Font', 'Tamanho': 'Size', 'Size': 'Size', 'Espaçamento': 'Spacing', 'Spacing': 'Spacing', 'Largura': 'Width', 'Width': 'Width' }
+          : { 'Idioma': 'Idioma', 'Language': 'Idioma', 'Tema': 'Tema', 'Theme': 'Tema', 'Fonte': 'Fonte', 'Font': 'Fonte', 'Tamanho': 'Tamanho', 'Size': 'Tamanho', 'Espaçamento': 'Espaçamento', 'Spacing': 'Espaçamento', 'Largura': 'Largura', 'Width': 'Largura' };
+        ctrlLabels.forEach(l => { if (mapLabels[l.textContent]) l.textContent = mapLabels[l.textContent]; });
+        const segMap = {
+          'data-set-theme': { cream: isEn ? 'Cream' : 'Creme' },
+          'data-set-font': { serif: isEn ? 'Serif' : 'Serifa', sans: isEn ? 'Sans-serif' : 'Sem Serifa' },
+          'data-set-spacing': { compact: isEn ? 'Tight' : 'Curto', normal: isEn ? 'Default' : 'Padrão', airy: isEn ? 'Airy' : 'Amplo' },
+          'data-set-width': { compact: isEn ? 'Narrow' : 'Estreita', normal: isEn ? 'Default' : 'Padrão', wide: isEn ? 'Wide' : 'Ampla' }
+        };
+        Object.keys(segMap).forEach(attr => {
+          Object.keys(segMap[attr]).forEach(val => {
+            const b = document.querySelector('[' + attr + '="' + val + '"]');
+            if (b) b.textContent = segMap[attr][val];
+          });
+        });
+
+        onScroll();
+        if (!silent) showToast(isEn ? 'English (US)' : 'Português (BR)');
+      }
+
+      document.querySelectorAll('[data-toggle-lang]').forEach(btn => {
+        btn.addEventListener('click', () => applyLang(curLang === 'en' ? 'pt' : 'en', false));
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => applyLang(btn.dataset.setLang, false));
+      });
+      if (curLang === 'en') applyLang('en', true);
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
