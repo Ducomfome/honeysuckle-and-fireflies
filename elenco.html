@@ -425,6 +425,7 @@
       <div>
         <nav class="chapter-switcher" aria-label="Navegação">
           <a href="./elenco.html" class="ch-pill active" id="nav-cast">Elenco</a>
+          <a href="./capitulos-1-4.html" class="ch-pill" id="nav-c14">Cap. 1–4</a>
           <a href="./index.html" class="ch-pill" id="nav-c5">Cap. 5</a>
           <a href="./capitulo-6.html" class="ch-pill" id="nav-c6">Cap. 6</a>
         </nav>
@@ -505,6 +506,7 @@
     </div>
 
     <div class="cast-cta">
+      <a href="./capitulos-1-4.html" class="cta-btn" id="cta-c14">Resumo Cap. 1–4 (AO3)</a>
       <a href="./index.html" class="cta-btn primary" id="cta-c5">Ler Capítulo 5 →</a>
       <a href="./capitulo-6.html" class="cta-btn" id="cta-c6">Ler Capítulo 6 →</a>
     </div>
@@ -717,6 +719,7 @@
         document.title = 'Honeysuckle & Fireflies — ' + (isEn ? 'Cast & Characters' : 'Elenco');
         document.querySelectorAll('[data-lang-opt]').forEach(el => el.classList.toggle('active', el.dataset.langOpt === curLang));
         document.getElementById('nav-cast').textContent = isEn ? 'Cast' : 'Elenco';
+        document.getElementById('nav-c14').textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
         document.getElementById('nav-c5').textContent = isEn ? 'Ch. 5' : 'Cap. 5';
         document.getElementById('nav-c6').textContent = isEn ? 'Ch. 6' : 'Cap. 6';
         document.getElementById('cast-title').textContent = isEn ? 'Cast & Characters' : 'Apresentação & Elenco';
@@ -725,6 +728,7 @@
           : 'Toque em qualquer Polaroid para abrir a foto maior e ler a descrição de cada personagem neste universo alternativo de Yellowjackets.';
         document.getElementById('lbl-duo').textContent = isEn ? 'Leads' : 'Protagonistas';
         document.getElementById('lbl-rest').textContent = isEn ? 'Cast & Vibe' : 'Elenco & Vibe';
+        document.getElementById('cta-c14').textContent = isEn ? 'Ch. 1–4 Recap (AO3)' : 'Resumo Cap. 1–4 (AO3)';
         document.getElementById('cta-c5').textContent = isEn ? 'Read Chapter 5 →' : 'Ler Capítulo 5 →';
         document.getElementById('cta-c6').textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
         if (lightbox.classList.contains('open') && lastBtn) fillLb(lastBtn);
