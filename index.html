@@ -330,7 +330,261 @@
       justify-content: center;
       gap: 0.6rem;
       flex-wrap: wrap;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2.2rem;
+    }
+
+    /* ======================================================
+       TRILHA SONORA — MIXTAPE '96 (SIDE A & SIDE B)
+       ====================================================== */
+    .mixtape-section {
+      max-width: 780px;
+      margin: 0 auto 2.8rem;
+      scroll-margin-top: 74px;
+    }
+    .mixtape-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.3rem 1.2rem;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26);
+    }
+    .mix-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .mix-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .side-switcher {
+      display: inline-flex;
+      gap: 0.22rem;
+      padding: 0.2rem;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+    }
+    .side-btn {
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .side-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+    .mix-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .cassette-wrap {
+      display: flex;
+      justify-content: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .cassette-svg {
+      width: 100%;
+      max-width: 340px;
+      display: block;
+    }
+    .cassette-reel {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .mixtape-deck.playing .cassette-reel {
+      animation: reelSpin 3.4s linear infinite;
+    }
+    @keyframes reelSpin { to { transform: rotate(360deg); } }
+    .mix-polaroid {
+      position: relative;
+      flex: 0 0 88px;
+      padding: 5px 5px 24px;
+      border: none;
+      border-radius: 2px;
+      background: linear-gradient(175deg, var(--polaroid-bg) 0%, #e5dbc3 100%);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      transform: rotate(3.2deg);
+      cursor: pointer;
+      transition: transform 220ms var(--ease);
+    }
+    .mix-polaroid:hover { transform: translateY(-4px) rotate(0deg) scale(1.05); }
+    .mix-polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .mix-polaroid .polaroid-cap { left: 5px; right: 5px; height: 24px; }
+    .mix-polaroid .polaroid-name { font-size: 0.78rem; }
+    .mix-polaroid .polaroid-num { font-size: 0.76rem; }
+    @media (max-width: 520px) {
+      .mix-stage { flex-direction: column; gap: 0.9rem; }
+      .mix-polaroid { display: none; }
+    }
+    .now-playing { text-align: center; margin-bottom: 0.75rem; }
+    .np-track { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .np-artist { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.14rem; }
+    .mix-progress-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 38px;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .mix-time {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .mix-seek {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+    .mix-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 1.05rem;
+    }
+    .mix-ctrl {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .mix-ctrl:hover { border-color: var(--accent); color: var(--accent); }
+    .mix-ctrl.play {
+      width: 52px;
+      height: 52px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.32);
+    }
+    .mix-ctrl.play .icon-pause { display: none; }
+    .mixtape-deck.playing .mix-ctrl.play .icon-play { display: none; }
+    .mixtape-deck.playing .mix-ctrl.play .icon-pause { display: block; }
+    .yt-monitor {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      bottom: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mix-error {
+      display: none;
+      margin: 0 0 0.75rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      text-align: center;
+    }
+    .mix-error.show { display: block; }
+    .tracklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.42rem;
+    }
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      overflow: hidden;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .track-row.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+    }
+    .track-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.56rem 0.72rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+    }
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .track-info { display: flex; flex-direction: column; min-width: 0; }
+    .track-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-ext {
+      padding: 0.55rem 0.72rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .track-ext:hover { color: var(--accent); }
+    .mix-footnote {
+      margin: 0.82rem 0 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     /* CTA inferior */
@@ -466,6 +720,10 @@
     <div class="topbar-inner">
       <a href="./index.html" class="brand">Honeysuckle &amp; Fireflies</a>
       <div class="topbar-actions">
+        <a href="#mixtape" class="icon-btn" id="nav-mix" aria-label="Trilha sonora">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="hide-sm" id="nav-mix-lbl">Trilha</span>
+        </a>
         <button type="button" class="icon-btn lang-toggle" data-toggle-lang aria-label="Mudar idioma / Switch language"><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
         <button type="button" class="icon-btn" data-install-app aria-label="Baixar App">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -516,6 +774,80 @@
       <a href="./capitulo-5.html" class="cta-btn" id="top-cta-c5">Capítulo 5</a>
       <a href="./capitulo-6.html" class="cta-btn" id="top-cta-c6">Capítulo 6</a>
     </div>
+
+    <section class="mixtape-section" id="mixtape" aria-label="Trilha Sonora — Mixtape 96">
+      <div class="mixtape-deck" id="mixtape-deck">
+        <div class="mix-head">
+          <h2 class="mix-title" id="mix-title-lbl">Trilha Sonora · Mixtape '96</h2>
+          <div class="side-switcher" role="tablist" aria-label="Lado da fita">
+            <button type="button" class="side-btn active" data-side="A" role="tab" aria-selected="true">SIDE A</button>
+            <button type="button" class="side-btn" data-side="B" role="tab" aria-selected="false">SIDE B</button>
+          </div>
+        </div>
+
+        <div class="mix-stage">
+          <div class="cassette-wrap" aria-hidden="true">
+            <svg class="cassette-svg" viewBox="0 0 360 132" fill="none">
+              <rect x="2" y="2" width="356" height="128" rx="14" fill="var(--bg-elev)" stroke="var(--border)" stroke-width="2"/>
+              <rect x="18" y="14" width="324" height="72" rx="8" fill="var(--badge-bg)" stroke="var(--accent)" stroke-width="1.2"/>
+              <text x="30" y="34" id="tape-svg-label" fill="var(--accent)" font-family="VT323, monospace" font-size="19" letter-spacing="1.2">NAT '96 · SIDE A</text>
+              <text x="330" y="34" text-anchor="end" fill="var(--text-muted)" font-family="VT323, monospace" font-size="17" letter-spacing="1">#7 · 90 MIN</text>
+              <line x1="30" y1="43" x2="330" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
+              <g class="cassette-reel">
+                <circle cx="118" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                <circle cx="118" cy="64" r="4" fill="var(--accent)"/>
+                <path d="M118 53V57M118 71V75M107 64H111M125 64H129" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <rect x="148" y="54" width="64" height="20" rx="5" fill="var(--bg)" stroke="var(--border-soft)" stroke-width="1.2"/>
+              <path d="M156 64H204" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <g class="cassette-reel">
+                <circle cx="242" cy="64" r="13.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                <circle cx="242" cy="64" r="4" fill="var(--accent)"/>
+                <path d="M242 53V57M242 71V75M231 64H235M249 64H253" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M74 130L88 100H272L286 130" fill="var(--surface-solid)" stroke="var(--border-soft)" stroke-width="1.4"/>
+              <circle cx="112" cy="115" r="4" fill="var(--border)"/>
+              <circle cx="180" cy="115" r="5" fill="var(--accent)" opacity="0.7"/>
+              <circle cx="248" cy="115" r="4" fill="var(--border)"/>
+            </svg>
+          </div>
+          <button type="button" class="mix-polaroid" data-char-id="sophie" data-lb-src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Sophie_Thatcher_at_Deauville_film_festival_for_Her_Private_Hell_2026_%28cropped%29.jpg" data-lb-name="Sophie · Nat" data-lb-num="#7" aria-label="Ampliar foto de Sophie Thatcher">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Sophie_Thatcher_at_Deauville_film_festival_for_Her_Private_Hell_2026_%28cropped%29.jpg" alt="Sophie Thatcher" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg';" />
+            <span class="polaroid-cap"><span class="polaroid-name">Sophie</span><span class="polaroid-num">#7</span></span>
+          </button>
+        </div>
+
+        <div class="now-playing">
+          <div class="np-track" id="np-track">01 · Violet</div>
+          <div class="np-artist" id="np-artist">Hole</div>
+        </div>
+
+        <div class="mix-progress-row">
+          <span class="mix-time" id="mix-cur">0:00</span>
+          <input type="range" class="mix-seek" id="mix-seek" min="0" max="100" value="0" aria-label="Progresso da música" />
+          <span class="mix-time" id="mix-dur" style="text-align:right">3:30</span>
+        </div>
+
+        <div class="mix-controls">
+          <button type="button" class="mix-ctrl" id="mix-prev" aria-label="Faixa anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button type="button" class="mix-ctrl play" id="mix-play" aria-label="Tocar ou pausar">
+            <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="mix-ctrl" id="mix-next" aria-label="Próxima faixa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="yt-monitor"><div id="yt-player-host"></div></div>
+        <p class="mix-error" id="mix-error"></p>
+        <audio id="mix-audio" preload="none" playsinline></audio>
+        <ul class="tracklist" id="tracklist"></ul>
+        <p class="mix-footnote" id="mix-footnote">16 faixas completas via YouTube (Side A &amp; Side B) · ↗ abrir no YouTube Music</p>
+      </div>
+    </section>
 
     <p class="section-label" id="lbl-duo">Protagonistas</p>
     <div class="duo-grid">
@@ -853,11 +1185,222 @@
         document.getElementById('top-cta-c6').textContent = isEn ? 'Chapter 6' : 'Capítulo 6';
         document.getElementById('lbl-duo').textContent = isEn ? 'Leads' : 'Protagonistas';
         document.getElementById('lbl-rest').textContent = isEn ? 'Characters & Vibe' : 'Personagens & Vibe';
+        const nm = document.getElementById('nav-mix-lbl'); if (nm) nm.textContent = isEn ? 'Music' : 'Trilha';
+        const mt = document.getElementById('mix-title-lbl'); if (mt) mt.textContent = isEn ? "Soundtrack · Mixtape '96" : "Trilha Sonora · Mixtape '96";
+        const mf = document.getElementById('mix-footnote'); if (mf) mf.textContent = isEn ? '16 full tracks via YouTube (Side A & Side B) · ↗ open in YouTube Music' : '16 faixas completas via YouTube (Side A & Side B) · ↗ abrir no YouTube Music';
         renderTags();
         if (lightbox.classList.contains('open') && lastBtn) fillLb(lastBtn);
         if (installSheet.classList.contains('open')) renderInstallGuide();
         if (!silent) showToast(isEn ? 'English (US)' : 'Português (BR)');
       }
+
+      /* ---------- Player Trilha Sonora (Side A & Side B) ---------- */
+      const SIDES = { A: [{"artist":"Hole","dur":210,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7f/b2/1c7fb226-a92f-37b6-1340-2d8e84e6a8c1/mzaf_4245308207088709241.plus.aac.p.m4a","actLabel":"","num":"01","yt":"cH_rfGBwamc","title":"Violet","ext":"https://music.youtube.com/watch?v=cH_rfGBwamc"},{"artist":"PJ Harvey","dur":195,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/04/2e/ae042e17-8d3d-eb63-bb62-d31085bae82e/mzaf_15941729863414158524.plus.aac.p.m4a","actLabel":"","num":"02","yt":"BtLLzAaNrcE","title":"Down by the Water","ext":"https://music.youtube.com/watch?v=BtLLzAaNrcE"},{"artist":"Portishead","dur":212,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a","actLabel":"","num":"03","yt":"4qQyUi4zfDs","title":"Glory Box","ext":"https://music.youtube.com/watch?v=4qQyUi4zfDs"},{"artist":"The Smashing Pumpkins","dur":240,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/dd/f7/c2ddf7dd-f8d5-18ee-0ea1-658a7441145b/mzaf_5814503050448650956.plus.aac.p.m4a","actLabel":"","num":"04","yt":"xmUZ6nCFNoU","title":"Today","ext":"https://music.youtube.com/watch?v=xmUZ6nCFNoU"},{"artist":"Nirvana","dur":231,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a","actLabel":"","num":"05","yt":"4VxdufqB9zg","title":"Something in the Way","ext":"https://music.youtube.com/watch?v=4VxdufqB9zg"},{"artist":"Kleenex / Liliput","dur":182,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/00/ac/4e/00ac4ed9-395f-6f92-deb5-1adcf99ab818/mzaf_2514770197902099696.plus.aac.p.m4a","actLabel":"","num":"06","yt":"HqAmC5NZbZg","title":"Ain\u0027t You","ext":"https://music.youtube.com/watch?v=HqAmC5NZbZg"},{"artist":"Elliott Smith","dur":202,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/1b/27/c01b278d-2647-bd6c-f4c7-1b8a9a94b3ba/mzaf_17346331277540167406.plus.aac.p.m4a","actLabel":"","num":"07","yt":"nwzMkPfQjRQ","title":"Waltz #1","ext":"https://music.youtube.com/watch?v=nwzMkPfQjRQ"},{"artist":"Sophie Thatcher","dur":213,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/67/0e/10670e02-2a5d-24c2-2154-7624cf64c2b7/mzaf_11145866784585108055.plus.aac.p.m4a","actLabel":"","num":"08","yt":"VHgQp_SCDNQ","title":"Pivot \u0026 Scrape","ext":"https://music.youtube.com/watch?v=VHgQp_SCDNQ"}], B: [{"num":"01","title":"Angel","artist":"Massive Attack","act":1,"actLabel":"Ato I","yt":"66A_3uwuZ_I","dur":383,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/af/6e/dbaf6e32-911f-be9d-e2b0-0e48189d14fe/mzaf_14963447783895938076.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=66A_3uwuZ_I"},{"num":"02","title":"Here\u0027s Where the Story Ends","artist":"The Sundays","act":2,"actLabel":"Ato II","yt":"FHsip5xOenQ","dur":229,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/0b/98/7d0b9825-3b6e-67db-41ee-b10c365f9bee/mzaf_4235586848058454148.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=FHsip5xOenQ"},{"num":"03","title":"Fade Into You","artist":"Mazzy Star","act":3,"actLabel":"Ato III","yt":"ImKY6TZEyrI","dur":261,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/db/e8/4cdbe88c-b737-617d-0c1c-35ba36445750/mzaf_4038354414747356567.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=ImKY6TZEyrI"},{"num":"04","title":"Seether","artist":"Veruca Salt","act":4,"actLabel":"Ato IV","yt":"4YrK1Rq7AKk","dur":218,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/94/c9/a594c9e0-2916-57ee-58f1-9c59d9d63a27/mzaf_3730804457471958236.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=4YrK1Rq7AKk"},{"num":"05","title":"Autumn Sweater","artist":"Yo La Tengo","act":5,"actLabel":"Ato V","yt":"38iyHpJtylg","dur":318,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/b0/e1/03b0e15a-0038-9d2c-d1ad-adcd118569ec/mzaf_15035516375142614006.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=38iyHpJtylg"},{"num":"06","title":"Black and Blue","artist":"Sophie Thatcher","act":0,"actLabel":"","yt":"1gZ65xug8Oc","dur":247,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/3a/ba/9f3abafc-9da9-d748-3ebf-e3c61a7b5878/mzaf_16546302643011314388.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=1gZ65xug8Oc"},{"num":"07","title":"Shadowboxer","artist":"Fiona Apple","act":0,"actLabel":"","yt":"QnXjISlKLuE","dur":325,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/69/3c/05693c85-cec9-c854-138f-8b7f29fd6394/mzaf_2885830419325410492.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=QnXjISlKLuE"},{"num":"08","title":"Alison","artist":"Slowdive","act":0,"actLabel":"","yt":"jkM3M3zGcGE","dur":228,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/9e/4f/1d9e4fa6-4efd-01d4-da8b-6778b096c6cb/mzaf_9036332438135022718.plus.aac.p.m4a","ext":"https://music.youtube.com/watch?v=jkM3M3zGcGE"}] };
+      let curSide = 'A';
+      let currentIdx = 0;
+      let mode = 'yt';
+      let ytPlayer = null;
+      let ytReady = false;
+      let pendingPlay = false;
+      let isPlayingNow = false;
+      let seeking = false;
+      let ytPoll = null;
+      let fbTimer = null;
+
+      const deck = document.getElementById('mixtape-deck');
+      const tapeLabel = document.getElementById('tape-svg-label');
+      const npTrack = document.getElementById('np-track');
+      const npArtist = document.getElementById('np-artist');
+      const mixCur = document.getElementById('mix-cur');
+      const mixDur = document.getElementById('mix-dur');
+      const mixSeek = document.getElementById('mix-seek');
+      const mixError = document.getElementById('mix-error');
+      const audio = document.getElementById('mix-audio');
+      const tracklistEl = document.getElementById('tracklist');
+
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
+      }
+      function curTracks() { return SIDES[curSide] || SIDES.A; }
+      function stopYtPoll() { if (ytPoll) { clearInterval(ytPoll); ytPoll = null; } }
+      function startYtPoll() {
+        stopYtPoll();
+        ytPoll = setInterval(() => {
+          if (mode !== 'yt' || !ytReady || !ytPlayer || !ytPlayer.getCurrentTime) return;
+          const t = curTracks()[currentIdx];
+          const dur = ytPlayer.getDuration() || (t && t.dur) || 0;
+          const cur = ytPlayer.getCurrentTime() || 0;
+          if (dur > 0) {
+            mixDur.textContent = fmtTime(dur);
+            if (!seeking) {
+              mixCur.textContent = fmtTime(cur);
+              mixSeek.value = String(Math.max(0, Math.min(100, (cur / dur) * 100)));
+            }
+          }
+        }, 400);
+      }
+      function setPlayingUI(playing) {
+        isPlayingNow = !!playing;
+        deck.classList.toggle('playing', isPlayingNow);
+      }
+      function showMixError(msg) {
+        mixError.textContent = msg;
+        mixError.classList.add('show');
+      }
+      function renderTracklist() {
+        tracklistEl.textContent = '';
+        curTracks().forEach((t, i) => {
+          const li = document.createElement('li');
+          li.className = 'track-row' + (i === currentIdx ? ' active' : '');
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'track-btn';
+          const num = document.createElement('span'); num.className = 'track-num'; num.textContent = t.num;
+          const info = document.createElement('span'); info.className = 'track-info';
+          const tt = document.createElement('span'); tt.className = 'track-title'; tt.textContent = t.title;
+          const ar = document.createElement('span'); ar.className = 'track-artist'; ar.textContent = t.artist;
+          info.appendChild(tt); info.appendChild(ar);
+          btn.appendChild(num); btn.appendChild(info);
+          btn.addEventListener('click', () => loadTrack(i, true));
+          const ext = document.createElement('a'); ext.className = 'track-ext';
+          ext.href = t.ext; ext.target = '_blank'; ext.rel = 'noopener noreferrer';
+          ext.setAttribute('aria-label', 'YouTube Music'); ext.textContent = '↗';
+          li.appendChild(btn); li.appendChild(ext);
+          tracklistEl.appendChild(li);
+        });
+      }
+      function updateTrackUI() {
+        const t = curTracks()[currentIdx];
+        if (!t) return;
+        npTrack.textContent = t.num + ' · ' + t.title;
+        npArtist.textContent = t.artist;
+        tapeLabel.textContent = "NAT '96 · SIDE " + curSide;
+        tracklistEl.querySelectorAll('.track-row').forEach((r, i) => r.classList.toggle('active', i === currentIdx));
+      }
+      function playAudioFallback(idx) {
+        const list = curTracks();
+        const t = list[(idx + list.length) % list.length];
+        mode = 'audio'; stopYtPoll(); clearTimeout(fbTimer);
+        audio.src = t.audio; audio.currentTime = 0;
+        mixCur.textContent = '0:00'; mixDur.textContent = '0:30'; mixSeek.value = 0;
+        showMixError(curLang === 'en' ? 'YouTube unavailable — playing 30s preview (↗ for full track).' : 'YouTube indisponível — tocando prévia de 30s (↗ para completa).');
+        audio.play().catch(() => {
+          setPlayingUI(false);
+          showMixError(curLang === 'en' ? 'Could not play — tap ↗ to open in YouTube Music.' : 'Não foi possível tocar agora — toque em ↗ para ouvir no YouTube Music.');
+        });
+      }
+      function scheduleYtFallback() {
+        clearTimeout(fbTimer);
+        fbTimer = setTimeout(() => { if (!ytReady) playAudioFallback(currentIdx); }, 3500);
+      }
+      function loadTrack(idx, autoPlay) {
+        const list = curTracks();
+        currentIdx = (idx + list.length) % list.length;
+        const t = list[currentIdx];
+        mixError.classList.remove('show');
+        clearTimeout(fbTimer);
+        audio.pause();
+        mixCur.textContent = '0:00';
+        mixDur.textContent = fmtTime(t.dur);
+        mixSeek.value = 0;
+        updateTrackUI();
+        if (ytReady && ytPlayer) {
+          mode = 'yt';
+          if (autoPlay) ytPlayer.loadVideoById(t.yt);
+          else { stopYtPoll(); ytPlayer.cueVideoById(t.yt); setPlayingUI(false); }
+        } else {
+          pendingPlay = !!autoPlay;
+          if (autoPlay) scheduleYtFallback();
+        }
+      }
+      function togglePlay() {
+        if (ytReady && mode === 'yt' && ytPlayer) {
+          mixError.classList.remove('show');
+          if (isPlayingNow) ytPlayer.pauseVideo();
+          else ytPlayer.playVideo();
+          return;
+        }
+        if (mode === 'audio' && audio.src) {
+          if (audio.paused) audio.play().catch(() => setPlayingUI(false));
+          else audio.pause();
+          return;
+        }
+        pendingPlay = true; scheduleYtFallback();
+      }
+      function switchSide(side) {
+        if (side !== 'A' && side !== 'B') return;
+        curSide = side;
+        document.querySelectorAll('.side-btn').forEach(b => {
+          const on = b.dataset.side === side;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        renderTracklist();
+        loadTrack(0, isPlayingNow);
+      }
+
+      document.querySelectorAll('.side-btn').forEach(b => b.addEventListener('click', () => switchSide(b.dataset.side)));
+      document.getElementById('mix-play').addEventListener('click', togglePlay);
+      document.getElementById('mix-prev').addEventListener('click', () => loadTrack(currentIdx - 1, isPlayingNow));
+      document.getElementById('mix-next').addEventListener('click', () => loadTrack(currentIdx + 1, true));
+      mixSeek.addEventListener('input', () => {
+        seeking = true;
+        const pct = Number(mixSeek.value) / 100;
+        const t = curTracks()[currentIdx];
+        const dur = (mode === 'yt' && ytReady && ytPlayer && ytPlayer.getDuration) ? (ytPlayer.getDuration() || t.dur) : (audio.duration || t.dur);
+        if (dur > 0) mixCur.textContent = fmtTime(pct * dur);
+      });
+      mixSeek.addEventListener('change', () => {
+        const pct = Number(mixSeek.value) / 100;
+        const t = curTracks()[currentIdx];
+        if (mode === 'yt' && ytReady && ytPlayer && ytPlayer.seekTo) {
+          const dur = ytPlayer.getDuration() || t.dur || 0;
+          if (dur > 0) ytPlayer.seekTo(pct * dur, true);
+        } else if (mode === 'audio' && audio.duration > 0) {
+          audio.currentTime = pct * audio.duration;
+        }
+        seeking = false;
+      });
+      audio.addEventListener('play', () => { if (mode === 'audio') setPlayingUI(true); });
+      audio.addEventListener('pause', () => { if (mode === 'audio') setPlayingUI(false); });
+      audio.addEventListener('timeupdate', () => {
+        if (mode === 'audio' && audio.duration > 0 && !seeking) {
+          mixCur.textContent = fmtTime(audio.currentTime);
+          mixSeek.value = String((audio.currentTime / audio.duration) * 100);
+        }
+      });
+      audio.addEventListener('ended', () => { if (mode === 'audio') loadTrack(currentIdx + 1, true); });
+
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof YT === 'undefined' || !YT.Player) return;
+        const vars = { rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1 };
+        if (/^https?:/.test(window.location.protocol)) vars.origin = window.location.origin;
+        ytPlayer = new YT.Player('yt-player-host', {
+          height: '1', width: '1', videoId: curTracks()[0].yt, playerVars: vars,
+          events: {
+            onReady: () => {
+              ytReady = true; clearTimeout(fbTimer);
+              if (pendingPlay) { pendingPlay = false; ytPlayer.loadVideoById(curTracks()[currentIdx].yt); }
+            },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) { mode = 'yt'; setPlayingUI(true); startYtPoll(); }
+              else if (e.data === YT.PlayerState.PAUSED) { setPlayingUI(false); stopYtPoll(); }
+              else if (e.data === YT.PlayerState.ENDED) { stopYtPoll(); loadTrack(currentIdx + 1, true); }
+            },
+            onError: () => { playAudioFallback(currentIdx); }
+          }
+        });
+      };
+      const ytTag = document.createElement('script');
+      ytTag.src = 'https://www.youtube.com/iframe_api';
+      ytTag.async = true;
+      document.head.appendChild(ytTag);
+
+      renderTracklist();
+      updateTrackUI();
+
       document.querySelectorAll('[data-toggle-lang]').forEach(b => b.addEventListener('click', () => applyLang(curLang === 'en' ? 'pt' : 'en', false)));
       applyLang(curLang, true);
     })();
