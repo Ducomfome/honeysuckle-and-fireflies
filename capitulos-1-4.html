@@ -313,9 +313,9 @@
       <div class="rec-tag" aria-hidden="true"><span class="rec-dot"></span>REC · '96 · AO3</div>
       <div>
         <nav class="chapter-switcher" aria-label="Navegação">
-          <a href="./elenco.html" class="ch-pill" id="nav-cast">Elenco</a>
+          <a href="./index.html" class="ch-pill" id="nav-cast">Início</a>
           <a href="./capitulos-1-4.html" class="ch-pill active" id="nav-c14">Cap. 1–4</a>
-          <a href="./index.html" class="ch-pill" id="nav-c5">Cap. 5</a>
+          <a href="./capitulo-5.html" class="ch-pill" id="nav-c5">Cap. 5</a>
           <a href="./capitulo-6.html" class="ch-pill" id="nav-c6">Cap. 6</a>
         </nav>
       </div>
@@ -336,9 +336,9 @@
     <section class="recap-list" id="recap-list"></section>
 
     <div class="cta-row">
-      <a href="./index.html" class="cta-btn primary" id="cta-c5">Continuar no Capítulo 5 →</a>
+      <a href="./capitulo-5.html" class="cta-btn primary" id="cta-c5">Continuar no Capítulo 5 →</a>
       <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer" class="cta-btn" id="cta-ao3">Abrir obra completa no AO3 ↗</a>
-      <a href="./elenco.html" class="cta-btn" id="cta-cast">Elenco</a>
+      <a href="./index.html" class="cta-btn" id="cta-cast">Início</a>
     </div>
   </main>
 
@@ -575,7 +575,7 @@
         const isEn = curLang === 'en';
         document.title = 'Honeysuckle & Fireflies — ' + (isEn ? 'Chapters 1–4' : 'Capítulos 1–4');
         document.querySelectorAll('[data-lang-opt]').forEach(el => el.classList.toggle('active', el.dataset.langOpt === curLang));
-        document.getElementById('nav-cast').textContent = isEn ? 'Cast' : 'Elenco';
+        document.getElementById('nav-cast').textContent = isEn ? 'Home' : 'Início';
         document.getElementById('nav-c14').textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
         document.getElementById('nav-c5').textContent = isEn ? 'Ch. 5' : 'Cap. 5';
         document.getElementById('nav-c6').textContent = isEn ? 'Ch. 6' : 'Cap. 6';
@@ -592,7 +592,7 @@
           : 'Obra original de <strong>downbadalien</strong> no AO3 (~28.759 palavras · inglês). Para respeitar os direitos autorais, aqui ficam os resumos organizados com acesso direto ao texto completo oficial: <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">ler no AO3 ↗</a>.';
         document.getElementById('cta-c5').textContent = isEn ? 'Continue to Chapter 5 →' : 'Continuar no Capítulo 5 →';
         document.getElementById('cta-ao3').textContent = isEn ? 'Open full work on AO3 ↗' : 'Abrir obra completa no AO3 ↗';
-        document.getElementById('cta-cast').textContent = isEn ? 'Cast' : 'Elenco';
+        document.getElementById('cta-cast').textContent = isEn ? 'Home' : 'Início';
         renderCards();
         if (installSheet.classList.contains('open')) renderInstallGuide();
         if (!silent) showToast(isEn ? 'English (US)' : 'Português (BR)');
