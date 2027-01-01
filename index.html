@@ -2670,6 +2670,167 @@
     }
     .mix-amb-pill.ambient-on .amb-waves i:nth-child(2) { animation-delay: 0.22s; }
     .mix-amb-pill.ambient-on .amb-waves i:nth-child(3) { animation-delay: 0.44s; }
+
+    /* ======================================================
+       NAVEGAÇÃO RÁPIDA POR PORCENTAGEM (PRESSIONAR & ARRASTAR)
+       ====================================================== */
+    .pct-badge {
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    }
+    .pct-badge:hover, .pct-badge:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+    body.scrub-dragging {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .scrub-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 4, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .scrub-backdrop.open { opacity: 1; pointer-events: auto; }
+    .scrub-hud {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px) scale(0.97);
+      z-index: 65;
+      width: min(440px, calc(100vw - 1.5rem));
+      padding: 0.9rem 1rem 0.8rem;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), 0 0 26px rgba(234, 179, 8, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 240ms var(--ease);
+    }
+    .scrub-hud.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    @media (min-width: 768px) {
+      .scrub-hud { bottom: 32px; }
+    }
+    .scrub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.55rem;
+    }
+    .scrub-pct-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .scrub-pct {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .scrub-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scrub-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .scrub-close:hover { border-color: var(--accent); color: var(--text); }
+    .scrub-range {
+      width: 100%;
+      margin: 0.25rem 0 0.45rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+    .scrub-ticks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+      margin-bottom: 0.62rem;
+    }
+    .scrub-tick {
+      flex: 1;
+      padding: 0.22rem 0.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms ease;
+      text-align: center;
+    }
+    .scrub-tick:hover { border-color: var(--accent); color: var(--text); }
+    .scrub-tick.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      color: var(--accent);
+    }
+    .scrub-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .scrub-step {
+      padding: 0.28rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .scrub-step:hover { border-color: var(--accent); color: var(--accent); }
+    .scrub-hint {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      text-align: center;
+      flex: 1;
+    }
+    @media print {
+      .scrub-hud, .scrub-backdrop { display: none !important; }
+    }
   </style>
 </head>
 <body class="intro-locked">
@@ -2814,7 +2975,7 @@
         <span class="brand-meta" id="live-status">Capítulo 5 · ~56 min</span>
       </a>
       <div class="topbar-actions">
-        <span class="pct-badge" id="pct-badge">0%</span>
+        <span class="pct-badge" id="pct-badge" role="button" tabindex="0" aria-label="Navegar por porcentagem">0%</span>
         <button type="button" class="icon-btn lang-toggle" data-toggle-lang aria-label="Mudar idioma / Switch language"><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
         <button type="button" class="icon-btn install-btn" data-install-app aria-label="Baixar App">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2862,6 +3023,25 @@
     <button type="button" class="ambient-pill-btn" data-toggle-ambient aria-label="Pausar som ambiente">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
     </button>
+  </div>
+
+  <!-- Navegação rápida por porcentagem (segurar na tela e deslizar ou tocar no %) -->
+  <div class="scrub-backdrop" id="scrub-backdrop"></div>
+  <div class="scrub-hud" id="scrub-hud" role="dialog" aria-label="Navegação rápida do capítulo" aria-hidden="true">
+    <div class="scrub-head">
+      <div class="scrub-pct-wrap">
+        <span class="scrub-pct" id="scrub-pct">0%</span>
+        <span class="scrub-meta" id="scrub-meta">Ato I</span>
+      </div>
+      <button type="button" class="scrub-close" id="scrub-close" aria-label="Fechar">×</button>
+    </div>
+    <input type="range" class="scrub-range" id="scrub-range" min="0" max="100" step="0.5" value="0" aria-label="Posição no capítulo" />
+    <div class="scrub-ticks" id="scrub-ticks"></div>
+    <div class="scrub-foot">
+      <button type="button" class="scrub-step" id="scrub-back">−10%</button>
+      <span class="scrub-hint" id="scrub-hint">Deslize para navegar</span>
+      <button type="button" class="scrub-step" id="scrub-fwd">+10%</button>
+    </div>
   </div>
 
   <!-- Capa limpa -->
@@ -5580,6 +5760,246 @@
         btn.addEventListener('click', () => setTimeout(syncAmbientUI, 0));
       });
       syncAmbientUI();
+
+      /* ---------- Scrubber rápido por porcentagem (segurar e deslizar / tocar no %) ---------- */
+      const scrubHud      = document.getElementById('scrub-hud');
+      const scrubBackdrop = document.getElementById('scrub-backdrop');
+      const scrubPctEl    = document.getElementById('scrub-pct');
+      const scrubMetaEl   = document.getElementById('scrub-meta');
+      const scrubRange    = document.getElementById('scrub-range');
+      const scrubTicksEl  = document.getElementById('scrub-ticks');
+      const scrubHintEl   = document.getElementById('scrub-hint');
+      const scrubCloseBtn = document.getElementById('scrub-close');
+      const scrubBackBtn  = document.getElementById('scrub-back');
+      const scrubFwdBtn   = document.getElementById('scrub-fwd');
+      const readerMainEl  = document.getElementById('chapter-content');
+
+      let scrubOpen = false;
+      let scrubPinned = false;
+      let scrubHolding = false;
+      let scrubDragged = false;
+      let scrubTimer = null;
+      let scrubAutoCloseTimer = null;
+      let scrubRaf = null;
+      let scrubPendingPct = null;
+      let holdStartX = 0, holdStartY = 0, holdStartPct = 0, holdPointerId = null;
+      let actPcts = [];
+
+      function getMaxScroll() {
+        return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
+      function getCurrentPct() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        return Math.max(0, Math.min(100, (y / getMaxScroll()) * 100));
+      }
+      function getActIndexAtPct(pct) {
+        const y = (pct / 100) * getMaxScroll() + window.innerHeight * 0.28;
+        let idx = 0;
+        sections.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+        return idx;
+      }
+      function renderScrubTicks() {
+        if (!scrubTicksEl) return;
+        const max = getMaxScroll();
+        const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+        actPcts = sections.map(s => Math.max(0, Math.min(100, (s.offsetTop / max) * 100)));
+        scrubTicksEl.textContent = '';
+        sections.forEach((sec, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'scrub-tick';
+          b.dataset.tickIdx = String(i);
+          b.textContent = (numerals[i] || String(i + 1)) + ' · ' + Math.round(actPcts[i]) + '%';
+          b.addEventListener('click', () => {
+            const targetPct = actPcts[i];
+            scrollToPct(targetPct, true);
+            updateScrubDisplay(targetPct);
+          });
+          scrubTicksEl.appendChild(b);
+        });
+      }
+      function updateScrubDisplay(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        const pctInt = Math.round(clamped);
+        if (scrubPctEl) scrubPctEl.textContent = pctInt + '%';
+        if (scrubRange && document.activeElement !== scrubRange || scrubHolding) {
+          scrubRange.value = String(clamped);
+        }
+        const aIdx = getActIndexAtPct(clamped);
+        const cur = sections[aIdx];
+        if (cur && scrubMetaEl) {
+          const left = Math.max(0, Math.ceil(TOTAL_MIN * (1 - clamped / 100)));
+          const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+          const tail = pctInt >= 99 ? (isEn ? 'End' : 'Fim') : ('~' + left + ' min');
+          scrubMetaEl.textContent = cur.dataset.actTitle + ' · ' + cur.dataset.pov + ' · ' + tail;
+        }
+        if (scrubTicksEl) {
+          scrubTicksEl.querySelectorAll('.scrub-tick').forEach((el, i) => {
+            el.classList.toggle('active', i === aIdx);
+          });
+        }
+      }
+      function scrollToPct(pct, smooth) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        const targetY = (clamped / 100) * getMaxScroll();
+        if (smooth) {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          return;
+        }
+        scrubPendingPct = targetY;
+        if (!scrubRaf) {
+          scrubRaf = requestAnimationFrame(() => {
+            if (scrubPendingPct !== null) window.scrollTo(0, scrubPendingPct);
+            scrubPendingPct = null;
+            scrubRaf = null;
+          });
+        }
+      }
+      function openScrubHud(pinned) {
+        clearTimeout(scrubAutoCloseTimer);
+        scrubOpen = true;
+        scrubPinned = !!pinned;
+        renderScrubTicks();
+        updateScrubDisplay(getCurrentPct());
+        if (scrubHud) {
+          scrubHud.classList.add('open');
+          scrubHud.setAttribute('aria-hidden', 'false');
+        }
+        if (scrubBackdrop) scrubBackdrop.classList.toggle('open', scrubPinned);
+        if (topbar) topbar.classList.remove('hidden');
+      }
+      function closeScrubHud() {
+        clearTimeout(scrubTimer);
+        clearTimeout(scrubAutoCloseTimer);
+        scrubOpen = false;
+        scrubPinned = false;
+        scrubHolding = false;
+        scrubDragged = false;
+        body.classList.remove('scrub-dragging');
+        if (scrubHud) {
+          scrubHud.classList.remove('open');
+          scrubHud.setAttribute('aria-hidden', 'true');
+        }
+        if (scrubBackdrop) scrubBackdrop.classList.remove('open');
+      }
+      function syncScrubLang() {
+        const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+        if (scrubHintEl) scrubHintEl.textContent = isEn ? 'Slide to jump' : 'Deslize para navegar';
+        if (pctBadge) pctBadge.setAttribute('aria-label', isEn ? 'Jump by percentage' : 'Navegar por porcentagem');
+        if (scrubOpen) updateScrubDisplay(getCurrentPct());
+      }
+
+      if (pctBadge) {
+        pctBadge.addEventListener('click', () => {
+          if (scrubOpen && scrubPinned) closeScrubHud();
+          else openScrubHud(true);
+        });
+        pctBadge.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (scrubOpen && scrubPinned) closeScrubHud();
+            else openScrubHud(true);
+          }
+        });
+      }
+      if (scrubCloseBtn) scrubCloseBtn.addEventListener('click', closeScrubHud);
+      if (scrubBackdrop) scrubBackdrop.addEventListener('click', closeScrubHud);
+      if (scrubRange) {
+        scrubRange.addEventListener('input', () => {
+          const v = Number(scrubRange.value);
+          updateScrubDisplay(v);
+          scrollToPct(v, false);
+        });
+      }
+      if (scrubBackBtn) {
+        scrubBackBtn.addEventListener('click', () => {
+          const next = Math.max(0, getCurrentPct() - 10);
+          scrollToPct(next, true);
+          updateScrubDisplay(next);
+        });
+      }
+      if (scrubFwdBtn) {
+        scrubFwdBtn.addEventListener('click', () => {
+          const next = Math.min(100, getCurrentPct() + 10);
+          scrollToPct(next, true);
+          updateScrubDisplay(next);
+        });
+      }
+
+      if (readerMainEl) {
+        readerMainEl.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          if (e.target.closest('a, button, input, textarea, select, label, .para-meta-bar, .act-song-btn')) return;
+          if (openSheet || (typeof lightbox !== 'undefined' && lightbox.classList.contains('open'))) return;
+          if (introStage && !introStage.classList.contains('gone')) return;
+
+          clearTimeout(scrubTimer);
+          holdPointerId = e.pointerId;
+          holdStartX = e.clientX;
+          holdStartY = e.clientY;
+          holdStartPct = getCurrentPct();
+          scrubDragged = false;
+
+          scrubTimer = setTimeout(() => {
+            scrubHolding = true;
+            body.classList.add('scrub-dragging');
+            try { if (navigator.vibrate) navigator.vibrate(14); } catch (err) {}
+            openScrubHud(false);
+          }, 420);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (holdPointerId !== null && e.pointerId !== holdPointerId) return;
+          const dx = e.clientX - holdStartX;
+          const dy = e.clientY - holdStartY;
+          if (!scrubHolding) {
+            if (Math.hypot(dx, dy) > 10) {
+              clearTimeout(scrubTimer);
+              holdPointerId = null;
+            }
+            return;
+          }
+          if (Math.hypot(dx, dy) > 8) scrubDragged = true;
+          const horizRatio = dx / Math.max(220, window.innerWidth * 0.72);
+          const vertRatio  = dy / Math.max(260, window.innerHeight * 0.55);
+          const deltaPct = (Math.abs(dx) >= Math.abs(dy) ? horizRatio : vertRatio) * 100;
+          const targetPct = Math.max(0, Math.min(100, holdStartPct + deltaPct));
+          updateScrubDisplay(targetPct);
+          scrollToPct(targetPct, false);
+        }, { passive: true });
+
+        function endHold(e) {
+          if (holdPointerId !== null && e.pointerId !== undefined && e.pointerId !== holdPointerId) return;
+          clearTimeout(scrubTimer);
+          holdPointerId = null;
+          if (!scrubHolding) return;
+          scrubHolding = false;
+          body.classList.remove('scrub-dragging');
+          if (scrubDragged) {
+            scrubAutoCloseTimer = setTimeout(closeScrubHud, 260);
+          } else {
+            scrubPinned = true;
+            if (scrubBackdrop) scrubBackdrop.classList.add('open');
+          }
+        }
+        window.addEventListener('pointerup', endHold);
+        window.addEventListener('pointercancel', endHold);
+        readerMainEl.addEventListener('contextmenu', (e) => {
+          if (scrubHolding) e.preventDefault();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && scrubOpen) closeScrubHud();
+      });
+      document.querySelectorAll('[data-toggle-lang], [data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(syncScrubLang, 0));
+      });
+      window.addEventListener('scroll', () => {
+        if (scrubOpen && !scrubHolding) updateScrubDisplay(getCurrentPct());
+        else if (!scrubHolding && scrubTimer) { clearTimeout(scrubTimer); holdPointerId = null; }
+      }, { passive: true });
+      syncScrubLang();
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
