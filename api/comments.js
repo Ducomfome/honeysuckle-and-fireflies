@@ -2,7 +2,7 @@ import { put, get, list, del } from '@vercel/blob';
 import { metric } from '@vercel/functions';
 import { createHash, randomBytes } from 'node:crypto';
 
-const ALLOWED_CHAPTERS = new Set(['5', '6']);
+const ALLOWED_CHAPTERS = new Set(['1', '2', '3', '4', '5', '6']);
 const ALLOWED_COLORS = new Set(['gold', 'blue', 'rose', 'mint', 'violet', 'coral']);
 const ALLOWED_TYPES = new Set(['comment', 'annotation']);
 const PARA_RE = /^p-\d{1,4}$/;
