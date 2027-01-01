@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="wiskayok">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080f0b" />
+  <meta name="description" content="Honeysuckle &amp; Fireflies (Yellowjackets AU) — Resumos organizados dos Capítulos 1 a 4 da obra original de downbadalien no AO3." />
+  <meta property="og:title" content="Honeysuckle &amp; Fireflies — Capítulos 1–4 (Obra Original)" />
+  <title>Honeysuckle &amp; Fireflies — Capítulos 1–4</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080f0b'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23eab308' opacity='0.9'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'VT323', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --bg: #080f0b;
+      --bg-elev: #0e1913;
+      --surface: rgba(14, 25, 19, 0.88);
+      --surface-solid: #101d16;
+      --border: rgba(234, 179, 8, 0.24);
+      --border-soft: rgba(238, 232, 216, 0.12);
+      --text: #f3eedf;
+      --text-soft: #d5ceba;
+      --text-muted: #9aa08e;
+      --accent: #eab308;
+      --accent-ink: #0a120d;
+      --badge-bg: rgba(234, 179, 8, 0.12);
+    }
+    html[data-theme="vhs"] {
+      --bg: #0f0a06; --bg-elev: #1a120b; --surface: rgba(26, 18, 11, 0.9); --surface-solid: #1e140c;
+      --border: rgba(245, 158, 11, 0.28); --border-soft: rgba(245, 222, 179, 0.12);
+      --text: #f5ebd7; --text-soft: #d8c8a8; --text-muted: #a28f72; --accent: #f59e0b; --accent-ink: #140b04;
+      --badge-bg: rgba(245, 158, 11, 0.13);
+    }
+    html[data-theme="cream"] {
+      --bg: #f6f0e2; --bg-elev: #ede5d2; --surface: rgba(255, 251, 240, 0.92); --surface-solid: #fffaf0;
+      --border: rgba(146, 102, 18, 0.28); --border-soft: rgba(34, 38, 30, 0.12);
+      --text: #22261e; --text-soft: #43493b; --text-muted: #6c705e; --accent: #9a6d0e; --accent-ink: #fffaf0;
+      --badge-bg: rgba(154, 109, 14, 0.11);
+    }
+    html[data-theme="oled"] {
+      --bg: #030304; --bg-elev: #0b0b0e; --surface: rgba(12, 12, 16, 0.92); --surface-solid: #0f0f13;
+      --border: rgba(234, 179, 8, 0.26); --border-soft: rgba(255, 255, 255, 0.1);
+      --text: #f2f2f0; --text-soft: #c9c9c4; --text-muted: #8b8b84; --accent: #eab308; --accent-ink: #050506;
+      --badge-bg: rgba(234, 179, 8, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      background:
+        radial-gradient(ellipse 68% 42% at 18% 10%, rgba(234, 179, 8, 0.12), transparent 64%),
+        radial-gradient(ellipse 58% 40% at 84% 24%, rgba(56, 189, 248, 0.08), transparent 64%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.sheet-open { overflow: hidden; }
+
+    .fireflies { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .fireflies i {
+      position: absolute; left: var(--x); top: var(--y); width: var(--s, 4px); height: var(--s, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #eab308 45%, transparent 72%);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+      opacity: 0;
+      animation: fireflyDrift var(--t, 8s) ease-in-out var(--d, 0s) infinite;
+    }
+    @keyframes fireflyDrift {
+      0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+      25% { opacity: 0.82; }
+      55% { opacity: 0.2; transform: translate(16px, -22px) scale(1.1); }
+      80% { opacity: 0.78; transform: translate(-10px, -36px) scale(0.95); }
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding-top: var(--safe-top);
+    }
+    .topbar-inner {
+      max-width: 860px; margin: 0 auto;
+      padding: 0.58rem calc(1rem + var(--safe-right)) 0.58rem calc(1rem + var(--safe-left));
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand {
+      text-decoration: none; color: var(--text);
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; white-space: nowrap;
+    }
+    .topbar-actions { display: inline-flex; align-items: center; gap: 0.42rem; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.34rem;
+      height: 36px; padding: 0 0.72rem; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--surface);
+      color: var(--text-soft); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; transition: all 180ms ease; text-decoration: none;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
+    .lang-toggle .lang-opt.active { color: var(--accent); font-weight: 700; }
+    .lang-toggle .lang-sep { opacity: 0.42; }
+    @media (max-width: 520px) { .hide-sm { display: none; } }
+
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 820px; margin: 0 auto;
+      padding: clamp(1.65rem, 4vw, 2.8rem) calc(1.1rem + var(--safe-right)) calc(3.2rem + var(--safe-bottom)) calc(1.1rem + var(--safe-left));
+    }
+    .hero { text-align: center; margin-bottom: 1.9rem; }
+    .rec-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 1.05rem; letter-spacing: 0.1em;
+      color: var(--text-muted); margin-bottom: 0.5rem;
+    }
+    .rec-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8); animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .chapter-switcher {
+      display: inline-flex; align-items: center; gap: 0.24rem; flex-wrap: wrap; justify-content: center;
+      padding: 0.25rem; margin: 0 auto 1.15rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-soft);
+    }
+    .ch-pill {
+      padding: 0.34rem 0.9rem; border-radius: 999px; text-decoration: none;
+      font-size: 0.77rem; font-weight: 600; color: var(--text-soft); transition: all 180ms ease;
+    }
+    .ch-pill:hover { color: var(--text); }
+    .ch-pill.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+    .page-title {
+      margin: 0; font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(1.95rem, 5.2vw, 3.05rem); line-height: 1.06; color: var(--text);
+    }
+    .page-sub {
+      margin: 0.72rem auto 0; max-width: 580px;
+      font-size: 0.92rem; line-height: 1.56; color: var(--text-muted);
+    }
+    .credit-box {
+      margin: 1.25rem auto 0; max-width: 640px;
+      padding: 0.78rem 1rem; border-radius: 12px;
+      background: var(--badge-bg); border: 1px solid var(--border);
+      font-size: 0.82rem; line-height: 1.5; color: var(--text-soft);
+    }
+    .credit-box a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .credit-box a:hover { text-decoration: underline; }
+
+    .jump-nav {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 0.44rem; margin: 1.4rem auto 2.1rem;
+    }
+    .jump-pill {
+      padding: 0.38rem 0.88rem; border-radius: 999px; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border-soft);
+      color: var(--text-soft); font-size: 0.78rem; font-weight: 600; transition: all 160ms ease;
+    }
+    .jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .recap-list { display: flex; flex-direction: column; gap: 1.35rem; }
+    .recap-card {
+      scroll-margin-top: 76px;
+      padding: 1.35rem 1.35rem 1.25rem;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+    }
+    .recap-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;
+      padding-bottom: 0.7rem; border-bottom: 1px solid var(--border-soft);
+    }
+    .recap-kicker {
+      display: block; font-family: var(--font-mono); font-size: 1rem;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.16rem;
+    }
+    .recap-title {
+      margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+      font-style: italic; color: var(--text); line-height: 1.1;
+    }
+    .recap-meta {
+      display: block; margin-top: 0.24rem; font-size: 0.78rem; color: var(--text-muted);
+    }
+    .ao3-btn {
+      display: inline-flex; align-items: center; gap: 0.34rem;
+      padding: 0.42rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--badge-bg);
+      color: var(--accent); font-size: 0.76rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap; transition: all 160ms ease;
+    }
+    .ao3-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    .recap-body p {
+      margin: 0 0 0.72rem; font-size: 0.93rem; line-height: 1.62; color: var(--text-soft);
+    }
+    .recap-body p:last-child { margin-bottom: 0; }
+    .recap-hook {
+      margin-top: 0.9rem; padding: 0.68rem 0.88rem; border-radius: 10px;
+      background: var(--bg-elev); border-left: 3px solid var(--accent);
+      font-size: 0.84rem; line-height: 1.5; color: var(--text);
+    }
+
+    .cta-row {
+      margin: 2.5rem auto 0; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0.6rem 1.45rem; border-radius: 999px;
+      text-decoration: none; font-size: 0.87rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: all 180ms ease;
+    }
+    .cta-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .cta-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+
+    /* Install sheet + Toast */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, 0.62); opacity: 0; pointer-events: none; transition: opacity 220ms ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed; left: 50%; bottom: 0; z-index: 80;
+      width: min(460px, 100vw); transform: translate(-50%, 105%);
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 0.75rem 1.2rem calc(1.3rem + var(--safe-bottom));
+      transition: transform 280ms var(--ease);
+    }
+    .sheet.open { transform: translate(-50%, 0); }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: var(--border-soft); margin: 0 auto 0.75rem; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+    .sheet-title { margin: 0; font-family: var(--font-display); font-size: 1.4rem; color: var(--text); }
+    .sheet-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-soft);
+      background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer;
+    }
+    .install-steps { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.35rem 0 0.85rem; }
+    .install-step {
+      display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.72rem 0.82rem;
+      border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border-soft);
+      font-size: 0.84rem; line-height: 1.45; color: var(--text);
+    }
+    .install-step-num {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+      font-size: 0.74rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .install-note { margin: 0; font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(18px); z-index: 130;
+      padding: 0.5rem 1rem; border-radius: 999px;
+      background: var(--surface-solid); border: 1px solid var(--accent);
+      color: var(--text); font-size: 0.8rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 220ms var(--ease); white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .recap-card { padding: 1.1rem 1rem 1.05rem; }
+      .recap-title { font-size: 1.38rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fireflies { display: none; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fireflies" aria-hidden="true">
+    <i style="--x:8%;--y:24%;--d:0s;--t:7.5s;--s:4px"></i>
+    <i style="--x:18%;--y:68%;--d:1.4s;--t:9s;--s:5px"></i>
+    <i style="--x:34%;--y:16%;--d:2.6s;--t:8.2s;--s:3px"></i>
+    <i style="--x:64%;--y:22%;--d:1.9s;--t:8.8s;--s:4px"></i>
+    <i style="--x:84%;--y:58%;--d:2.4s;--t:7.8s;--s:3px"></i>
+    <i style="--x:92%;--y:78%;--d:0.5s;--t:8.5s;--s:4px"></i>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">Honeysuckle &amp; Fireflies</a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn lang-toggle" data-toggle-lang aria-label="Mudar idioma / Switch language"><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
+        <button type="button" class="icon-btn" data-install-app aria-label="Baixar App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-sm">App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="rec-tag" aria-hidden="true"><span class="rec-dot"></span>REC · '96 · AO3</div>
+      <div>
+        <nav class="chapter-switcher" aria-label="Navegação">
+          <a href="./elenco.html" class="ch-pill" id="nav-cast">Elenco</a>
+          <a href="./capitulos-1-4.html" class="ch-pill active" id="nav-c14">Cap. 1–4</a>
+          <a href="./index.html" class="ch-pill" id="nav-c5">Cap. 5</a>
+          <a href="./capitulo-6.html" class="ch-pill" id="nav-c6">Cap. 6</a>
+        </nav>
+      </div>
+      <h1 class="page-title" id="page-title">Capítulos 1 a 4 — Obra Original</h1>
+      <p class="page-sub" id="page-sub">Resumo em ordem cronológica dos quatro primeiros capítulos publicados no Archive of Our Own antes da nossa continuação no Capítulo 5.</p>
+      <div class="credit-box" id="credit-box">
+        Obra original de <strong>downbadalien</strong> no AO3 (~28.759 palavras · inglês). Para respeitar os direitos autorais, aqui ficam os resumos organizados com acesso direto ao texto completo oficial: <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">ler no AO3 ↗</a>.
+      </div>
+    </section>
+
+    <nav class="jump-nav" aria-label="Atalhos dos capítulos 1 a 4">
+      <a href="#cap-1" class="jump-pill" id="j-1">Cap. 1</a>
+      <a href="#cap-2" class="jump-pill" id="j-2">Cap. 2</a>
+      <a href="#cap-3" class="jump-pill" id="j-3">Cap. 3</a>
+      <a href="#cap-4" class="jump-pill" id="j-4">Cap. 4</a>
+    </nav>
+
+    <section class="recap-list" id="recap-list"></section>
+
+    <div class="cta-row">
+      <a href="./index.html" class="cta-btn primary" id="cta-c5">Continuar no Capítulo 5 →</a>
+      <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer" class="cta-btn" id="cta-ao3">Abrir obra completa no AO3 ↗</a>
+      <a href="./elenco.html" class="cta-btn" id="cta-cast">Elenco</a>
+    </div>
+  </main>
+
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <aside class="sheet" id="install-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="install-sheet-title">Baixar App</h2>
+      <button type="button" class="sheet-close" id="close-install-btn" aria-label="Fechar">×</button>
+    </div>
+    <div class="install-steps" id="install-steps"></div>
+    <p class="install-note" id="install-note"></p>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const LANG_KEY = 'hf_lang_v1';
+      let curLang = (() => { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'pt'; } catch (e) { return 'pt'; } })();
+      try {
+        const saved = JSON.parse(localStorage.getItem('hf_cap05_reader_v3') || localStorage.getItem('hf_cap06_reader_v1') || '{}');
+        if (saved && saved.theme) document.documentElement.setAttribute('data-theme', saved.theme);
+      } catch (e) {}
+
+      const CHAPTERS_DATA = [
+        {
+          id: 'cap-1',
+          title: 'Shelter from the Storm',
+          ao3: 'https://archiveofourown.org/works/65144356/chapters/167549194',
+          pt: {
+            kicker: 'Capítulo 1 · Obra Original',
+            meta: 'POV Lottie · Noite de tempestade · Fazenda em Washington',
+            ao3Lbl: 'Ler Cap. 1 no AO3 ↗',
+            paras: [
+              'Durante um temporal de primavera, Lottie limpa as bancadas ansiosamente esperando Taissa, Van e Natalie após uma ligação urgente de Tai pedindo um refúgio seguro e impossível de rastrear longe da Costa Leste.',
+              'Quando chegam, Lottie encontra Natalie machucada no banheiro do andar de cima, escondendo a barriga. Lá embaixo, Tai e Van revelam que Natalie está com cerca de 3 a 4 meses de gravidez e fugiu temendo ser morta pelo marido abusivo.',
+              'Lottie pede consentimento explícito antes de limpar os ferimentos, passa pomada antibiótica com cuidado e guarda a própria medicação psiquiátrica diária no banheiro. Passada a meia-noite, as quatro tomam chá de ervas e atualizam notícias do antigo time — incluindo o noivado de Shauna e Jackie e a ida caótica de Misty para o FBI.'
+            ],
+            hook: 'Gancho: ao se acomodar no quarto de hóspedes, Natalie comenta baixinho que Lottie deixou a franja crescer e diz que gostava dela antes.'
+          },
+          en: {
+            kicker: 'Chapter 1 · Original Work',
+            meta: 'Lottie POV · Stormy Night · Washington Farmhouse',
+            ao3Lbl: 'Read Ch. 1 on AO3 ↗',
+            paras: [
+              'Through a spring storm, Lottie nervously scrubs her kitchen counters waiting for Taissa, Van, and Natalie after Tai calls urgently for an untraceable safe place far from the East Coast.',
+              'Once they arrive, Lottie finds a bruised Natalie crying in the upstairs bathroom, shielding her stomach. Downstairs, Tai and Van reveal Natalie is roughly 3–4 months pregnant and fled fearing her abusive husband would kill her.',
+              'Lottie asks for clear consent before cleaning Natalie’s cuts and applying ointment, while keeping up with her own daily meds. Past midnight, the four share herbal tea and catch up on old teammates—including Shauna and Jackie’s engagement and Misty’s chaotic detour into the FBI.'
+            ],
+            hook: 'Closing beat: settling into the guest room, Natalie softly mentions Lottie grew out her bangs and admits she liked them before.'
+          }
+        },
+        {
+          id: 'cap-2',
+          title: 'Growing Sideways',
+          ao3: 'https://archiveofourown.org/works/65144356/navigate',
+          pt: {
+            kicker: 'Capítulo 2 · Obra Original',
+            meta: 'POV Lottie · Manhã e tarde seguinte · Fazenda & estufa',
+            ao3Lbl: 'Abrir índice no AO3 ↗',
+            paras: [
+              'Depois de apenas duas horas de sono, Lottie toma sua medicação, recolhe ovos das galinhas e recebe os funcionários Akilah e Travis. Quando Van e Tai acordam, Tai confunde Travis com um invasor e atira uma bola de meias roxas no rosto dele até Lottie apartar a cena.',
+              'Natalie desce e é acolhida imediatamente por Akilah, que percebe os hematomas sem fazer perguntas. No tour pelo galinheiro (apresentando Audrey Henburn), pomar e estufa de canteiros suspensos, Lottie revela o trauma de infância que a impede de criar cavalos ou animais grandes.',
+              'Carregando baldes, Travis percebe o olhar de Lottie se demorar em Natalie e solta um aviso sutil sobre deixar ir o que se ama. Antes de voltar à Costa Leste, Tai pede que Lottie leve Natalie ao médico e Van promete visitar no fim do verão.'
+            ],
+            hook: 'Gancho: depois que o carro de Tai e Van some na estrada, Lottie e Natalie ficam presas em um silêncio constrangedor a sós na fazenda.'
+          },
+          en: {
+            kicker: 'Chapter 2 · Original Work',
+            meta: 'Lottie POV · Next Morning & Afternoon · Farm & Greenhouse',
+            ao3Lbl: 'Open index on AO3 ↗',
+            paras: [
+              'After barely two hours of sleep, Lottie takes her meds, collects fresh eggs, and welcomes farmhands Akilah and Travis. When Tai wakes up, she mistakes Travis for an intruder and hurls a ball of purple socks at his face before Lottie intervenes.',
+              'Natalie comes downstairs and is warmly grounded by Akilah, who spots the bruises and asks zero questions. On a tour past the coop (led by Audrey Henburn), orchard, and hanging-bed greenhouse, Lottie opens up about the childhood horse accident behind having no large animals.',
+              'While hauling buckets, Travis notices Lottie’s lingering gaze on Natalie and drops a quiet remark about letting go of what you love. Before heading back east, Tai tells Lottie to get Natalie medical care and Van promises to return late in the summer.'
+            ],
+            hook: 'Closing beat: as Tai and Van’s car disappears down the road, Lottie and Natalie are left alone in an awkward silence.'
+          }
+        },
+        {
+          id: 'cap-3',
+          title: 'Close My Eyes',
+          ao3: 'https://archiveofourown.org/works/65144356/navigate',
+          pt: {
+            kicker: 'Capítulo 3 · Obra Original',
+            meta: 'POV Lottie · Cozinha, cidade & varanda · Vaga-lumes',
+            ao3Lbl: 'Abrir índice no AO3 ↗',
+            paras: [
+              'Lottie libera Akilah e Travis mais cedo para a abertura da feira de verão vizinha. À noite, Natalie esconde rápido um livro de bolso gasto e ajuda no espaguete à bolonhesa; Lottie relembra Martha, a chef que lhe ensinou a cozinhar, e perde o fôlego quando Natalie apoia a mão em sua lombar.',
+              'Depois do banho, Natalie senta sobre a bancada da cozinha para ficar à altura do alcance de Lottie enquanto ela reaplica pomada no rosto e no lábio partido — momento carregado de tensão que termina com Lottie chamando-a sem querer de “Nat”.',
+              'Na manhã seguinte, as duas vão à cidade na caminhonete Lucille (Ford 1967). Lottie entrega o próprio cartão para Natalie usar no que precisar, a xerife Mari Ibarra provoca as duas no corredor de salgadinhos e Natalie compra um teste de gravidez. Lottie confirma que Tai lhe contou e garante apoio total sem pressão.'
+            ],
+            hook: 'Gancho: ao entardecer nos degraus da varanda cercados por vaga-lumes, Natalie confirma o teste, pede que Lottie vá à consulta com ela e encosta a cabeça no ombro dela.'
+          },
+          en: {
+            kicker: 'Chapter 3 · Original Work',
+            meta: 'Lottie POV · Kitchen, Town & Porch · Fireflies',
+            ao3Lbl: 'Open index on AO3 ↗',
+            paras: [
+              'Lottie lets Akilah and Travis leave early for the neighboring summer fair. That evening, Natalie quickly hides a worn paperback and helps make spaghetti Bolognese; Lottie talks about Martha, the chef who taught her to cook, and loses her breath when Natalie rests a hand on her lower back.',
+              'After her shower, Natalie perches on the kitchen counter at Lottie’s reach while Lottie gently applies ointment to her bruised cheek and split lip—a tender moment ending with Lottie accidentally calling her “Nat.”',
+              'The next morning they drive into town in Lucille, Lottie’s restored 1967 Ford pickup. Lottie hands Natalie her credit card for anything she needs, Sheriff Mari Ibarra teases them both in the snack aisle, and Natalie picks up a pregnancy test. Lottie gently confirms Tai told her and promises full support with zero pressure.'
+            ],
+            hook: 'Closing beat: watching fireflies on the porch steps at dusk, Natalie confirms the test, asks Lottie to come to the clinic with her, and rests her head on Lottie’s shoulder.'
+          }
+        },
+        {
+          id: 'cap-4',
+          title: 'City Grown Willow',
+          ao3: 'https://archiveofourown.org/works/65144356/navigate',
+          pt: {
+            kicker: 'Capítulo 4 · Obra Original',
+            meta: 'POV Natalie & Lottie · Clínica da Dra. Williams · Lanchonete da Diane',
+            ao3Lbl: 'Abrir índice no AO3 ↗',
+            paras: [
+              'Pela primeira vez no POV de Natalie, ela telefona para a clínica da Dra. Williams, enfrenta uma recepcionista confusa (Lucy) e marca para terça-feira às 14h30. Ao desligar, sofre uma crise de pânico de duas horas no chão da cozinha, mas percebe que a gravidez foi o que lhe deu forças para fugir de Gunner e decide tentar sobreviver pelo bebê.',
+              'Na fazenda, Lottie se culpa por ter avançado rápido demais em um abraço recente. Mais tarde, enquanto cortam lenha, Natalie congela diante do machado cravado no toco até Akilah conduzi-la com calma — e acaba rindo quando Lottie erra o golpe.',
+              'Na terça-feira, Lottie segura a mão de Natalie durante o ultrassom com a acolhedora Dra. Williams (Natalie ainda escolhe não olhar a tela; a gestação vai bem e há retorno em duas semanas). Na lanchonete retrô da Diane, Jesse e Daniel cumprimentam Lottie e mencionam vê-la na escola na segunda-feira.'
+            ],
+            hook: 'Gancho direto para o Capítulo 5: Lottie garante que Natalie pode ficar na fazenda para sempre e estende a mão; Natalie segura e brinca que achava que acordos se selavam com um beijo.'
+          },
+          en: {
+            kicker: 'Chapter 4 · Original Work',
+            meta: 'Natalie & Lottie POV · Dr. Williams’s Clinic · Diane’s Diner',
+            ao3Lbl: 'Open index on AO3 ↗',
+            paras: [
+              'For the first time in Natalie’s POV, she calls Dr. Williams’s clinic, navigates the distracted receptionist Lucy, and books Tuesday at 2:30 PM. Hanging up triggers a two-hour panic attack on the kitchen floor, yet Natalie realizes the pregnancy gave her the strength to flee Gunner and decides to fight to survive for the baby.',
+              'On the farm, Lottie kicks herself for rushing a hug days earlier. Later by the woodpile, Natalie freezes staring at an axe stuck in the stump until Akilah gently guides her away—and ends up laughing when Lottie whiffs a swing.',
+              'On Tuesday, Lottie anchors Natalie’s hand through a healthy ultrasound with warm Dr. Williams (Natalie chooses not to look at the screen yet; a follow-up is set in two weeks). At Diane’s 50s diner, local teens Jesse and Daniel warmly greet Lottie and mention seeing her at school on Monday.'
+            ],
+            hook: 'Cliffhanger leading into Chapter 5: Lottie tells Natalie she can stay forever and offers her hand to shake; Natalie holds it and deadpans that she thought deals were sealed with a kiss.'
+          }
+        }
+      ];
+
+      function renderCards() {
+        const list = document.getElementById('recap-list');
+        list.textContent = '';
+        CHAPTERS_DATA.forEach(ch => {
+          const d = ch[curLang];
+          const art = document.createElement('article');
+          art.className = 'recap-card';
+          art.id = ch.id;
+
+          const head = document.createElement('div');
+          head.className = 'recap-head';
+          const left = document.createElement('div');
+          const k = document.createElement('span');
+          k.className = 'recap-kicker';
+          k.textContent = d.kicker;
+          const h2 = document.createElement('h2');
+          h2.className = 'recap-title';
+          h2.textContent = ch.title;
+          const m = document.createElement('span');
+          m.className = 'recap-meta';
+          m.textContent = d.meta;
+          left.appendChild(k); left.appendChild(h2); left.appendChild(m);
+
+          const link = document.createElement('a');
+          link.className = 'ao3-btn';
+          link.href = ch.ao3;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = d.ao3Lbl;
+          head.appendChild(left); head.appendChild(link);
+          art.appendChild(head);
+
+          const body = document.createElement('div');
+          body.className = 'recap-body';
+          d.paras.forEach(txt => {
+            const p = document.createElement('p');
+            p.textContent = txt;
+            body.appendChild(p);
+          });
+          art.appendChild(body);
+
+          const hk = document.createElement('div');
+          hk.className = 'recap-hook';
+          hk.textContent = d.hook;
+          art.appendChild(hk);
+
+          list.appendChild(art);
+        });
+      }
+
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg; toastEl.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+      }
+
+      // PWA Install
+      if ('serviceWorker' in navigator && /^https?:/.test(window.location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+      const backdrop = document.getElementById('sheet-backdrop');
+      const installSheet = document.getElementById('install-sheet');
+      function renderInstallGuide() {
+        const isEn = curLang === 'en';
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        document.getElementById('install-sheet-title').textContent = isEn ? 'Install Web App' : 'Baixar App';
+        const steps = isIOS
+          ? (isEn ? ['Tap the Share button (↑) at the bottom of Safari.', 'Choose “Add to Home Screen” and tap Add.'] : ['Toque no botão Compartilhar (↑) na barra do Safari.', 'Escolha “Adicionar à Tela de Início” e toque em Adicionar.'])
+          : (isEn ? ['Tap your browser menu (⋮) in the top corner.', 'Select “Install app” or “Add to Home screen”.'] : ['Toque no menu (⋮) no canto do navegador.', 'Escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.']);
+        document.getElementById('install-steps').innerHTML = steps.map((t, i) => '<div class="install-step"><span class="install-step-num">' + (i + 1) + '</span><span>' + t + '</span></div>').join('');
+        document.getElementById('install-note').textContent = isEn ? 'Opens full-screen like a native app with recaps and chapters ready offline.' : 'Abre em tela cheia como app, com os resumos e capítulos salvos offline.';
+      }
+      function closeInstall() {
+        installSheet.classList.remove('open'); installSheet.setAttribute('aria-hidden', 'true');
+        backdrop.classList.remove('open'); document.body.classList.remove('sheet-open');
+      }
+      document.getElementById('close-install-btn').addEventListener('click', closeInstall);
+      backdrop.addEventListener('click', closeInstall);
+      document.querySelectorAll('[data-install-app]').forEach(btn => btn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; deferredPrompt = null; } catch (e) {}
+          return;
+        }
+        renderInstallGuide();
+        installSheet.classList.add('open'); installSheet.setAttribute('aria-hidden', 'false');
+        backdrop.classList.add('open'); document.body.classList.add('sheet-open');
+      }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInstall(); });
+
+      function applyLang(lang, silent) {
+        curLang = lang === 'en' ? 'en' : 'pt';
+        try { localStorage.setItem(LANG_KEY, curLang); } catch (e) {}
+        document.documentElement.setAttribute('lang', curLang === 'en' ? 'en' : 'pt-BR');
+        const isEn = curLang === 'en';
+        document.title = 'Honeysuckle & Fireflies — ' + (isEn ? 'Chapters 1–4' : 'Capítulos 1–4');
+        document.querySelectorAll('[data-lang-opt]').forEach(el => el.classList.toggle('active', el.dataset.langOpt === curLang));
+        document.getElementById('nav-cast').textContent = isEn ? 'Cast' : 'Elenco';
+        document.getElementById('nav-c14').textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
+        document.getElementById('nav-c5').textContent = isEn ? 'Ch. 5' : 'Cap. 5';
+        document.getElementById('nav-c6').textContent = isEn ? 'Ch. 6' : 'Cap. 6';
+        document.getElementById('j-1').textContent = isEn ? 'Ch. 1' : 'Cap. 1';
+        document.getElementById('j-2').textContent = isEn ? 'Ch. 2' : 'Cap. 2';
+        document.getElementById('j-3').textContent = isEn ? 'Ch. 3' : 'Cap. 3';
+        document.getElementById('j-4').textContent = isEn ? 'Ch. 4' : 'Cap. 4';
+        document.getElementById('page-title').textContent = isEn ? 'Chapters 1–4 — Original Story' : 'Capítulos 1 a 4 — Obra Original';
+        document.getElementById('page-sub').textContent = isEn
+          ? 'Chronological recaps of the first four chapters published on Archive of Our Own leading right into our Chapter 5 continuation.'
+          : 'Resumo em ordem cronológica dos quatro primeiros capítulos publicados no Archive of Our Own antes da nossa continuação no Capítulo 5.';
+        document.getElementById('credit-box').innerHTML = isEn
+          ? 'Original work by <strong>downbadalien</strong> on AO3 (~28,759 words · English). To respect copyright, this page provides organized recaps with direct links to read the full official chapters: <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">read on AO3 ↗</a>.'
+          : 'Obra original de <strong>downbadalien</strong> no AO3 (~28.759 palavras · inglês). Para respeitar os direitos autorais, aqui ficam os resumos organizados com acesso direto ao texto completo oficial: <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">ler no AO3 ↗</a>.';
+        document.getElementById('cta-c5').textContent = isEn ? 'Continue to Chapter 5 →' : 'Continuar no Capítulo 5 →';
+        document.getElementById('cta-ao3').textContent = isEn ? 'Open full work on AO3 ↗' : 'Abrir obra completa no AO3 ↗';
+        document.getElementById('cta-cast').textContent = isEn ? 'Cast' : 'Elenco';
+        renderCards();
+        if (installSheet.classList.contains('open')) renderInstallGuide();
+        if (!silent) showToast(isEn ? 'English (US)' : 'Português (BR)');
+      }
+      document.querySelectorAll('[data-toggle-lang]').forEach(b => b.addEventListener('click', () => applyLang(curLang === 'en' ? 'pt' : 'en', false)));
+      applyLang(curLang, true);
+    })();
+  </script>
+</body>
+</html>
