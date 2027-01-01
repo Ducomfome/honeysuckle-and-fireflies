@@ -2739,7 +2739,7 @@
   <!-- Capa limpa -->
   <section class="hero" id="topo">
     <p class="work-title">Honeysuckle &amp; Fireflies</p>
-    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./elenco.html" class="ch-pill">Elenco</a><a href="./index.html" class="ch-pill">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill active">Cap. 6</a></nav>
+    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./elenco.html" class="ch-pill">Elenco</a><a href="./capitulos-1-4.html" class="ch-pill">Cap. 1–4</a><a href="./index.html" class="ch-pill">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill active">Cap. 6</a></nav>
     <h1 class="chapter-title">Capítulo 6: Onde a Madressilva Abre</h1>
     <p class="hero-meta">Yellowjackets AU · 12.384 palavras · ~57 min</p>
   </section>
@@ -4336,6 +4336,7 @@
         document.querySelectorAll('.ch-pill').forEach(a => {
           const href = a.getAttribute('href') || '';
           if (href.indexOf('elenco') !== -1) a.textContent = isEn ? 'Cast' : 'Elenco';
+          else if (href.indexOf('capitulos-1-4') !== -1) a.textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
           else if (href.indexOf('capitulo-6') !== -1) a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '6';
           else a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '5';
         });
@@ -4405,6 +4406,7 @@
           if (btn.id === 'replay-intro-btn') btn.textContent = isEn ? 'Intro' : 'Abertura';
           else if (href === '#topo') btn.textContent = isEn ? 'Top' : 'Topo';
           else if (href.indexOf('elenco') !== -1) btn.textContent = isEn ? 'Cast' : 'Elenco';
+          else if (href.indexOf('capitulos-1-4') !== -1) btn.textContent = isEn ? '← Ch. 1–4' : '← Cap. 1–4';
           else if (href.indexOf('capitulo-6') !== -1) btn.textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
           else if (href.indexOf('index.html') !== -1) btn.textContent = isEn ? '← Chapter 5' : '← Capítulo 5';
         });
