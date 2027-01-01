@@ -1,9 +1,11 @@
-const CACHE_NAME = 'hf-reader-v3';
+const CACHE_NAME = 'hf-reader-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/elenco',
   '/elenco.html',
+  '/capitulos-1-4',
+  '/capitulos-1-4.html',
   '/capitulo-6',
   '/capitulo-6.html',
   '/manifest.webmanifest',
