@@ -2170,6 +2170,315 @@
       .intro-actions { gap: 0.45rem; }
       .intro-install { min-height: 42px; padding: 0.5rem 1rem; font-size: 0.8rem; }
     }
+
+    /* ======================================================
+       COMENTÁRIOS PÚBLICOS, MARCAÇÕES COLORIDAS & CATEGORIAS
+       ====================================================== */
+    :root {
+      --hl-gold:   #eab308;
+      --hl-blue:   #38bdf8;
+      --hl-rose:   #f472b6;
+      --hl-mint:   #34d399;
+      --hl-violet: #a78bfa;
+      --hl-coral:  #fb923c;
+    }
+
+    .prose-block [data-hl-color] {
+      border-radius: 8px;
+      padding: 0.45rem 0.72rem;
+      margin-left: -0.72rem;
+      margin-right: -0.72rem;
+      border-left: 3px solid var(--hl-c, var(--hl-gold));
+      background: color-mix(in srgb, var(--hl-c, var(--hl-gold)) 13%, transparent);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .prose-block [data-hl-color="gold"]   { --hl-c: var(--hl-gold); }
+    .prose-block [data-hl-color="blue"]   { --hl-c: var(--hl-blue); }
+    .prose-block [data-hl-color="rose"]   { --hl-c: var(--hl-rose); }
+    .prose-block [data-hl-color="mint"]   { --hl-c: var(--hl-mint); }
+    .prose-block [data-hl-color="violet"] { --hl-c: var(--hl-violet); }
+    .prose-block [data-hl-color="coral"]  { --hl-c: var(--hl-coral); }
+
+    .para-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: -1.1em 0 1.25em;
+      min-height: 20px;
+    }
+    .para-meta-bar.has-content {
+      margin: -0.95em 0 1.35em;
+      justify-content: flex-start;
+    }
+    .para-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      height: 22px;
+      padding: 0 0.48rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.67rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.3;
+      transition: all 160ms ease;
+    }
+    .para-trigger:hover, .para-trigger:focus-visible {
+      opacity: 1;
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .para-trigger.has-data {
+      opacity: 0.94;
+      border-color: var(--border-soft);
+      background: var(--surface);
+      color: var(--text-soft);
+    }
+    .para-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .para-note-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      max-width: 100%;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--hl-c, var(--hl-gold)) 45%, transparent);
+      background: color-mix(in srgb, var(--hl-c, var(--hl-gold)) 13%, var(--surface));
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .para-note-chip span.chip-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+    .para-note-chip[data-chip-color="gold"]   { --hl-c: var(--hl-gold); }
+    .para-note-chip[data-chip-color="blue"]   { --hl-c: var(--hl-blue); }
+    .para-note-chip[data-chip-color="rose"]   { --hl-c: var(--hl-rose); }
+    .para-note-chip[data-chip-color="mint"]   { --hl-c: var(--hl-mint); }
+    .para-note-chip[data-chip-color="violet"] { --hl-c: var(--hl-violet); }
+    .para-note-chip[data-chip-color="coral"]  { --hl-c: var(--hl-coral); }
+
+    .comm-btn { position: relative; }
+    .comm-count-dot {
+      display: none;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 0.05rem 0.36rem;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .comm-count-dot.show { display: inline-block; }
+
+    .sheet.drawer-wide { max-height: 86dvh; }
+    @media (min-width: 768px) {
+      .sheet.drawer-wide { width: min(540px, calc(100vw - 2rem)); max-height: 82vh; }
+    }
+    .drawer-excerpt {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-soft);
+      padding: 0.55rem 0.78rem;
+      border-left: 2.5px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.32rem;
+      padding: 0.24rem;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 0.9rem;
+    }
+    .dtab-btn {
+      min-height: 36px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dtab-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+    .color-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      background: var(--sw);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .color-swatch.active {
+      transform: scale(1.16);
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px var(--surface-solid), 0 0 12px var(--sw);
+    }
+    .color-swatch[data-color="gold"]   { --sw: var(--hl-gold); }
+    .color-swatch[data-color="blue"]   { --sw: var(--hl-blue); }
+    .color-swatch[data-color="rose"]   { --sw: var(--hl-rose); }
+    .color-swatch[data-color="mint"]   { --sw: var(--hl-mint); }
+    .color-swatch[data-color="violet"] { --sw: var(--hl-violet); }
+    .color-swatch[data-color="coral"]  { --sw: var(--hl-coral); }
+
+    .cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.34rem; }
+    .cat-chip {
+      padding: 0.28rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .cat-chip.active { border-color: var(--accent); background: var(--badge-bg); color: var(--accent); }
+    .cat-chip.add-cat { border-style: dashed; color: var(--text-muted); }
+
+    .cform { display: flex; flex-direction: column; gap: 0.68rem; margin-bottom: 1rem; }
+    .cinput, .ctextarea {
+      width: 100%;
+      padding: 0.56rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+    .cinput:focus, .ctextarea:focus { outline: none; border-color: var(--accent); }
+    .ctextarea { min-height: 78px; resize: vertical; line-height: 1.45; }
+    .new-cat-row { display: none; gap: 0.4rem; align-items: center; }
+    .new-cat-row.open { display: flex; }
+    .cform-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .csubmit {
+      flex: 1;
+      min-height: 40px;
+      padding: 0.48rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .csubmit.secondary {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-soft);
+    }
+    .csubmit:disabled { opacity: 0.55; cursor: wait; }
+
+    .citem-list { display: flex; flex-direction: column; gap: 0.58rem; }
+    .citem {
+      padding: 0.72rem 0.82rem;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--hl-c, var(--hl-gold));
+    }
+    .citem[data-c-color="gold"]   { --hl-c: var(--hl-gold); }
+    .citem[data-c-color="blue"]   { --hl-c: var(--hl-blue); }
+    .citem[data-c-color="rose"]   { --hl-c: var(--hl-rose); }
+    .citem[data-c-color="mint"]   { --hl-c: var(--hl-mint); }
+    .citem[data-c-color="violet"] { --hl-c: var(--hl-violet); }
+    .citem[data-c-color="coral"]  { --hl-c: var(--hl-coral); }
+    .citem-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.34rem;
+      flex-wrap: wrap;
+    }
+    .citem-meta { display: inline-flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
+    .citem-author { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+    .citem-cat {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.1rem 0.44rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--hl-c, var(--hl-gold)) 18%, transparent);
+      color: var(--hl-c, var(--hl-gold));
+    }
+    .citem-time { font-size: 0.68rem; color: var(--text-muted); }
+    .citem-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+    }
+    .citem-del:hover { color: var(--led); background: rgba(239, 68, 68, 0.1); }
+    .citem-text {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .citem-jump {
+      margin-top: 0.42rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cempty {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 1.1rem 0.5rem;
+      margin: 0;
+    }
+
+    @media print {
+      .para-meta-bar, .para-trigger, .para-note-chip, .comm-btn, .drawer-wide { display: none !important; }
+    }
   </style>
 </head>
 <body class="intro-locked">
@@ -2324,6 +2633,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           <span class="hide-sm">Mixtape</span>
         </a>
+        <button class="icon-btn comm-btn" id="open-community-top" type="button" aria-label="Comentários e marcações">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="comm-count-dot" id="comm-total-badge">0</span>
+        </button>
         <button class="icon-btn" id="open-toc-top" type="button" aria-label="Atos">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
           <span class="hide-sm">Atos</span>
@@ -3020,6 +3333,89 @@
     <div class="install-steps" id="install-steps"></div>
     <p class="install-note" id="install-note"></p>
   </aside>
+
+  <!-- Sheet: Comentários & Marcação do Parágrafo -->
+  <aside class="sheet drawer-wide" id="para-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="pd-title">Parágrafo</h2>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="Fechar">×</button>
+    </div>
+    <div class="drawer-excerpt" id="pd-excerpt"></div>
+    <div class="drawer-tabs">
+      <button type="button" class="dtab-btn active" id="pd-tab-comments">Públicos</button>
+      <button type="button" class="dtab-btn" id="pd-tab-mark">Marcação &amp; Nota</button>
+    </div>
+
+    <div id="pd-panel-comments">
+      <form class="cform" id="pd-comment-form">
+        <input type="text" class="cinput" id="pd-author" maxlength="32" placeholder="Seu nome" required />
+        <div class="ctrl-group">
+          <span class="ctrl-label" id="pd-lbl-color-c">Cor</span>
+          <div class="color-row" id="pd-colors-c"></div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label" id="pd-lbl-cat-c">Categoria</span>
+          <div class="cat-row" id="pd-cats-c"></div>
+          <div class="new-cat-row" id="pd-new-cat-row-c">
+            <input type="text" class="cinput" id="pd-new-cat-input-c" maxlength="24" placeholder="Nova categoria..." />
+            <button type="button" class="csubmit secondary" id="pd-new-cat-save-c">+</button>
+          </div>
+        </div>
+        <textarea class="ctextarea" id="pd-text" maxlength="600" placeholder="Escreva um comentário público sobre este parágrafo..." required></textarea>
+        <div class="cform-actions">
+          <button type="submit" class="csubmit" id="pd-submit-comment">Publicar</button>
+        </div>
+      </form>
+      <div class="citem-list" id="pd-comments-list"></div>
+    </div>
+
+    <div id="pd-panel-mark" style="display:none">
+      <form class="cform" id="pd-mark-form">
+        <div class="ctrl-group">
+          <span class="ctrl-label" id="pd-lbl-color-m">Cor do destaque</span>
+          <div class="color-row" id="pd-colors-m"></div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label" id="pd-lbl-cat-m">Categoria</span>
+          <div class="cat-row" id="pd-cats-m"></div>
+          <div class="new-cat-row" id="pd-new-cat-row-m">
+            <input type="text" class="cinput" id="pd-new-cat-input-m" maxlength="24" placeholder="Nova categoria..." />
+            <button type="button" class="csubmit secondary" id="pd-new-cat-save-m">+</button>
+          </div>
+        </div>
+        <textarea class="ctextarea" id="pd-note" maxlength="600" placeholder="Sua anotação pessoal (ou marque como pública abaixo)..."></textarea>
+        <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.78rem;color:var(--text-soft);cursor:pointer">
+          <input type="checkbox" id="pd-mark-share" />
+          <span id="pd-lbl-share">Compartilhar também como comentário público</span>
+        </label>
+        <div class="cform-actions">
+          <button type="submit" class="csubmit" id="pd-save-mark">Salvar marcação</button>
+          <button type="button" class="csubmit secondary" id="pd-remove-mark" style="display:none">Remover</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Sheet: Hub de Comentários e Marcações do Capítulo -->
+  <aside class="sheet drawer-wide" id="community-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="hub-title">Comentários &amp; Marcações</h2>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="Fechar">×</button>
+    </div>
+    <div class="drawer-tabs">
+      <button type="button" class="dtab-btn active" id="hub-tab-public">Públicos</button>
+      <button type="button" class="dtab-btn" id="hub-tab-marks">Minhas Marcações</button>
+    </div>
+    <div class="ctrl-group" style="margin-bottom:0.7rem">
+      <div class="color-row" id="hub-color-filters"></div>
+    </div>
+    <div class="ctrl-group" style="margin-bottom:0.85rem">
+      <div class="cat-row" id="hub-cat-filters"></div>
+    </div>
+    <div class="citem-list" id="hub-list"></div>
+  </aside>
   <script src="./assets/en-cap05.js"></script>
   <script>
     (function () {
@@ -3704,7 +4100,7 @@
         }
         saveState(); renderBookmark();
       }
-      paras.forEach(p => p.addEventListener('dblclick', () => toggleBookmark(p)));
+      paras.forEach(p => p.addEventListener('dblclick', () => openParaDrawer(p.dataset.pId, 'mark')));
       dockBm.addEventListener('click', () => {
         const y = window.innerHeight * 0.28;
         let hit = paras[0];
@@ -3713,6 +4109,7 @@
           if (r.top <= y && r.bottom >= 0) { hit = p; break; }
           if (r.top > y) { hit = p; break; }
         }
+        if (hit && typeof openParaDrawer === 'function') { openParaDrawer(hit.dataset.pId, 'mark'); return; }
         toggleBookmark(hit);
       });
       document.getElementById('bm-jump').addEventListener('click', () => {
@@ -3968,6 +4365,582 @@
         btn.addEventListener('click', () => applyLang(btn.dataset.setLang, false));
       });
       if (curLang === 'en') applyLang('en', true);
+
+      /* ---------- Comentários Públicos & Marcações Coloridas ---------- */
+      const COLOR_KEYS = ['gold', 'blue', 'rose', 'mint', 'violet', 'coral'];
+      const COLOR_HEX = { gold: '#eab308', blue: '#38bdf8', rose: '#f472b6', mint: '#34d399', violet: '#a78bfa', coral: '#fb923c' };
+      const PRESET_CATS = [
+        { pt: 'Reação', en: 'Reaction' },
+        { pt: 'Teoria', en: 'Theory' },
+        { pt: 'Casal', en: 'Ship' },
+        { pt: 'Detalhe', en: 'Detail' },
+        { pt: 'Favorito', en: 'Favorite' },
+        { pt: 'Dúvida', en: 'Question' }
+      ];
+      const AUTHOR_KEY = 'hf_author_name_v1';
+      const TOKEN_KEY  = 'hf_author_token_v1';
+      const CATS_KEY   = 'hf_custom_cats_v1';
+      const MARKS_KEY  = 'hf_marks_v1';
+
+      const authorToken = (() => {
+        try {
+          let t = localStorage.getItem(TOKEN_KEY);
+          if (!t) {
+            const arr = new Uint8Array(16);
+            (window.crypto || window.msCrypto).getRandomValues(arr);
+            t = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+            localStorage.setItem(TOKEN_KEY, t);
+          }
+          return t;
+        } catch (e) { return ''; }
+      })();
+
+      function loadJsonLS(k, fb) { try { return JSON.parse(localStorage.getItem(k) || 'null') || fb; } catch (e) { return fb; } }
+      function saveJsonLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+      let customCats = loadJsonLS(CATS_KEY, []);
+      if (!Array.isArray(customCats)) customCats = [];
+      let allMarks = loadJsonLS(MARKS_KEY, {});
+      if (!allMarks || typeof allMarks !== 'object') allMarks = {};
+      let publicComments = [];
+      let activeParaId = '';
+      let activePdTab = 'comments';
+      let activeHubTab = 'public';
+      let hubFilterColor = '';
+      let hubFilterCat = '';
+      let selCommentColor = 'gold';
+      let selCommentCat = 'Reação';
+      let selMarkColor = 'gold';
+      let selMarkCat = 'Favorito';
+      const isOnline = /^https?:/.test(window.location.protocol);
+
+      const paraDrawer = document.getElementById('para-drawer');
+      const commSheet  = document.getElementById('community-sheet');
+      const totalBadge = document.getElementById('comm-total-badge');
+      const authorInp  = document.getElementById('pd-author');
+      try { const savedName = localStorage.getItem(AUTHOR_KEY); if (savedName) authorInp.value = savedName; } catch (e) {}
+
+      function markKey(pId) { return 'ch' + CH_NUM + ':' + pId; }
+      function getAllCatNames() {
+        const isEn = curLang === 'en';
+        const base = PRESET_CATS.map(c => isEn ? c.en : c.pt);
+        const set = new Set(base);
+        const out = base.slice();
+        customCats.forEach(c => { if (c && !set.has(c)) { set.add(c); out.push(c); } });
+        return out;
+      }
+      function fmtAgo(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const mins = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+        if (curLang === 'en') {
+          if (mins < 1) return 'just now';
+          if (mins < 60) return mins + 'm ago';
+          const h = Math.floor(mins / 60);
+          if (h < 24) return h + 'h ago';
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+        if (mins < 1) return 'agora';
+        if (mins < 60) return mins + ' min';
+        const h = Math.floor(mins / 60);
+        if (h < 24) return h + 'h';
+        return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      }
+      function commentsForPara(pId) {
+        return publicComments.filter(c => c.paragraphId === pId);
+      }
+
+      const metaBars = {};
+      paras.forEach(p => {
+        const pid = p.dataset.pId;
+        const bar = document.createElement('div');
+        bar.className = 'para-meta-bar';
+        bar.dataset.metaFor = pid;
+        p.insertAdjacentElement('afterend', bar);
+        metaBars[pid] = bar;
+      });
+
+      function renderParaDecorations() {
+        const isEn = curLang === 'en';
+        let totalCount = publicComments.length;
+        paras.forEach(p => {
+          const pid = p.dataset.pId;
+          const mk = allMarks[markKey(pid)];
+          const cs = commentsForPara(pid);
+          if (mk) {
+            p.setAttribute('data-hl-color', mk.color || 'gold');
+            totalCount++;
+          } else {
+            p.removeAttribute('data-hl-color');
+          }
+          const bar = metaBars[pid];
+          if (!bar) return;
+          bar.textContent = '';
+          const hasAny = Boolean(mk || cs.length);
+          bar.classList.toggle('has-content', hasAny);
+
+          if (mk) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'para-note-chip';
+            chip.dataset.chipColor = mk.color || 'gold';
+            const dot = document.createElement('span');
+            dot.className = 'para-dot';
+            dot.style.background = COLOR_HEX[mk.color] || COLOR_HEX.gold;
+            chip.appendChild(dot);
+            const catSpan = document.createElement('span');
+            catSpan.textContent = mk.category || (isEn ? 'Mark' : 'Marcação');
+            chip.appendChild(catSpan);
+            if (mk.note) {
+              const txtSpan = document.createElement('span');
+              txtSpan.className = 'chip-text';
+              txtSpan.textContent = '· ' + mk.note;
+              chip.appendChild(txtSpan);
+            }
+            chip.addEventListener('click', () => openParaDrawer(pid, 'mark'));
+            bar.appendChild(chip);
+          }
+
+          const trig = document.createElement('button');
+          trig.type = 'button';
+          trig.className = 'para-trigger' + (hasAny ? ' has-data' : '');
+          trig.setAttribute('aria-label', isEn ? 'Comments and notes' : 'Comentários e notas');
+          if (cs.length) {
+            const dot = document.createElement('span');
+            dot.className = 'para-dot';
+            dot.style.background = COLOR_HEX[cs[0].color] || COLOR_HEX.gold;
+            trig.appendChild(dot);
+            const lbl = document.createElement('span');
+            lbl.textContent = String(cs.length);
+            trig.appendChild(lbl);
+          } else {
+            trig.textContent = '+';
+          }
+          trig.addEventListener('click', () => openParaDrawer(pid, 'comments'));
+          bar.appendChild(trig);
+        });
+        if (totalBadge) {
+          totalBadge.textContent = String(totalCount);
+          totalBadge.classList.toggle('show', totalCount > 0);
+        }
+      }
+
+      function renderColorSwatches(containerId, selected, onPick) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.textContent = '';
+        COLOR_KEYS.forEach(col => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'color-swatch' + (selected === col ? ' active' : '');
+          b.dataset.color = col;
+          b.setAttribute('aria-label', col);
+          b.addEventListener('click', () => { onPick(col); renderColorSwatches(containerId, col, onPick); });
+          el.appendChild(b);
+        });
+      }
+
+      function renderCatChips(containerId, selected, newRowId, onPick) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.textContent = '';
+        getAllCatNames().forEach(cat => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cat-chip' + (selected === cat ? ' active' : '');
+          b.textContent = cat;
+          b.addEventListener('click', () => { onPick(cat); renderCatChips(containerId, cat, newRowId, onPick); });
+          el.appendChild(b);
+        });
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'cat-chip add-cat';
+        addBtn.textContent = curLang === 'en' ? '+ New' : '+ Nova';
+        addBtn.addEventListener('click', () => {
+          const row = document.getElementById(newRowId);
+          if (row) {
+            row.classList.toggle('open');
+            const inp = row.querySelector('input');
+            if (inp && row.classList.contains('open')) inp.focus();
+          }
+        });
+        el.appendChild(addBtn);
+      }
+
+      function addCustomCategory(inpId, rowId, which) {
+        const inp = document.getElementById(inpId);
+        const val = (inp ? inp.value : '').replace(/\s+/g, ' ').trim().slice(0, 24);
+        if (!val) return;
+        if (!customCats.includes(val)) {
+          customCats.push(val);
+          saveJsonLS(CATS_KEY, customCats);
+        }
+        if (inp) inp.value = '';
+        const row = document.getElementById(rowId);
+        if (row) row.classList.remove('open');
+        if (which === 'c') { selCommentCat = val; renderCatChips('pd-cats-c', selCommentCat, 'pd-new-cat-row-c', v => selCommentCat = v); }
+        else { selMarkCat = val; renderCatChips('pd-cats-m', selMarkCat, 'pd-new-cat-row-m', v => selMarkCat = v); }
+      }
+      document.getElementById('pd-new-cat-save-c').addEventListener('click', () => addCustomCategory('pd-new-cat-input-c', 'pd-new-cat-row-c', 'c'));
+      document.getElementById('pd-new-cat-save-m').addEventListener('click', () => addCustomCategory('pd-new-cat-input-m', 'pd-new-cat-row-m', 'm'));
+
+      function buildCommentCard(item, showJump) {
+        const isEn = curLang === 'en';
+        const card = document.createElement('div');
+        card.className = 'citem';
+        card.dataset.cColor = item.color || 'gold';
+
+        const head = document.createElement('div');
+        head.className = 'citem-head';
+        const meta = document.createElement('div');
+        meta.className = 'citem-meta';
+
+        const auth = document.createElement('span');
+        auth.className = 'citem-author';
+        auth.textContent = item.author || (isEn ? 'Reader' : 'Leitor');
+        meta.appendChild(auth);
+
+        const cat = document.createElement('span');
+        cat.className = 'citem-cat';
+        cat.textContent = item.category || (isEn ? 'Note' : 'Nota');
+        meta.appendChild(cat);
+
+        if (item.createdAt) {
+          const tm = document.createElement('span');
+          tm.className = 'citem-time';
+          tm.textContent = fmtAgo(item.createdAt);
+          meta.appendChild(tm);
+        }
+        head.appendChild(meta);
+
+        if (item.canDelete || item._localMark) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'citem-del';
+          del.textContent = isEn ? 'Delete' : 'Apagar';
+          del.addEventListener('click', () => {
+            if (item._localMark) {
+              delete allMarks[markKey(item.paragraphId)];
+              saveJsonLS(MARKS_KEY, allMarks);
+              renderParaDecorations();
+              renderHub();
+              showToast(isEn ? 'Highlight removed' : 'Marcação removida');
+            } else {
+              deletePublicComment(item.id);
+            }
+          });
+          head.appendChild(del);
+        }
+        card.appendChild(head);
+
+        const txt = document.createElement('p');
+        txt.className = 'citem-text';
+        txt.textContent = item.text || item.excerpt || '';
+        card.appendChild(txt);
+
+        if (showJump && item.paragraphId) {
+          const jBtn = document.createElement('button');
+          jBtn.type = 'button';
+          jBtn.className = 'citem-jump';
+          jBtn.textContent = (isEn ? 'Go to paragraph ' : 'Ir para o parágrafo ') + item.paragraphId.replace('p-', '#') + ' →';
+          jBtn.addEventListener('click', () => {
+            closeSheets();
+            const target = document.getElementById(item.paragraphId);
+            if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+          });
+          card.appendChild(jBtn);
+        }
+        return card;
+      }
+
+      function renderDrawerComments() {
+        const list = document.getElementById('pd-comments-list');
+        if (!list) return;
+        list.textContent = '';
+        const cs = commentsForPara(activeParaId);
+        if (!cs.length) {
+          const p = document.createElement('p');
+          p.className = 'cempty';
+          p.textContent = isOnline
+            ? (curLang === 'en' ? 'No comments on this paragraph yet.' : 'Nenhum comentário neste parágrafo ainda.')
+            : (curLang === 'en' ? 'Public comments work on the live site.' : 'Comentários públicos funcionam no site publicado.');
+          list.appendChild(p);
+          return;
+        }
+        cs.forEach(c => list.appendChild(buildCommentCard(c, false)));
+      }
+
+      function setPdTab(tab) {
+        activePdTab = tab;
+        document.getElementById('pd-tab-comments').classList.toggle('active', tab === 'comments');
+        document.getElementById('pd-tab-mark').classList.toggle('active', tab === 'mark');
+        document.getElementById('pd-panel-comments').style.display = (tab === 'comments') ? '' : 'none';
+        document.getElementById('pd-panel-mark').style.display = (tab === 'mark') ? '' : 'none';
+      }
+      document.getElementById('pd-tab-comments').addEventListener('click', () => setPdTab('comments'));
+      document.getElementById('pd-tab-mark').addEventListener('click', () => setPdTab('mark'));
+
+      function openParaDrawer(pid, tab) {
+        const pEl = document.getElementById(pid);
+        if (!pEl) return;
+        activeParaId = pid;
+        const isEn = curLang === 'en';
+        const txt = (getParaTarget(pEl).textContent || '').trim();
+        document.getElementById('pd-title').textContent = (isEn ? 'Paragraph #' : 'Parágrafo #') + pid.replace('p-', '');
+        document.getElementById('pd-excerpt').textContent = txt.length > 150 ? txt.slice(0, 150) + '…' : txt;
+
+        renderColorSwatches('pd-colors-c', selCommentColor, v => selCommentColor = v);
+        renderCatChips('pd-cats-c', selCommentCat, 'pd-new-cat-row-c', v => selCommentCat = v);
+
+        const mk = allMarks[markKey(pid)];
+        selMarkColor = mk ? (mk.color || 'gold') : 'gold';
+        selMarkCat   = mk ? (mk.category || (isEn ? 'Favorite' : 'Favorito')) : (isEn ? 'Favorite' : 'Favorito');
+        document.getElementById('pd-note').value = mk ? (mk.note || '') : '';
+        document.getElementById('pd-remove-mark').style.display = mk ? '' : 'none';
+        document.getElementById('pd-mark-share').checked = false;
+        renderColorSwatches('pd-colors-m', selMarkColor, v => selMarkColor = v);
+        renderCatChips('pd-cats-m', selMarkCat, 'pd-new-cat-row-m', v => selMarkCat = v);
+
+        renderDrawerComments();
+        setPdTab(tab || 'comments');
+        toggleSheet(paraDrawer);
+      }
+
+      async function fetchPublicComments() {
+        if (!isOnline) { renderParaDecorations(); return; }
+        try {
+          const resp = await fetch('./api/comments?chapter=' + CH_NUM, {
+            headers: authorToken ? { 'x-author-token': authorToken } : {}
+          });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (data && data.ok && Array.isArray(data.items)) {
+            publicComments = data.items;
+            renderParaDecorations();
+            if (paraDrawer.classList.contains('open')) renderDrawerComments();
+            if (commSheet.classList.contains('open')) renderHub();
+          }
+        } catch (err) {}
+      }
+
+      async function postPublicComment(payload) {
+        const resp = await fetch('./api/comments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-author-token': authorToken },
+          body: JSON.stringify(Object.assign({}, payload, { chapter: String(CH_NUM), clientToken: authorToken }))
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error((data && data.error) || 'error');
+        publicComments.unshift(data.item);
+        renderParaDecorations();
+        renderDrawerComments();
+        if (commSheet.classList.contains('open')) renderHub();
+      }
+
+      async function deletePublicComment(id) {
+        try {
+          const resp = await fetch('./api/comments?chapter=' + CH_NUM + '&id=' + encodeURIComponent(id), {
+            method: 'DELETE',
+            headers: { 'x-author-token': authorToken }
+          });
+          if (!resp.ok) throw new Error('del fail');
+          publicComments = publicComments.filter(c => c.id !== id);
+          renderParaDecorations();
+          renderDrawerComments();
+          if (commSheet.classList.contains('open')) renderHub();
+          showToast(curLang === 'en' ? 'Comment deleted' : 'Comentário apagado');
+        } catch (err) {
+          showToast(curLang === 'en' ? 'Could not delete' : 'Não foi possível apagar');
+        }
+      }
+
+      document.getElementById('pd-comment-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isEn = curLang === 'en';
+        const author = (authorInp.value || '').trim();
+        const text = (document.getElementById('pd-text').value || '').trim();
+        if (!author || !text) return;
+        const btn = document.getElementById('pd-submit-comment');
+        btn.disabled = true;
+        try {
+          localStorage.setItem(AUTHOR_KEY, author);
+          const pEl = document.getElementById(activeParaId);
+          const excerpt = pEl ? (getParaTarget(pEl).textContent || '').trim().slice(0, 120) : '';
+          await postPublicComment({
+            paragraphId: activeParaId,
+            type: 'comment',
+            author,
+            category: selCommentCat,
+            color: selCommentColor,
+            text,
+            excerpt
+          });
+          document.getElementById('pd-text').value = '';
+          showToast(isEn ? 'Comment posted' : 'Comentário publicado');
+        } catch (err) {
+          showToast(isEn ? 'Error posting comment' : 'Erro ao publicar comentário');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('pd-mark-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isEn = curLang === 'en';
+        const note = (document.getElementById('pd-note').value || '').trim();
+        const share = document.getElementById('pd-mark-share').checked;
+        const pEl = document.getElementById(activeParaId);
+        const excerpt = pEl ? (getParaTarget(pEl).textContent || '').trim().slice(0, 120) : '';
+        allMarks[markKey(activeParaId)] = {
+          paragraphId: activeParaId,
+          color: selMarkColor,
+          category: selMarkCat,
+          note,
+          excerpt,
+          createdAt: new Date().toISOString()
+        };
+        saveJsonLS(MARKS_KEY, allMarks);
+        document.getElementById('pd-remove-mark').style.display = '';
+        renderParaDecorations();
+
+        if (share && isOnline && note) {
+          let author = (authorInp.value || '').trim();
+          if (!author) author = isEn ? 'Reader' : 'Leitora';
+          try {
+            await postPublicComment({
+              paragraphId: activeParaId,
+              type: 'annotation',
+              author,
+              category: selMarkCat,
+              color: selMarkColor,
+              text: note,
+              excerpt
+            });
+          } catch (err) {}
+        }
+        showToast(isEn ? 'Highlight saved' : 'Marcação salva');
+      });
+
+      document.getElementById('pd-remove-mark').addEventListener('click', () => {
+        delete allMarks[markKey(activeParaId)];
+        saveJsonLS(MARKS_KEY, allMarks);
+        document.getElementById('pd-note').value = '';
+        document.getElementById('pd-remove-mark').style.display = 'none';
+        renderParaDecorations();
+        showToast(curLang === 'en' ? 'Highlight removed' : 'Marcação removida');
+      });
+
+      function renderHub() {
+        const isEn = curLang === 'en';
+        document.getElementById('hub-tab-public').classList.toggle('active', activeHubTab === 'public');
+        document.getElementById('hub-tab-marks').classList.toggle('active', activeHubTab === 'marks');
+
+        const cfEl = document.getElementById('hub-color-filters');
+        cfEl.textContent = '';
+        const allColBtn = document.createElement('button');
+        allColBtn.type = 'button';
+        allColBtn.className = 'cat-chip' + (!hubFilterColor ? ' active' : '');
+        allColBtn.textContent = isEn ? 'All colors' : 'Todas cores';
+        allColBtn.addEventListener('click', () => { hubFilterColor = ''; renderHub(); });
+        cfEl.appendChild(allColBtn);
+        COLOR_KEYS.forEach(col => {
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'color-swatch' + (hubFilterColor === col ? ' active' : '');
+          sw.dataset.color = col;
+          sw.addEventListener('click', () => { hubFilterColor = (hubFilterColor === col ? '' : col); renderHub(); });
+          cfEl.appendChild(sw);
+        });
+
+        const items = activeHubTab === 'public'
+          ? publicComments.slice()
+          : Object.keys(allMarks)
+              .filter(k => k.startsWith('ch' + CH_NUM + ':'))
+              .map(k => allMarks[k])
+              .filter(m => m && m.paragraphId)
+              .map(m => ({
+                paragraphId: m.paragraphId,
+                author: isEn ? 'My highlight' : 'Minha marcação',
+                category: m.category,
+                color: m.color,
+                text: m.note || m.excerpt,
+                excerpt: m.excerpt,
+                createdAt: m.createdAt,
+                _localMark: true
+              }))
+              .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+        const catsSet = new Set();
+        items.forEach(it => { if (it.category) catsSet.add(it.category); });
+        const catEl = document.getElementById('hub-cat-filters');
+        catEl.textContent = '';
+        const allCatBtn = document.createElement('button');
+        allCatBtn.type = 'button';
+        allCatBtn.className = 'cat-chip' + (!hubFilterCat ? ' active' : '');
+        allCatBtn.textContent = isEn ? 'All categories' : 'Todas categorias';
+        allCatBtn.addEventListener('click', () => { hubFilterCat = ''; renderHub(); });
+        catEl.appendChild(allCatBtn);
+        catsSet.forEach(cat => {
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'cat-chip' + (hubFilterCat === cat ? ' active' : '');
+          cb.textContent = cat;
+          cb.addEventListener('click', () => { hubFilterCat = (hubFilterCat === cat ? '' : cat); renderHub(); });
+          catEl.appendChild(cb);
+        });
+
+        const filtered = items.filter(it =>
+          (!hubFilterColor || it.color === hubFilterColor) &&
+          (!hubFilterCat || it.category === hubFilterCat)
+        );
+        const list = document.getElementById('hub-list');
+        list.textContent = '';
+        if (!filtered.length) {
+          const p = document.createElement('p');
+          p.className = 'cempty';
+          p.textContent = activeHubTab === 'public'
+            ? (isEn ? 'No public comments yet.' : 'Nenhum comentário público ainda.')
+            : (isEn ? 'No highlights saved yet. Double-tap any paragraph to mark it.' : 'Nenhuma marcação ainda. Dê duplo toque em um parágrafo para marcar.');
+          list.appendChild(p);
+          return;
+        }
+        filtered.forEach(it => list.appendChild(buildCommentCard(it, true)));
+      }
+
+      document.getElementById('hub-tab-public').addEventListener('click', () => { activeHubTab = 'public'; renderHub(); });
+      document.getElementById('hub-tab-marks').addEventListener('click', () => { activeHubTab = 'marks'; renderHub(); });
+      document.getElementById('open-community-top').addEventListener('click', () => { renderHub(); toggleSheet(commSheet); });
+
+      function syncCommentsLang() {
+        const isEn = curLang === 'en';
+        document.getElementById('pd-tab-comments').textContent = isEn ? 'Public' : 'Públicos';
+        document.getElementById('pd-tab-mark').textContent = isEn ? 'Highlight & Note' : 'Marcação & Nota';
+        document.getElementById('pd-author').placeholder = isEn ? 'Your name' : 'Seu nome';
+        document.getElementById('pd-lbl-color-c').textContent = isEn ? 'Color' : 'Cor';
+        document.getElementById('pd-lbl-cat-c').textContent = isEn ? 'Category' : 'Categoria';
+        document.getElementById('pd-new-cat-input-c').placeholder = isEn ? 'New category...' : 'Nova categoria...';
+        document.getElementById('pd-text').placeholder = isEn ? 'Write a public comment on this paragraph...' : 'Escreva um comentário público sobre este parágrafo...';
+        document.getElementById('pd-submit-comment').textContent = isEn ? 'Post' : 'Publicar';
+        document.getElementById('pd-lbl-color-m').textContent = isEn ? 'Highlight color' : 'Cor do destaque';
+        document.getElementById('pd-lbl-cat-m').textContent = isEn ? 'Category' : 'Categoria';
+        document.getElementById('pd-new-cat-input-m').placeholder = isEn ? 'New category...' : 'Nova categoria...';
+        document.getElementById('pd-note').placeholder = isEn ? 'Your private note (or share publicly below)...' : 'Sua anotação pessoal (ou marque como pública abaixo)...';
+        document.getElementById('pd-lbl-share').textContent = isEn ? 'Also share as a public comment' : 'Compartilhar também como comentário público';
+        document.getElementById('pd-save-mark').textContent = isEn ? 'Save highlight' : 'Salvar marcação';
+        document.getElementById('pd-remove-mark').textContent = isEn ? 'Remove' : 'Remover';
+        document.getElementById('hub-title').textContent = isEn ? 'Comments & Highlights' : 'Comentários & Marcações';
+        document.getElementById('hub-tab-public').textContent = isEn ? 'Public' : 'Públicos';
+        document.getElementById('hub-tab-marks').textContent = isEn ? 'My Highlights' : 'Minhas Marcações';
+        renderParaDecorations();
+        if (paraDrawer.classList.contains('open')) openParaDrawer(activeParaId, activePdTab);
+        if (commSheet.classList.contains('open')) renderHub();
+      }
+      document.querySelectorAll('[data-toggle-lang], [data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(syncCommentsLang, 0));
+      });
+
+      syncCommentsLang();
+      fetchPublicComments();
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
