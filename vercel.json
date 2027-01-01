@@ -2,7 +2,9 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/elenco", "destination": "/", "permanent": true },
-    { "source": "/elenco.html", "destination": "/", "permanent": true }
+    { "source": "/elenco.html", "destination": "/", "permanent": true },
+    { "source": "/capitulos-1-4", "destination": "/capitulo-1", "permanent": true },
+    { "source": "/capitulos-1-4.html", "destination": "/capitulo-1", "permanent": true }
   ],
   "headers": [
     {
