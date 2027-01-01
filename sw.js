@@ -1,0 +1,51 @@
+const CACHE_NAME = 'hf-reader-v1';
+const CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/capitulo-6',
+  '/capitulo-6.html',
+  '/manifest.webmanifest',
+  '/assets/en-cap05.js',
+  '/assets/en-cap06.js',
+  '/assets/icon-180.png',
+  '/assets/icon-192.png',
+  '/assets/icon-512.png',
+  '/assets/lottie.jpg',
+  '/assets/natalie.jpg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Nunca intercepta streams externos (YouTube, iTunes .m4a, Google Fonts, TVMaze)
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(req)
+      .then((resp) => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return resp;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
+  );
+});
