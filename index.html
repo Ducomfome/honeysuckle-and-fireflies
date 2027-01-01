@@ -147,13 +147,13 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .chapter-switcher {
-      display: inline-flex; align-items: center; gap: 0.28rem;
-      padding: 0.25rem; margin: 0 auto 1.1rem; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.24rem;
+      padding: 0.25rem; margin: 0 auto 1.1rem; border-radius: 22px; max-width: 100%;
       background: var(--surface); border: 1px solid var(--border-soft);
     }
     .ch-pill {
-      padding: 0.34rem 0.96rem; border-radius: 999px; text-decoration: none;
-      font-size: 0.78rem; font-weight: 600; color: var(--text-soft); transition: all 180ms ease;
+      padding: 0.3rem 0.76rem; border-radius: 999px; text-decoration: none;
+      font-size: 0.76rem; font-weight: 600; color: var(--text-soft); transition: all 180ms ease;
     }
     .ch-pill:hover { color: var(--text); }
     .ch-pill.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
@@ -492,7 +492,10 @@
       <div>
         <nav class="chapter-switcher" aria-label="Navegação">
           <a href="./index.html" class="ch-pill active" id="nav-cast">Início</a>
-          <a href="./capitulos-1-4.html" class="ch-pill" id="nav-c14">Cap. 1–4</a>
+          <a href="./capitulo-1.html" class="ch-pill" id="nav-c1">Cap. 1</a>
+          <a href="./capitulo-2.html" class="ch-pill" id="nav-c2">Cap. 2</a>
+          <a href="./capitulo-3.html" class="ch-pill" id="nav-c3">Cap. 3</a>
+          <a href="./capitulo-4.html" class="ch-pill" id="nav-c4">Cap. 4</a>
           <a href="./capitulo-5.html" class="ch-pill" id="nav-c5">Cap. 5</a>
           <a href="./capitulo-6.html" class="ch-pill" id="nav-c6">Cap. 6</a>
         </nav>
@@ -505,13 +508,13 @@
       <span class="au-kicker" id="au-kicker">Sobre o Universo Alternativo</span>
       <p class="au-desc" id="au-desc">Um universo alternativo de <em>Yellowjackets</em> em que o avião de 1996 nunca caiu. Anos depois, fugindo de um casamento abusivo em Nova Jersey sob uma tempestade de primavera, Natalie encontra abrigo na fazenda isolada de Lottie em Washington — entre madressilva, vaga-lumes e antigas amigas reencontrando o caminho umas das outras.</p>
       <div class="au-tags" id="au-tags"></div>
-      <p class="au-credit" id="au-credit">Baseado na obra original de <strong>downbadalien</strong> no <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Continuação em PT-BR &amp; EN.</p>
+      <p class="au-credit" id="au-credit">Baseado na obra original de <strong>downbadalien</strong> no <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Capítulos 1 a 6 em PT-BR &amp; EN.</p>
     </section>
 
     <div class="hero-cta-row">
-      <a href="./capitulos-1-4.html" class="cta-btn" id="top-cta-c14">Cap. 1–4 (AO3)</a>
-      <a href="./capitulo-5.html" class="cta-btn primary" id="top-cta-c5">Ler Capítulo 5 →</a>
-      <a href="./capitulo-6.html" class="cta-btn" id="top-cta-c6">Ler Capítulo 6 →</a>
+      <a href="./capitulo-1.html" class="cta-btn primary" id="top-cta-c1">Começar no Capítulo 1 →</a>
+      <a href="./capitulo-5.html" class="cta-btn" id="top-cta-c5">Capítulo 5</a>
+      <a href="./capitulo-6.html" class="cta-btn" id="top-cta-c6">Capítulo 6</a>
     </div>
 
     <p class="section-label" id="lbl-duo">Protagonistas</p>
@@ -586,9 +589,12 @@
     </div>
 
     <div class="cast-cta">
-      <a href="./capitulos-1-4.html" class="cta-btn" id="cta-c14">Resumo Cap. 1–4 (AO3)</a>
-      <a href="./capitulo-5.html" class="cta-btn primary" id="cta-c5">Ler Capítulo 5 →</a>
-      <a href="./capitulo-6.html" class="cta-btn" id="cta-c6">Ler Capítulo 6 →</a>
+      <a href="./capitulo-1.html" class="cta-btn primary" id="cta-c1">Cap. 1</a>
+      <a href="./capitulo-2.html" class="cta-btn" id="cta-c2">Cap. 2</a>
+      <a href="./capitulo-3.html" class="cta-btn" id="cta-c3">Cap. 3</a>
+      <a href="./capitulo-4.html" class="cta-btn" id="cta-c4">Cap. 4</a>
+      <a href="./capitulo-5.html" class="cta-btn" id="cta-c5">Cap. 5</a>
+      <a href="./capitulo-6.html" class="cta-btn" id="cta-c6">Cap. 6</a>
     </div>
   </main>
 
@@ -825,9 +831,12 @@
         document.title = 'Honeysuckle & Fireflies';
         document.querySelectorAll('[data-lang-opt]').forEach(el => el.classList.toggle('active', el.dataset.langOpt === curLang));
         document.getElementById('nav-cast').textContent = isEn ? 'Home' : 'Início';
-        document.getElementById('nav-c14').textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
-        document.getElementById('nav-c5').textContent = isEn ? 'Ch. 5' : 'Cap. 5';
-        document.getElementById('nav-c6').textContent = isEn ? 'Ch. 6' : 'Cap. 6';
+        for (let n = 1; n <= 6; n++) {
+          const ne = document.getElementById('nav-c' + n);
+          if (ne) ne.textContent = (isEn ? 'Ch. ' : 'Cap. ') + n;
+          const ce = document.getElementById('cta-c' + n);
+          if (ce) ce.textContent = (isEn ? 'Ch. ' : 'Cap. ') + n;
+        }
         document.getElementById('cast-title').textContent = 'Honeysuckle & Fireflies';
         document.getElementById('cast-sub').textContent = isEn
           ? 'Tap any Polaroid to enlarge the photo and read each character’s profile.'
@@ -837,16 +846,13 @@
           ? 'A <em>Yellowjackets</em> alternate universe where the 1996 plane never crashed. Years later, fleeing an abusive marriage in New Jersey through a spring storm, Natalie finds shelter on Lottie’s quiet farm in Washington—among honeysuckle, fireflies, and old teammates finding their way back to each other.'
           : 'Um universo alternativo de <em>Yellowjackets</em> em que o avião de 1996 nunca caiu. Anos depois, fugindo de um casamento abusivo em Nova Jersey sob uma tempestade de primavera, Natalie encontra abrigo na fazenda isolada de Lottie em Washington — entre madressilva, vaga-lumes e antigas amigas reencontrando o caminho umas das outras.';
         document.getElementById('au-credit').innerHTML = isEn
-          ? 'Inspired by <strong>downbadalien</strong>’s original work on <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Continuation in PT-BR &amp; EN.'
-          : 'Baseado na obra original de <strong>downbadalien</strong> no <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Continuação em PT-BR &amp; EN.';
-        document.getElementById('top-cta-c14').textContent = isEn ? 'Ch. 1–4 (AO3)' : 'Cap. 1–4 (AO3)';
-        document.getElementById('top-cta-c5').textContent = isEn ? 'Read Chapter 5 →' : 'Ler Capítulo 5 →';
-        document.getElementById('top-cta-c6').textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
+          ? 'Inspired by <strong>downbadalien</strong>’s original work on <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Chapters 1–6 in PT-BR &amp; EN.'
+          : 'Baseado na obra original de <strong>downbadalien</strong> no <a href="https://archiveofourown.org/works/65144356/chapters/167549194" target="_blank" rel="noopener noreferrer">AO3 ↗</a> · Capítulos 1 a 6 em PT-BR &amp; EN.';
+        document.getElementById('top-cta-c1').textContent = isEn ? 'Start Chapter 1 →' : 'Começar no Capítulo 1 →';
+        document.getElementById('top-cta-c5').textContent = isEn ? 'Chapter 5' : 'Capítulo 5';
+        document.getElementById('top-cta-c6').textContent = isEn ? 'Chapter 6' : 'Capítulo 6';
         document.getElementById('lbl-duo').textContent = isEn ? 'Leads' : 'Protagonistas';
         document.getElementById('lbl-rest').textContent = isEn ? 'Characters & Vibe' : 'Personagens & Vibe';
-        document.getElementById('cta-c14').textContent = isEn ? 'Ch. 1–4 Recap (AO3)' : 'Resumo Cap. 1–4 (AO3)';
-        document.getElementById('cta-c5').textContent = isEn ? 'Read Chapter 5 →' : 'Ler Capítulo 5 →';
-        document.getElementById('cta-c6').textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
         renderTags();
         if (lightbox.classList.contains('open') && lastBtn) fillLb(lastBtn);
         if (installSheet.classList.contains('open')) renderInstallGuide();
