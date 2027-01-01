@@ -2621,6 +2621,50 @@
     @media print {
       .ambient-btn, .ambient-pill { display: none !important; }
     }
+
+    /* Topo limpo: música logo abaixo da capa (sem faixa de cards dentro do capítulo) */
+    .hero {
+      padding-bottom: 1.05rem !important;
+    }
+    .mixtape-section {
+      margin: 0.35rem auto 2.35rem !important;
+    }
+    .mix-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .mix-amb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .mix-amb-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .mix-amb-pill.ambient-on {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      color: var(--accent);
+    }
+    .mix-amb-pill.ambient-on .amb-waves i {
+      opacity: 1;
+      animation: ambBar 1.15s ease-in-out infinite alternate;
+    }
+    .mix-amb-pill.ambient-on .amb-waves i:nth-child(2) { animation-delay: 0.22s; }
+    .mix-amb-pill.ambient-on .amb-waves i:nth-child(3) { animation-delay: 0.44s; }
   </style>
 </head>
 <body class="intro-locked">
@@ -2663,7 +2707,7 @@
         <p class="intro-work">Honeysuckle &amp; Fireflies</p>
         <span class="intro-rule" aria-hidden="true"></span>
         <h2 class="intro-title" id="intro-title">Capítulo 5: O Peso da Água Doce</h2>
-        <nav class="intro-switcher" aria-label="Capítulos"><a href="./index.html" class="ch-pill active">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill">Cap. 6</a></nav>
+        <nav class="intro-switcher" aria-label="Capítulos"><a href="./elenco.html" class="ch-pill">Elenco</a><a href="./index.html" class="ch-pill active">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill">Cap. 6</a></nav>
       </div>
 
       <div class="intro-collage">
@@ -2818,7 +2862,7 @@
   <!-- Capa limpa -->
   <section class="hero" id="topo">
     <p class="work-title">Honeysuckle &amp; Fireflies</p>
-    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./index.html" class="ch-pill active">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill">Cap. 6</a></nav>
+    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./elenco.html" class="ch-pill">Elenco</a><a href="./index.html" class="ch-pill active">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill">Cap. 6</a></nav>
     <h1 class="chapter-title">Capítulo 5: O Peso da Água Doce</h1>
     <p class="hero-meta">Yellowjackets AU · 12.304 palavras · ~56 min</p>
     <nav class="act-nav" aria-label="Atos do capítulo">
@@ -2830,61 +2874,12 @@
     </nav>
   </section>
 
-  <!-- Faixa de Polaroids com fotos reais do elenco -->
-  <section class="polaroid-strip-wrap" id="polaroid-strip" aria-label="Polaroids das personagens">
-    <div class="polaroid-strip">
-      <button type="button" class="polaroid" style="--rot:-2.4deg;--tape-rot:-3deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" data-lb-name="Natalie" data-lb-num="#7" aria-label="Ampliar foto de Natalie">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963683.jpg" alt="Natalie Scatorccio" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/natalie.jpg';" />
-        <span class="polaroid-cap"><span class="polaroid-name">Natalie</span><span class="polaroid-num">#7</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:2.1deg;--tape-rot:2.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" data-lb-name="Lottie" data-lb-num="#5" aria-label="Ampliar foto de Lottie">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963692.jpg" alt="Lottie Matthews" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/lottie.jpg';" />
-        <span class="polaroid-cap"><span class="polaroid-name">Lottie</span><span class="polaroid-num">#5</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:-1.6deg;--tape-rot:2deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963681.jpg" data-lb-name="Taissa" data-lb-num="#8" aria-label="Ampliar foto de Taissa">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963681.jpg" alt="Taissa Turner" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Taissa</span><span class="polaroid-num">#8</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:2.6deg;--tape-rot:-2deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/459/1148896.jpg" data-lb-name="Van" data-lb-num="#1" aria-label="Ampliar foto de Van">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/459/1148896.jpg" alt="Van Palmer" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Van</span><span class="polaroid-num">#1</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:-2.8deg;--tape-rot:3deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963680.jpg" data-lb-name="Shauna" data-lb-num="#6" aria-label="Ampliar foto de Shauna">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963680.jpg" alt="Shauna Shipman" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Shauna</span><span class="polaroid-num">#6</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:1.7deg;--tape-rot:-3.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963687.jpg" data-lb-name="Jackie" data-lb-num="#9" aria-label="Ampliar foto de Jackie">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963687.jpg" alt="Jackie Taylor" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Jackie</span><span class="polaroid-num">#9</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:-1.9deg;--tape-rot:1.8deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/385/963685.jpg" data-lb-name="Misty" data-lb-num="FBI" aria-label="Ampliar foto de Misty">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/385/963685.jpg" alt="Misty Quigley" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Misty</span><span class="polaroid-num">FBI</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:2.3deg;--tape-rot:-2.5deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/453/1133985.jpg" data-lb-name="Travis" data-lb-num="NJ" aria-label="Ampliar foto de Travis">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/453/1133985.jpg" alt="Travis Martinez" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Travis</span><span class="polaroid-num">NJ</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:-2.1deg;--tape-rot:2.8deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/445/1112893.jpg" data-lb-name="Akilah" data-lb-num="#11" aria-label="Ampliar foto de Akilah">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/445/1112893.jpg" alt="Akilah" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Akilah</span><span class="polaroid-num">#11</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:2.0deg;--tape-rot:-2.2deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/143/357831.jpg" data-lb-name="Laura Lee" data-lb-num="#2" aria-label="Ampliar foto de Laura Lee">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/143/357831.jpg" alt="Laura Lee" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Laura Lee</span><span class="polaroid-num">#2</span></span>
-      </button>
-      <button type="button" class="polaroid" style="--rot:-1.7deg;--tape-rot:2.4deg" data-lb-src="https://static.tvmaze.com/uploads/images/original_untouched/230/575955.jpg" data-lb-name="Mari" data-lb-num="#10" aria-label="Ampliar foto de Mari">
-        <img class="polaroid-img" src="https://static.tvmaze.com/uploads/images/original_untouched/230/575955.jpg" alt="Mari Ibarra" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
-        <span class="polaroid-cap"><span class="polaroid-name">Mari</span><span class="polaroid-num">#10</span></span>
-      </button>
-    </div>
-  </section>
   <!-- Seção dedicada: Mixtape '96 com áudio real -->
   <section class="mixtape-section" id="mixtape" aria-label="Mixtape 96 da Nat">
     <div class="mixtape-deck" id="mixtape-deck">
       <div class="mix-head">
         <h2 class="mix-title">Mixtape '96</h2>
-        <span class="mix-sub">NAT #7 · SIDE A</span>
+        <div class="mix-head-right"><button type="button" class="mix-amb-pill" id="mix-ambient-btn" data-toggle-ambient aria-pressed="false"><span class="amb-waves" aria-hidden="true"><i></i><i></i><i></i></span><span id="mix-amb-label">Som Ambiente</span></button><span class="mix-sub">NAT #7 · SIDE A</span></div>
       </div>
 
       <div class="mix-stage">
@@ -3316,7 +3311,7 @@
   <footer class="chapter-end">
     <p class="end-mark">Fim do Capítulo 5</p>
     <div class="end-actions">
-      <a href="./capitulo-6.html" class="end-btn">Ler Capítulo 6 →</a>
+      <a href="./elenco.html" class="end-btn">Elenco</a><a href="./capitulo-6.html" class="end-btn">Ler Capítulo 6 →</a>
       <a href="#topo" class="end-btn">Topo</a>
       <button type="button" class="end-btn" id="replay-intro-btn">Abertura</button>
     </div>
@@ -3646,18 +3641,19 @@
         }, 500);
       }
       function reopenIntro() {
+        if (!introStage) return;
         introStage.classList.remove('gone', 'closing');
         introStage.scrollTop = 0;
         body.classList.add('intro-locked');
       }
-      if (state.scrollPct >= 4 && state.scrollPct <= 96 && state.scrollY > 320) {
+      if (introResumeBtn && state.scrollPct >= 4 && state.scrollPct <= 96 && state.scrollY > 320) {
         introResumeBtn.textContent = 'Continuar (' + state.scrollPct + '%)';
         introResumeBtn.classList.add('visible');
         introResumeBtn.addEventListener('click', () => closeIntro(state.scrollY));
       }
-      document.getElementById('enter-chapter-btn').addEventListener('click', () => closeIntro(0));
-      document.getElementById('intro-skip-btn').addEventListener('click', () => closeIntro(0));
-      document.getElementById('replay-intro-btn').addEventListener('click', reopenIntro);
+      const _enterBtn = document.getElementById('enter-chapter-btn'); if (_enterBtn) _enterBtn.addEventListener('click', () => closeIntro(0));
+      const _skipBtn = document.getElementById('intro-skip-btn'); if (_skipBtn) _skipBtn.addEventListener('click', () => closeIntro(0));
+      const _replayBtn = document.getElementById('replay-intro-btn'); if (_replayBtn) _replayBtn.addEventListener('click', reopenIntro);
 
       /* ---------- Mixtape '96 (YouTube completo + fallback prévia .m4a) ---------- */
       const TRACKS = [{"artist":"Hole","dur":210,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/7f/b2/1c7fb226-a92f-37b6-1340-2d8e84e6a8c1/mzaf_4245308207088709241.plus.aac.p.m4a","actLabel":"","num":"01","yt":"cH_rfGBwamc","title":"Violet","ext":"https://music.youtube.com/watch?v=cH_rfGBwamc"},{"artist":"PJ Harvey","dur":195,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/04/2e/ae042e17-8d3d-eb63-bb62-d31085bae82e/mzaf_15941729863414158524.plus.aac.p.m4a","actLabel":"","num":"02","yt":"BtLLzAaNrcE","title":"Down by the Water","ext":"https://music.youtube.com/watch?v=BtLLzAaNrcE"},{"artist":"Portishead","dur":212,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a","actLabel":"","num":"03","yt":"4qQyUi4zfDs","title":"Glory Box","ext":"https://music.youtube.com/watch?v=4qQyUi4zfDs"},{"artist":"The Smashing Pumpkins","dur":240,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/dd/f7/c2ddf7dd-f8d5-18ee-0ea1-658a7441145b/mzaf_5814503050448650956.plus.aac.p.m4a","actLabel":"","num":"04","yt":"xmUZ6nCFNoU","title":"Today","ext":"https://music.youtube.com/watch?v=xmUZ6nCFNoU"},{"artist":"Nirvana","dur":231,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a","actLabel":"","num":"05","yt":"4VxdufqB9zg","title":"Something in the Way","ext":"https://music.youtube.com/watch?v=4VxdufqB9zg"},{"artist":"Kleenex / Liliput","dur":182,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/00/ac/4e/00ac4ed9-395f-6f92-deb5-1adcf99ab818/mzaf_2514770197902099696.plus.aac.p.m4a","actLabel":"","num":"06","yt":"HqAmC5NZbZg","title":"Ain\u0027t You","ext":"https://music.youtube.com/watch?v=HqAmC5NZbZg"},{"artist":"Elliott Smith","dur":202,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/1b/27/c01b278d-2647-bd6c-f4c7-1b8a9a94b3ba/mzaf_17346331277540167406.plus.aac.p.m4a","actLabel":"","num":"07","yt":"nwzMkPfQjRQ","title":"Waltz #1","ext":"https://music.youtube.com/watch?v=nwzMkPfQjRQ"},{"artist":"Sophie Thatcher","dur":213,"act":0,"audio":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/67/0e/10670e02-2a5d-24c2-2154-7624cf64c2b7/mzaf_11145866784585108055.plus.aac.p.m4a","actLabel":"","num":"08","yt":"VHgQp_SCDNQ","title":"Pivot \u0026 Scrape","ext":"https://music.youtube.com/watch?v=VHgQp_SCDNQ"}];
@@ -3947,7 +3943,7 @@
         if (!mixSection) return;
         const rect = mixSection.getBoundingClientRect();
         const offScreen = rect.bottom < 0 || rect.top > window.innerHeight;
-        const showMini = isPlayingNow && offScreen && introStage.classList.contains('gone');
+        const showMini = isPlayingNow && offScreen && (!introStage || introStage.classList.contains('gone'));
         miniPlayer.classList.toggle('visible', showMini);
         if (typeof updateAmbientPill === 'function') updateAmbientPill(showMini);
       }
@@ -4421,8 +4417,9 @@
         }
         document.querySelectorAll('.ch-pill').forEach(a => {
           const href = a.getAttribute('href') || '';
-          const num = href.indexOf('capitulo-6') !== -1 ? '6' : '5';
-          a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + num;
+          if (href.indexOf('elenco') !== -1) a.textContent = isEn ? 'Cast' : 'Elenco';
+          else if (href.indexOf('capitulo-6') !== -1) a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '6';
+          else a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '5';
         });
 
         // Topbar e dock mobile
@@ -4489,6 +4486,7 @@
           const href = btn.getAttribute('href') || '';
           if (btn.id === 'replay-intro-btn') btn.textContent = isEn ? 'Intro' : 'Abertura';
           else if (href === '#topo') btn.textContent = isEn ? 'Top' : 'Topo';
+          else if (href.indexOf('elenco') !== -1) btn.textContent = isEn ? 'Cast' : 'Elenco';
           else if (href.indexOf('capitulo-6') !== -1) btn.textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
           else if (href.indexOf('index.html') !== -1) btn.textContent = isEn ? '← Chapter 5' : '← Capítulo 5';
         });
@@ -5462,7 +5460,7 @@
 
       function updateAmbientPill(miniVisible) {
         if (!ambPill) return;
-        const show = ambOn && !isPlayingNow && !miniVisible && introStage.classList.contains('gone');
+        const show = ambOn && !isPlayingNow && !miniVisible && (!introStage || introStage.classList.contains('gone'));
         ambPill.classList.toggle('visible', show);
         if (ambPillLbl) ambPillLbl.textContent = getSceneMood(ambActIdx);
       }
@@ -5476,6 +5474,13 @@
         }
         if (ambTopLbl) ambTopLbl.textContent = isEn ? 'Ambient' : 'Ambiente';
         if (ambSetLbl) ambSetLbl.textContent = isEn ? 'Ambient Score' : 'Som Ambiente';
+        const mixAmbBtn = document.getElementById('mix-ambient-btn');
+        const mixAmbLbl = document.getElementById('mix-amb-label');
+        if (mixAmbBtn) {
+          mixAmbBtn.classList.toggle('ambient-on', ambOn);
+          mixAmbBtn.setAttribute('aria-pressed', String(ambOn));
+        }
+        if (mixAmbLbl) mixAmbLbl.textContent = isEn ? 'Ambient Score' : 'Som Ambiente';
         if (ambSetBtn) {
           ambSetBtn.classList.toggle('ambient-on', ambOn);
           ambSetBtn.setAttribute('aria-pressed', String(ambOn));
