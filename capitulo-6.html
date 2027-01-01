@@ -2919,9 +2919,9 @@
   <!-- Capa limpa -->
   <section class="hero" id="topo">
     <p class="work-title">Honeysuckle &amp; Fireflies</p>
-    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./elenco.html" class="ch-pill">Elenco</a><a href="./capitulos-1-4.html" class="ch-pill">Cap. 1–4</a><a href="./index.html" class="ch-pill">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill active">Cap. 6</a></nav>
+    <nav class="chapter-switcher" aria-label="Capítulos"><a href="./index.html" class="ch-pill">Início</a><a href="./capitulos-1-4.html" class="ch-pill">Cap. 1–4</a><a href="./capitulo-5.html" class="ch-pill">Cap. 5</a><a href="./capitulo-6.html" class="ch-pill active">Cap. 6</a></nav>
     <h1 class="chapter-title">Capítulo 6: Onde a Madressilva Abre</h1>
-    <p class="hero-meta">Yellowjackets AU · 12.384 palavras · ~57 min</p>
+    <p class="hero-meta">12.384 palavras · ~57 min</p>
   </section>
 
   <!-- Seção dedicada: Mixtape '96 com áudio real -->
@@ -3409,7 +3409,7 @@
   <footer class="chapter-end">
     <p class="end-mark">Fim do Capítulo 6</p>
     <div class="end-actions">
-      <a href="./elenco.html" class="end-btn">Elenco</a><a href="./index.html" class="end-btn">← Capítulo 5</a>
+      <a href="./index.html" class="end-btn">Início</a><a href="./capitulo-5.html" class="end-btn">← Capítulo 5</a>
       <a href="#topo" class="end-btn">Topo</a>
 
     </div>
@@ -4489,7 +4489,7 @@
         const heroMetaEl = document.querySelector('.hero-meta');
         if (heroMetaEl) {
           heroMetaEl.textContent = isEn
-            ? ('Yellowjackets AU · ' + EN_DATA.words + ' words · ~' + EN_DATA.readMin + ' min')
+            ? (EN_DATA.words + ' words · ~' + EN_DATA.readMin + ' min')
             : ptSnap.heroMeta;
         }
 
@@ -4515,10 +4515,10 @@
         }
         document.querySelectorAll('.ch-pill').forEach(a => {
           const href = a.getAttribute('href') || '';
-          if (href.indexOf('elenco') !== -1) a.textContent = isEn ? 'Cast' : 'Elenco';
-          else if (href.indexOf('capitulos-1-4') !== -1) a.textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
-          else if (href.indexOf('capitulo-6') !== -1) a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '6';
-          else a.textContent = (isEn ? 'Ch. ' : 'Cap. ') + '5';
+          if (href.indexOf('capitulos-1-4') !== -1) a.textContent = isEn ? 'Ch. 1–4' : 'Cap. 1–4';
+          else if (href.indexOf('capitulo-5') !== -1) a.textContent = isEn ? 'Ch. 5' : 'Cap. 5';
+          else if (href.indexOf('capitulo-6') !== -1) a.textContent = isEn ? 'Ch. 6' : 'Cap. 6';
+          else a.textContent = isEn ? 'Home' : 'Início';
         });
 
         // Topbar e dock mobile
@@ -4585,10 +4585,10 @@
           const href = btn.getAttribute('href') || '';
           if (btn.id === 'replay-intro-btn') btn.textContent = isEn ? 'Intro' : 'Abertura';
           else if (href === '#topo') btn.textContent = isEn ? 'Top' : 'Topo';
-          else if (href.indexOf('elenco') !== -1) btn.textContent = isEn ? 'Cast' : 'Elenco';
           else if (href.indexOf('capitulos-1-4') !== -1) btn.textContent = isEn ? '← Ch. 1–4' : '← Cap. 1–4';
           else if (href.indexOf('capitulo-6') !== -1) btn.textContent = isEn ? 'Read Chapter 6 →' : 'Ler Capítulo 6 →';
-          else if (href.indexOf('index.html') !== -1) btn.textContent = isEn ? '← Chapter 5' : '← Capítulo 5';
+          else if (href.indexOf('capitulo-5') !== -1) btn.textContent = isEn ? '← Chapter 5' : '← Capítulo 5';
+          else if (href.indexOf('index.html') !== -1) btn.textContent = isEn ? 'Home' : 'Início';
         });
 
         // Sheets (Atos & Ajustes)
