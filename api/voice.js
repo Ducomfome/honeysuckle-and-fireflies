@@ -7,13 +7,11 @@ const ALLOWED_CHAPTERS = new Set(['1', '2', '3', '4', '5', '6']);
 const ALLOWED_LANGS = new Set(['pt', 'en']);
 const PARA_RE = /^p-\d{1,4}$/;
 
-const TTS_MODEL = 'eleven_flash_v2_5';
+const TTS_MODEL = 'eleven_v4';
 const TTS_FORMAT = 'mp3_44100_128';
 const VOICE_SETTINGS = {
-  stability: 0.45,
-  similarity_boost: 0.8,
-  style: 0.25,
-  use_speaker_boost: true
+  stability: 0.0,
+  similarity_boost: 0.86
 };
 
 function jsonResp(data, status = 200) {
@@ -58,7 +56,7 @@ export async function GET(request) {
     .update(`${voiceId}|${TTS_MODEL}|${lang}|${spokenText}`)
     .digest('hex')
     .slice(0, 8);
-  const pathname = `voices/v1/ch-${ch}/${p}-${lang}-${entry.s}-${hash8}.mp3`;
+  const pathname = `voices/v2/ch-${ch}/${p}-${lang}-${entry.s}-${hash8}.mp3`;
 
   // 1) Serve from permanent Vercel Blob cache (0 ElevenLabs credits spent)
   try {
