@@ -2215,6 +2215,69 @@
       margin: -0.95em 0 1.35em;
       justify-content: flex-start;
     }
+    .para-meta-bar.has-voice .para-trigger {
+      opacity: 0.55;
+    }
+    .voice-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      height: 25px;
+      padding: 0 0.62rem 0 0.48rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--vc, var(--accent)) 36%, var(--border-soft));
+      background: color-mix(in srgb, var(--vc, var(--accent)) 10%, var(--surface));
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .voice-play-btn:hover,
+    .voice-play-btn:focus-visible {
+      border-color: var(--vc, var(--accent));
+      color: var(--text);
+      background: color-mix(in srgb, var(--vc, var(--accent)) 18%, var(--surface));
+    }
+    .voice-play-btn:active { transform: scale(0.96); }
+    .voice-play-btn .v-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--vc, var(--accent));
+      flex-shrink: 0;
+    }
+    .voice-play-btn .v-ico {
+      font-size: 0.62rem;
+      line-height: 1;
+      opacity: 0.9;
+    }
+    .voice-play-btn.loading {
+      border-color: var(--vc, var(--accent));
+      color: var(--text);
+    }
+    .voice-play-btn.loading .v-dot {
+      animation: voicePulse 0.75s ease-in-out infinite alternate;
+    }
+    .voice-play-btn.playing {
+      border-color: var(--vc, var(--accent));
+      background: color-mix(in srgb, var(--vc, var(--accent)) 24%, var(--surface));
+      color: var(--text);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--vc, var(--accent)) 28%, transparent);
+    }
+    .voice-play-btn.playing .v-dot {
+      animation: voicePulse 0.55s ease-in-out infinite alternate;
+    }
+    @keyframes voicePulse {
+      from { transform: scale(0.8); opacity: 0.45; }
+      to   { transform: scale(1.25); opacity: 1; }
+    }
+    @media print {
+      .voice-play-btn { display: none !important; }
+    }
     .para-trigger {
       display: inline-flex;
       align-items: center;
@@ -3565,6 +3628,7 @@
     <div class="citem-list" id="hub-list"></div>
   </aside>
   <script src="./assets/en-cap03.js"></script>
+  <script src="./assets/voices-cap03.js"></script>
   <script>
     (function () {
       const STORAGE_KEY = 'hf_cap03_reader_v1';
@@ -4517,6 +4581,7 @@
         });
 
         onScroll();
+        if (typeof stopVoiceLine === 'function') stopVoiceLine();
         if (!silent) showToast(isEn ? 'English (US)' : 'Português (BR)');
       }
 
@@ -4622,6 +4687,121 @@
         metaBars[pid] = bar;
       });
 
+      /* ---------- Vozes das Personagens (ElevenLabs + Cache Blob) ---------- */
+      const VOICE_MAP = window.__HF_VOICES || {};
+      const VOICE_META = {
+        lottie:    { label: 'Lottie',    color: '#eab308' },
+        natalie:   { label: 'Natalie',   color: '#38bdf8' },
+        taissa:    { label: 'Taissa',    color: '#a78bfa' },
+        van:       { label: 'Van',       color: '#fb923c' },
+        shauna:    { label: 'Shauna',    color: '#f43f5e' },
+        jackie:    { label: 'Jackie',    color: '#f472b6' },
+        misty:     { label: 'Misty',     color: '#facc15' },
+        travis:    { label: 'Travis',    color: '#94a3b8' },
+        akilah:    { label: 'Akilah',    color: '#34d399' },
+        laura_lee: { label: 'Laura Lee', color: '#fde68a' },
+        mari:      { label: 'Mari',      color: '#2dd4bf' }
+      };
+      const voiceAudio = new Audio();
+      voiceAudio.preload = 'none';
+      const voiceBlobCache = new Map();
+      const voiceBtns = {};
+      let activeVoicePid = '';
+      let activeVoiceReqId = 0;
+
+      function setVoiceBtnState(pid, state) {
+        const btn = voiceBtns[pid];
+        if (!btn) return;
+        const sp = VOICE_MAP[pid];
+        const info = VOICE_META[sp] || { label: sp || '', color: '#eab308' };
+        btn.classList.toggle('loading', state === 'loading');
+        btn.classList.toggle('playing', state === 'playing');
+        btn.setAttribute('aria-pressed', String(state === 'playing'));
+        const ico = btn.querySelector('.v-ico');
+        if (ico) ico.textContent = state === 'playing' ? '■' : (state === 'loading' ? '…' : '▶');
+        const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+        btn.setAttribute('aria-label', (state === 'playing' ? (isEn ? 'Stop ' : 'Parar ') : (isEn ? 'Listen to ' : 'Ouvir ')) + info.label);
+      }
+
+      function stopVoiceLine() {
+        activeVoiceReqId++;
+        const prev = activeVoicePid;
+        activeVoicePid = '';
+        try { voiceAudio.pause(); voiceAudio.currentTime = 0; } catch (e) {}
+        if (prev) setVoiceBtnState(prev, 'idle');
+        if (typeof duckAmbient === 'function') duckAmbient(false);
+      }
+
+      voiceAudio.addEventListener('ended', () => {
+        const prev = activeVoicePid;
+        activeVoicePid = '';
+        if (prev) setVoiceBtnState(prev, 'idle');
+        if (typeof duckAmbient === 'function') duckAmbient(false);
+      });
+      voiceAudio.addEventListener('error', () => {
+        if (!activeVoicePid) return;
+        const prev = activeVoicePid;
+        activeVoicePid = '';
+        setVoiceBtnState(prev, 'idle');
+        if (typeof duckAmbient === 'function') duckAmbient(false);
+      });
+
+      async function toggleVoiceLine(pid) {
+        const sp = VOICE_MAP[pid];
+        if (!sp) return;
+        const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+        if (activeVoicePid === pid) {
+          stopVoiceLine();
+          return;
+        }
+        stopVoiceLine();
+        if (!isOnline && sp !== 'laura_lee') {
+          showToast(isEn ? 'Voices need internet connection' : 'As vozes precisam de conexão com a internet');
+          return;
+        }
+
+        // Pausa a Mixtape '96 e reduz suavemente o Som Ambiente durante a fala
+        try {
+          if (typeof mode !== 'undefined' && mode === 'yt' && ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+          }
+          if (typeof audio !== 'undefined' && audio && !audio.paused) audio.pause();
+        } catch (e) {}
+        if (typeof duckAmbient === 'function') duckAmbient(true);
+
+        const lang = isEn ? 'en' : 'pt';
+        const cacheKey = CH_NUM + ':' + pid + ':' + lang;
+        const myReq = activeVoiceReqId;
+        activeVoicePid = pid;
+        setVoiceBtnState(pid, 'loading');
+
+        try {
+          let blobUrl = voiceBlobCache.get(cacheKey);
+          if (!blobUrl) {
+            const url = (sp === 'laura_lee')
+              ? ('./assets/voices/laura_lee/ch' + CH_NUM + '-' + pid + '-' + lang + '.mp3')
+              : ('/api/voice?ch=' + CH_NUM + '&p=' + encodeURIComponent(pid) + '&lang=' + lang);
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const blob = await resp.blob();
+            if (myReq !== activeVoiceReqId) return;
+            blobUrl = URL.createObjectURL(blob);
+            voiceBlobCache.set(cacheKey, blobUrl);
+          }
+          if (myReq !== activeVoiceReqId) return;
+          voiceAudio.src = blobUrl;
+          await voiceAudio.play();
+          if (myReq !== activeVoiceReqId) return;
+          setVoiceBtnState(pid, 'playing');
+        } catch (err) {
+          if (myReq !== activeVoiceReqId) return;
+          activeVoicePid = '';
+          setVoiceBtnState(pid, 'idle');
+          if (typeof duckAmbient === 'function') duckAmbient(false);
+          showToast(isEn ? 'Could not play voice right now' : 'Não foi possível tocar esta fala agora');
+        }
+      }
+
       function renderParaDecorations() {
         const isEn = curLang === 'en';
         let totalCount = publicComments.length;
@@ -4629,6 +4809,7 @@
           const pid = p.dataset.pId;
           const mk = allMarks[markKey(pid)];
           const cs = commentsForPara(pid);
+          const vSp = VOICE_MAP[pid];
           if (mk) {
             p.setAttribute('data-hl-color', mk.color || 'gold');
             totalCount++;
@@ -4638,8 +4819,37 @@
           const bar = metaBars[pid];
           if (!bar) return;
           bar.textContent = '';
-          const hasAny = Boolean(mk || cs.length);
+          const hasAny = Boolean(mk || cs.length || vSp);
           bar.classList.toggle('has-content', hasAny);
+          bar.classList.toggle('has-voice', Boolean(vSp));
+
+          if (vSp) {
+            const vInfo = VOICE_META[vSp] || { label: vSp, color: '#eab308' };
+            const vBtn = document.createElement('button');
+            vBtn.type = 'button';
+            vBtn.className = 'voice-play-btn';
+            vBtn.style.setProperty('--vc', vInfo.color);
+            vBtn.dataset.voicePid = pid;
+            const dot = document.createElement('span');
+            dot.className = 'v-dot';
+            vBtn.appendChild(dot);
+            const ico = document.createElement('span');
+            ico.className = 'v-ico';
+            ico.setAttribute('aria-hidden', 'true');
+            ico.textContent = '▶';
+            vBtn.appendChild(ico);
+            const lbl = document.createElement('span');
+            lbl.textContent = vInfo.label;
+            vBtn.appendChild(lbl);
+            vBtn.addEventListener('click', () => toggleVoiceLine(pid));
+            bar.appendChild(vBtn);
+            voiceBtns[pid] = vBtn;
+            if (activeVoicePid === pid) {
+              setVoiceBtnState(pid, voiceAudio.paused ? 'loading' : 'playing');
+            } else {
+              vBtn.setAttribute('aria-label', (isEn ? 'Listen to ' : 'Ouvir ') + vInfo.label);
+            }
+          }
 
           if (mk) {
             const chip = document.createElement('button');
@@ -5605,6 +5815,15 @@
         if (!silent) showToast(curLang === 'en' ? 'Ambient score off' : 'Som ambiente desligado');
       }
 
+      let ambDucked = false;
+      function duckAmbient(on) {
+        ambDucked = Boolean(on);
+        if (ambOn && ambCtx && ambMaster) {
+          const scale = ambDucked ? 0.18 : 1.0;
+          ambMaster.gain.setTargetAtTime(Math.max(0.0001, (ambVol / 100) * 0.90 * scale), ambCtx.currentTime, 0.22);
+        }
+      }
+
       function toggleAmbient() {
         if (ambOn) stopAmbient(false);
         else startAmbient();
@@ -5632,7 +5851,8 @@
           if (ambVolVal) ambVolVal.textContent = ambVol + '%';
           try { localStorage.setItem(AMB_VOL_KEY, String(ambVol)); } catch (e) {}
           if (ambOn && ambCtx && ambMaster) {
-            ambMaster.gain.setTargetAtTime(Math.max(0.0001, (ambVol / 100) * 0.90), ambCtx.currentTime, 0.12);
+            const scale = ambDucked ? 0.18 : 1.0;
+            ambMaster.gain.setTargetAtTime(Math.max(0.0001, (ambVol / 100) * 0.90 * scale), ambCtx.currentTime, 0.12);
           }
         });
       }

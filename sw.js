@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hf-reader-v8';
+const CACHE_NAME = 'hf-reader-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -21,6 +21,12 @@ const CORE_ASSETS = [
   '/assets/en-cap04.js',
   '/assets/en-cap05.js',
   '/assets/en-cap06.js',
+  '/assets/voices-cap01.js',
+  '/assets/voices-cap02.js',
+  '/assets/voices-cap03.js',
+  '/assets/voices-cap04.js',
+  '/assets/voices-cap05.js',
+  '/assets/voices-cap06.js',
   '/assets/icon-180.png',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
