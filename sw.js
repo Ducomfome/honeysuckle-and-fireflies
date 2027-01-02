@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hf-reader-v6';
+const CACHE_NAME = 'hf-reader-v8';
 const CORE_ASSETS = [
   '/',
   '/index.html',

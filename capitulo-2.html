@@ -4990,7 +4990,7 @@
       fetchPublicComments();
 
       /* ---------- Som Ambiente Reativo à Rolagem (Web Audio API) ---------- */
-      const AMB_VOL_KEY = 'hf_amb_vol_v2';
+      const AMB_VOL_KEY = 'hf_amb_vol_v3';
       const AMBIENT_SCENES = (() => {
         const sStorm = { moodPt: 'Tempestade de primavera', moodEn: 'Spring storm', cutoff: 760, tempoMs: 4500, texType: 'bandpass', texFreq: 1120, texGain: 0.038, chords: [[130.81, 155.56, 196.00, 233.08],[103.83, 155.56, 196.00, 261.63],[174.61, 207.65, 261.63, 311.13],[196.00, 233.08, 261.63, 349.23]], scale: [392.00, 466.16, 523.25, 587.33, 622.25, 783.99] };
         const sWarm  = { moodPt: 'Abrigo & chá quente', moodEn: 'Shelter & warm tea', cutoff: 940, tempoMs: 4300, texType: 'lowpass', texFreq: 420, texGain: 0.032, chords: [[146.83, 220.00, 277.18, 329.63],[123.47, 185.00, 220.00, 293.66],[196.00, 246.94, 293.66, 369.99],[220.00, 277.18, 329.63, 369.99]], scale: [440.00, 493.88, 554.37, 659.25, 739.99, 880.00] };
@@ -5186,7 +5186,9 @@
       let ambChordIdx = 0;
       let ambVol = (() => {
         try {
-          const v = Number(localStorage.getItem(AMB_VOL_KEY));
+          const raw = localStorage.getItem(AMB_VOL_KEY);
+          if (raw === null || raw === '') return 75;
+          const v = Number(raw);
           return isFinite(v) && v >= 0 && v <= 100 ? v : 75;
         } catch (e) { return 75; }
       })();
@@ -5449,6 +5451,12 @@
         }
 
         ambOn = true;
+        if (ambVol <= 0) {
+          ambVol = 75;
+          if (ambVolEl) ambVolEl.value = '75';
+          if (ambVolVal) ambVolVal.textContent = '75%';
+          try { localStorage.setItem(AMB_VOL_KEY, '75'); } catch (e) {}
+        }
         const now = ambCtx.currentTime;
         const targetGain = Math.max(0.0001, (ambVol / 100) * 0.90);
         ambMaster.gain.cancelScheduledValues(now);
