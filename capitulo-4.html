@@ -4783,8 +4783,8 @@
           let blobUrl = voiceBlobCache.get(cacheKey);
           if (!blobUrl) {
             const url = (sp === 'laura_lee')
-              ? ('./assets/voices/laura_lee/ch' + CH_NUM + '-' + pid + '-' + lang + '.mp3')
-              : ('/api/voice?ch=' + CH_NUM + '&p=' + encodeURIComponent(pid) + '&lang=' + lang);
+              ? ('./assets/voices/laura_lee/ch' + CH_NUM + '-' + pid + '-' + lang + '.mp3?v=2')
+              : ('/api/voice?ch=' + CH_NUM + '&p=' + encodeURIComponent(pid) + '&lang=' + lang + '&v=3');
             const resp = await fetch(url);
             if (!resp.ok) throw new Error('HTTP ' + resp.status);
             const blob = await resp.blob();
@@ -5318,201 +5318,64 @@
       syncCommentsLang();
       fetchPublicComments();
 
-      /* ---------- Som Ambiente Reativo à Rolagem (Web Audio API) ---------- */
+      /* ---------- Som Ambiente Real (Loops MP3 de Estúdio — Sem Música) ---------- */
       const AMB_VOL_KEY = 'hf_amb_vol_v3';
+      const AMB_VER = '?v=1';
       const AMBIENT_SCENES = (() => {
-        const sStorm = { moodPt: 'Tempestade de primavera', moodEn: 'Spring storm', cutoff: 760, tempoMs: 4500, texType: 'bandpass', texFreq: 1120, texGain: 0.038, chords: [[130.81, 155.56, 196.00, 233.08],[103.83, 155.56, 196.00, 261.63],[174.61, 207.65, 261.63, 311.13],[196.00, 233.08, 261.63, 349.23]], scale: [392.00, 466.16, 523.25, 587.33, 622.25, 783.99] };
-        const sWarm  = { moodPt: 'Abrigo & chá quente', moodEn: 'Shelter & warm tea', cutoff: 940, tempoMs: 4300, texType: 'lowpass', texFreq: 420, texGain: 0.032, chords: [[146.83, 220.00, 277.18, 329.63],[123.47, 185.00, 220.00, 293.66],[196.00, 246.94, 293.66, 369.99],[220.00, 277.18, 329.63, 369.99]], scale: [440.00, 493.88, 554.37, 659.25, 739.99, 880.00] };
-        const sFarm  = { moodPt: 'Manhã na fazenda', moodEn: 'Morning on the farm', cutoff: 1320, tempoMs: 3900, texType: 'bandpass', texFreq: 760, texGain: 0.036, chords: [[196.00, 246.94, 293.66, 369.99],[164.81, 246.94, 293.66, 369.99],[130.81, 196.00, 246.94, 329.63],[146.83, 220.00, 246.94, 329.63]], scale: [493.88, 587.33, 659.25, 739.99, 880.00, 987.77] };
-        const sQuiet = { moodPt: 'Corredor em silêncio', moodEn: 'Quiet hallway', cutoff: 660, tempoMs: 4700, texType: 'lowpass', texFreq: 320, texGain: 0.036, chords: [[110.00, 164.81, 196.00, 246.94],[174.61, 220.00, 261.63, 329.63],[146.83, 220.00, 261.63, 349.23],[164.81, 196.00, 246.94, 329.63]], scale: [392.00, 440.00, 493.88, 523.25, 659.25, 783.99] };
-        const sRoad  = { moodPt: 'Estrada em Lucille', moodEn: 'Driving Lucille', cutoff: 1120, tempoMs: 4000, texType: 'bandpass', texFreq: 600, texGain: 0.034, chords: [[164.81, 246.94, 293.66, 369.99],[130.81, 196.00, 246.94, 329.63],[196.00, 246.94, 293.66, 369.99],[146.83, 220.00, 293.66, 329.63]], scale: [493.88, 587.33, 659.25, 739.99, 880.00, 987.77] };
-        const sDusk  = { moodPt: 'Varanda & vaga-lumes', moodEn: 'Porch & fireflies', cutoff: 1180, tempoMs: 4100, texType: 'bandpass', texFreq: 560, texGain: 0.028, chords: [[220.00, 277.18, 329.63, 415.30],[185.00, 220.00, 277.18, 329.63],[146.83, 220.00, 277.18, 369.99],[164.81, 246.94, 277.18, 329.63]], scale: [554.37, 659.25, 739.99, 830.61, 987.77, 1108.73] };
-        const sDiner = { moodPt: 'Lanchonete da Diane', moodEn: "Diane's Diner", cutoff: 880, tempoMs: 4300, texType: 'bandpass', texFreq: 380, texGain: 0.040, chords: [[174.61, 220.00, 261.63, 329.63],[146.83, 220.00, 261.63, 329.63],[116.54, 174.61, 220.00, 293.66],[130.81, 196.00, 220.00, 261.63]], scale: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00] };
+        const S = (moodPt, moodEn, file) => ({ moodPt, moodEn, src: './assets/ambient/' + file + AMB_VER });
+
         if (CH_NUM === 1) return [
-          sStorm,
-          Object.assign({}, sQuiet, { moodPt: 'Banheiro & cuidado', moodEn: 'Quiet care' }),
-          Object.assign({}, sWarm,  { moodPt: 'Chá após a meia-noite', moodEn: 'Tea past midnight' }),
-          Object.assign({}, sQuiet, { moodPt: 'Quarto de hóspedes', moodEn: 'Guest bedroom' })
+          S('Tempestade de primavera',    'Spring storm',          'storm.mp3'),
+          S('Chuva na janela · banheiro', 'Rain on the window',    'rain_window.mp3'),
+          S('Chá & chuva na sala',        'Tea & rain indoors',    'rain_tea.mp3'),
+          S('Chuva leve · quarto',        'Soft rain · bedroom',   'rain_window.mp3')
         ];
         if (CH_NUM === 2) return [
-          sFarm,
-          Object.assign({}, sFarm,  { moodPt: 'Galinheiro & Audrey', moodEn: 'Chicken coop' }),
-          Object.assign({}, sRoad,  { moodPt: 'Pomar & estufa', moodEn: 'Orchard & greenhouse' }),
-          Object.assign({}, sWarm,  { moodPt: 'Almoço & despedida', moodEn: 'Lunch & goodbye' })
+          S('Manhã na cozinha',           'Morning kitchen',       'rain_tea.mp3'),
+          S('Galinheiro & quintal',       'Chicken coop & yard',   'farm_morning.mp3'),
+          S('Pomar & estufa',             'Orchard & greenhouse',  'greenhouse.mp3'),
+          S('Tarde na fazenda',           'Afternoon on the farm', 'farm_morning.mp3')
         ];
         if (CH_NUM === 3) return [
-          Object.assign({}, sFarm,  { moodPt: 'Fim de tarde na fazenda', moodEn: 'Late afternoon' }),
-          Object.assign({}, sWarm,  { moodPt: 'Cozinha', moodEn: 'Kitchen' }),
-          Object.assign({}, sWarm,  { moodPt: 'Espaguete & conversa', moodEn: 'Dinner together' }),
-          Object.assign({}, sQuiet, { moodPt: 'Bancada & cuidado', moodEn: 'Countertop care' }),
-          Object.assign({}, sRoad,  { moodPt: 'Lucille & cidade', moodEn: 'Lucille & town' }),
-          sDusk
+          S('Fim de tarde na fazenda',    'Late afternoon',        'farm_morning.mp3'),
+          S('Entardecer na varanda',      'Dusk on the porch',     'night_crickets.mp3'),
+          S('Cozinha & jantar',           'Kitchen & dinner',      'rain_tea.mp3'),
+          S('Noite na cozinha',           'Quiet night kitchen',   'night_crickets.mp3'),
+          S('Estrada em Lucille',         'Driving Lucille',       'road_truck.mp3'),
+          S('Varanda & vaga-lumes',       'Porch & fireflies',     'night_crickets.mp3')
         ];
         if (CH_NUM === 4) return [
-          Object.assign({}, sQuiet, { moodPt: 'Ligação na cozinha', moodEn: 'Phone call' }),
-          Object.assign({}, sRoad,  { moodPt: 'Pomar & lenha', moodEn: 'Orchard & firewood' }),
-          Object.assign({}, sFarm,  { moodPt: 'Tarde com Akilah', moodEn: 'Afternoon outside' }),
-          Object.assign({}, sQuiet, { moodPt: 'Clínica da Dra. Williams', moodEn: "Dr. Williams's clinic" }),
-          sDiner,
-          Object.assign({}, sDusk,  { moodPt: 'Acordo na mesa', moodEn: 'Deal across the table' })
+          S('Manhã silenciosa · cozinha', 'Quiet morning kitchen', 'rain_tea.mp3'),
+          S('Pomar & lenha',              'Orchard & firewood',    'farm_morning.mp3'),
+          S('Tarde ao ar livre',          'Afternoon outside',     'farm_morning.mp3'),
+          S('Clínica · chuva fina',       'Clinic · light rain',   'rain_window.mp3'),
+          S('Lanchonete da Diane',        "Diane's Diner",         'diner.mp3'),
+          S('Fim de tarde na cabine',     'Late diner booth',      'diner.mp3')
         ];
-        return (CH_NUM === 6) ? [
-        {
-          moodPt: 'Nova York · fim de tarde',
-          moodEn: 'New York · late afternoon',
-          cutoff: 920,
-          tempoMs: 4200,
-          texType: 'bandpass', texFreq: 980, texGain: 0.032,
-          chords: [
-            [146.83, 220.00, 261.63, 329.63],
-            [116.54, 174.61, 220.00, 293.66],
-            [98.00,  146.83, 196.00, 233.08],
-            [110.00, 164.81, 196.00, 293.66]
-          ],
-          scale: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00]
-        },
-        {
-          moodPt: 'Campo de madressilva',
-          moodEn: 'Honeysuckle meadow',
-          cutoff: 1350,
-          tempoMs: 3900,
-          texType: 'bandpass', texFreq: 780, texGain: 0.038,
-          chords: [
-            [196.00, 246.94, 293.66, 369.99],
-            [164.81, 246.94, 293.66, 369.99],
-            [130.81, 196.00, 246.94, 329.63],
-            [146.83, 220.00, 246.94, 293.66]
-          ],
-          scale: [493.88, 587.33, 659.25, 739.99, 880.00, 987.77]
-        },
-        {
-          moodPt: 'Feira de verão · vaga-lumes',
-          moodEn: 'Summer fair · fireflies',
-          cutoff: 1180,
-          tempoMs: 4100,
-          texType: 'bandpass', texFreq: 560, texGain: 0.028,
-          chords: [
-            [220.00, 277.18, 329.63, 415.30],
-            [185.00, 220.00, 277.18, 329.63],
-            [146.83, 220.00, 277.18, 369.99],
-            [164.81, 246.94, 277.18, 329.63]
-          ],
-          scale: [554.37, 659.25, 739.99, 830.61, 987.77, 1108.73]
-        },
-        {
-          moodPt: 'Ligação na madrugada',
-          moodEn: 'Late-night phone call',
-          cutoff: 680,
-          tempoMs: 4600,
-          texType: 'lowpass', texFreq: 360, texGain: 0.042,
-          chords: [
-            [174.61, 207.65, 261.63, 311.13],
-            [138.59, 207.65, 261.63, 349.23],
-            [116.54, 174.61, 207.65, 277.18],
-            [130.81, 196.00, 233.08, 349.23]
-          ],
-          scale: [415.30, 466.16, 523.25, 622.25, 698.46, 783.99]
-        },
-        {
-          moodPt: 'Escola & Lucille · calma',
-          moodEn: 'School & Lucille · calm',
-          cutoff: 1280,
-          tempoMs: 4000,
-          texType: 'bandpass', texFreq: 640, texGain: 0.030,
-          chords: [
-            [130.81, 196.00, 246.94, 293.66],
-            [110.00, 164.81, 196.00, 246.94],
-            [174.61, 220.00, 261.63, 329.63],
-            [196.00, 246.94, 293.66, 329.63]
-          ],
-          scale: [493.88, 523.25, 587.33, 659.25, 783.99, 987.77]
-        }
-      ] : [
-        {
-          moodPt: 'Lanchonete da Diane',
-          moodEn: "Diane's Diner · dusk",
-          cutoff: 880,
-          tempoMs: 4300,
-          texType: 'bandpass', texFreq: 380, texGain: 0.040,
-          chords: [
-            [174.61, 220.00, 261.63, 329.63],
-            [146.83, 220.00, 261.63, 329.63],
-            [116.54, 174.61, 220.00, 293.66],
-            [130.81, 196.00, 220.00, 261.63]
-          ],
-          scale: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00]
-        },
-        {
-          moodPt: 'Estrada & estufa',
-          moodEn: 'Road & greenhouse',
-          cutoff: 1120,
-          tempoMs: 4000,
-          texType: 'bandpass', texFreq: 620, texGain: 0.036,
-          chords: [
-            [164.81, 246.94, 293.66, 369.99],
-            [130.81, 196.00, 246.94, 329.63],
-            [196.00, 246.94, 293.66, 369.99],
-            [146.83, 220.00, 293.66, 329.63]
-          ],
-          scale: [493.88, 587.33, 659.25, 739.99, 880.00, 987.77]
-        },
-        {
-          moodPt: 'Chuva em Nova York',
-          moodEn: 'New York rain',
-          cutoff: 760,
-          tempoMs: 4500,
-          texType: 'bandpass', texFreq: 1150, texGain: 0.034,
-          chords: [
-            [130.81, 155.56, 196.00, 233.08],
-            [103.83, 155.56, 196.00, 261.63],
-            [174.61, 207.65, 261.63, 311.13],
-            [196.00, 233.08, 261.63, 349.23]
-          ],
-          scale: [392.00, 466.16, 523.25, 587.33, 622.25, 783.99]
-        },
-        {
-          moodPt: 'Corredor à meia-noite',
-          moodEn: 'Midnight hallway',
-          cutoff: 640,
-          tempoMs: 4800,
-          texType: 'lowpass', texFreq: 320, texGain: 0.038,
-          chords: [
-            [110.00, 164.81, 196.00, 246.94],
-            [174.61, 220.00, 261.63, 329.63],
-            [146.83, 220.00, 261.63, 349.23],
-            [164.81, 196.00, 246.94, 329.63]
-          ],
-          scale: [392.00, 440.00, 493.88, 523.25, 659.25, 783.99]
-        },
-        {
-          moodPt: 'Cozinha na madrugada',
-          moodEn: 'Kitchen before dawn',
-          cutoff: 980,
-          tempoMs: 4300,
-          texType: 'lowpass', texFreq: 440, texGain: 0.032,
-          chords: [
-            [146.83, 220.00, 277.18, 329.63],
-            [123.47, 185.00, 220.00, 293.66],
-            [196.00, 246.94, 293.66, 369.99],
-            [220.00, 277.18, 329.63, 369.99]
-          ],
-          scale: [440.00, 493.88, 554.37, 659.25, 739.99, 880.00]
-        }
-      ];
+        if (CH_NUM === 6) return [
+          S('Nova York · chuva fina',     'New York · light rain', 'rain_window.mp3'),
+          S('Campo de madressilva',       'Honeysuckle meadow',    'farm_morning.mp3'),
+          S('Feira de verão · vaga-lumes','Summer fair · dusk',    'fair_dusk.mp3'),
+          S('Madrugada em Nova Jersey',   'Late night · NJ',       'rain_window.mp3'),
+          S('Estrada em Lucille · sol',   'Lucille · afternoon',   'road_truck.mp3')
+        ];
+        return [
+          S('Lanchonete da Diane',        "Diane's Diner",         'diner.mp3'),
+          S('Estrada & estufa',           'Road & greenhouse',     'greenhouse.mp3'),
+          S('Chuva em Nova York',         'New York rain',         'storm.mp3'),
+          S('Madrugada na fazenda',       'Midnight farmhouse',    'night_crickets.mp3'),
+          S('Cozinha na madrugada',       'Kitchen before dawn',   'rain_tea.mp3')
+        ];
       })();
 
-      let ambCtx = null;
-      let ambMaster = null;
-      let ambFilter = null;
-      let ambTexFilter = null;
-      let ambTexGain = null;
-      let ambTexSrc = null;
-      let ambPadGroup = null;
-      let ambChordTimer = null;
-      let ambPluckTimer = null;
+      const ambDecks = [new Audio(), new Audio()];
+      ambDecks.forEach(a => { a.loop = true; a.preload = 'none'; a.volume = 0; });
+      let ambActiveSlot = 0;
+      let ambCurrentSrc = '';
+      let ambFadeRaf = null;
       let ambOn = false;
       let ambActIdx = 0;
-      let ambChordIdx = 0;
+      let ambDucked = false;
       let ambVol = (() => {
         try {
           const raw = localStorage.getItem(AMB_VOL_KEY);
@@ -5539,183 +5402,30 @@
         return (typeof curLang !== 'undefined' && curLang === 'en') ? sc.moodEn : sc.moodPt;
       }
 
-      function createPinkNoiseBuffer(ctx) {
-        const len = ctx.sampleRate * 3;
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + w * 0.0555179;
-          b1 = 0.99332 * b1 + w * 0.0750759;
-          b2 = 0.96900 * b2 + w * 0.1538520;
-          b3 = 0.86650 * b3 + w * 0.3104856;
-          b4 = 0.55000 * b4 + w * 0.5329522;
-          b5 = -0.7616 * b5 - w * 0.0168980;
-          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.22;
-          b6 = w * 0.115926;
-        }
-        return buf;
+      function ambTargetVol() {
+        const scale = ambDucked ? 0.22 : 1.0;
+        return Math.max(0, Math.min(1, (ambVol / 100) * 0.85 * scale));
       }
 
-      function initAmbientGraph() {
-        if (ambCtx) return true;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return false;
-        ambCtx = new AC();
-        const ambComp = ambCtx.createDynamicsCompressor();
-        ambComp.threshold.value = -14;
-        ambComp.knee.value = 18;
-        ambComp.ratio.value = 3;
-        ambComp.attack.value = 0.02;
-        ambComp.release.value = 0.25;
-        ambComp.connect(ambCtx.destination);
-
-        ambMaster = ambCtx.createGain();
-        ambMaster.gain.value = 0.0001;
-        ambMaster.connect(ambComp);
-
-        ambFilter = ambCtx.createBiquadFilter();
-        ambFilter.type = 'lowpass';
-        ambFilter.frequency.value = Math.max(AMBIENT_SCENES[ambActIdx].cutoff, 950);
-        ambFilter.Q.value = 0.7;
-        ambFilter.connect(ambMaster);
-
-        // Reverb/delay estéreo suave (sem precisar de arquivo de IR)
-        const delayL = ambCtx.createDelay(1.0);
-        const delayR = ambCtx.createDelay(1.0);
-        delayL.delayTime.value = 0.34;
-        delayR.delayTime.value = 0.49;
-        const dampL = ambCtx.createBiquadFilter();
-        const dampR = ambCtx.createBiquadFilter();
-        dampL.type = 'lowpass'; dampR.type = 'lowpass';
-        dampL.frequency.value = 1200; dampR.frequency.value = 1200;
-        const fbL = ambCtx.createGain(); const fbR = ambCtx.createGain();
-        fbL.gain.value = 0.32; fbR.gain.value = 0.32;
-        const wet = ambCtx.createGain(); wet.gain.value = 0.34;
-
-        ambFilter.connect(delayL);
-        delayL.connect(dampL); dampL.connect(fbL); fbL.connect(delayR);
-        delayR.connect(dampR); dampR.connect(fbR); fbR.connect(delayL);
-        dampL.connect(wet); dampR.connect(wet);
-        wet.connect(ambMaster);
-
-        // Textura orgânica contínua (ruído rosa filtrado)
-        ambTexSrc = ambCtx.createBufferSource();
-        ambTexSrc.buffer = createPinkNoiseBuffer(ambCtx);
-        ambTexSrc.loop = true;
-        ambTexFilter = ambCtx.createBiquadFilter();
-        ambTexGain = ambCtx.createGain();
-        ambTexGain.gain.value = 0.0001;
-        ambTexSrc.connect(ambTexFilter);
-        ambTexFilter.connect(ambTexGain);
-        ambTexGain.connect(ambMaster);
-        ambTexSrc.start();
-
-        return true;
-      }
-
-      function applyAmbientSceneParams() {
-        if (!ambCtx || !ambFilter || !ambTexFilter || !ambTexGain) return;
-        const sc = AMBIENT_SCENES[ambActIdx];
-        const now = ambCtx.currentTime;
-        ambFilter.frequency.setTargetAtTime(Math.max(sc.cutoff, 950), now, 1.1);
-        ambTexFilter.type = sc.texType;
-        ambTexFilter.frequency.setTargetAtTime(sc.texFreq, now, 1.1);
-        ambTexFilter.Q.setTargetAtTime(sc.texType === 'bandpass' ? 0.65 : 0.7, now, 1.0);
-        ambTexGain.gain.setTargetAtTime(ambOn ? Math.min(0.18, sc.texGain * 3.2) : 0.0001, now, 0.8);
-      }
-
-      function stopPadGroup(grp, fadeSec) {
-        if (!grp || !ambCtx) return;
-        const now = ambCtx.currentTime;
-        try {
-          grp.gain.gain.cancelScheduledValues(now);
-          grp.gain.gain.setTargetAtTime(0.0001, now, Math.max(0.25, fadeSec * 0.35));
-          const stopAt = now + fadeSec + 0.6;
-          grp.oscs.forEach(o => { try { o.stop(stopAt); } catch (e) {} });
-        } catch (e) {}
-      }
-
-      function triggerAmbientChord(fastAttack) {
-        if (!ambOn || !ambCtx) return;
-        const sc = AMBIENT_SCENES[ambActIdx];
-        const freqs = sc.chords[ambChordIdx % sc.chords.length];
-        ambChordIdx++;
-
-        const prev = ambPadGroup;
-        if (prev) stopPadGroup(prev, 2.2);
-
-        const now = ambCtx.currentTime;
-        const grpGain = ambCtx.createGain();
-        grpGain.gain.setValueAtTime(0.0001, now);
-        grpGain.gain.setTargetAtTime(0.28, now, fastAttack ? 0.45 : 1.2);
-        grpGain.connect(ambFilter);
-
-        const oscs = [];
-        freqs.forEach((f, idx) => {
-          const o1 = ambCtx.createOscillator();
-          o1.type = idx === 0 ? 'triangle' : 'sine';
-          o1.frequency.setValueAtTime(f, now);
-          o1.detune.value = (idx % 2 === 0 ? -4 : 4);
-          o1.connect(grpGain);
-          o1.start(now);
-          oscs.push(o1);
-
-          const o2 = ambCtx.createOscillator();
-          o2.type = 'triangle';
-          o2.frequency.setValueAtTime(f * (idx === 0 ? 0.5 : 1), now);
-          o2.detune.value = (idx % 2 === 0 ? 3 : -3);
-          const subG = ambCtx.createGain();
-          subG.gain.value = idx === 0 ? 0.32 : 0.14;
-          o2.connect(subG); subG.connect(grpGain);
-          o2.start(now);
-          oscs.push(o2);
-        });
-        ambPadGroup = { gain: grpGain, oscs };
-
-        clearTimeout(ambChordTimer);
-        ambChordTimer = setTimeout(triggerAmbientChord, sc.tempoMs * 2);
-      }
-
-      function playAmbientNote() {
-        if (!ambOn || !ambCtx) return;
-        const sc = AMBIENT_SCENES[ambActIdx];
-        const now = ambCtx.currentTime;
-        const note = sc.scale[Math.floor(Math.random() * sc.scale.length)];
-        const env = ambCtx.createGain();
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(0.24, now + 0.035);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-        const lp = ambCtx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(1850, now);
-        lp.frequency.exponentialRampToValueAtTime(520, now + 2.2);
-
-        const o = ambCtx.createOscillator();
-        o.type = 'triangle';
-        o.frequency.value = note;
-        o.connect(lp); lp.connect(env); env.connect(ambFilter);
-        o.start(now); o.stop(now + 2.8);
-
-        const h = ambCtx.createOscillator();
-        h.type = 'sine';
-        h.frequency.value = note * 2;
-        const hg = ambCtx.createGain();
-        hg.gain.value = 0.22;
-        h.connect(hg); hg.connect(lp);
-        h.start(now); h.stop(now + 1.8);
-      }
-
-      function scheduleAmbientPluck() {
-        if (!ambOn || !ambCtx) return;
-        const delay = 1100 + Math.random() * 1300;
-        clearTimeout(ambPluckTimer);
-        ambPluckTimer = setTimeout(() => {
-          if (!ambOn || !ambCtx) return;
-          if (Math.random() > 0.18) playAmbientNote();
-          scheduleAmbientPluck();
-        }, delay);
+      function fadeAmbVolumes(toActiveVol, toOtherVol, durationMs, stopOther) {
+        cancelAnimationFrame(ambFadeRaf);
+        const curA = ambDecks[ambActiveSlot];
+        const othA = ambDecks[1 - ambActiveSlot];
+        const startA = curA.volume;
+        const startO = othA.volume;
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / Math.max(120, durationMs));
+          const ease = p * (2 - p);
+          curA.volume = Math.max(0, Math.min(1, startA + (toActiveVol - startA) * ease));
+          othA.volume = Math.max(0, Math.min(1, startO + (toOtherVol - startO) * ease));
+          if (p < 1) {
+            ambFadeRaf = requestAnimationFrame(step);
+          } else if (stopOther) {
+            try { othA.pause(); } catch (e) {}
+          }
+        };
+        ambFadeRaf = requestAnimationFrame(step);
       }
 
       function updateAmbientPill(miniVisible) {
@@ -5730,17 +5440,17 @@
         if (ambTopBtn) {
           ambTopBtn.classList.toggle('ambient-on', ambOn);
           ambTopBtn.setAttribute('aria-pressed', String(ambOn));
-          ambTopBtn.setAttribute('aria-label', isEn ? 'Ambient score' : 'Som ambiente');
+          ambTopBtn.setAttribute('aria-label', isEn ? 'Ambient sound' : 'Som ambiente');
         }
         if (ambTopLbl) ambTopLbl.textContent = isEn ? 'Ambient' : 'Ambiente';
-        if (ambSetLbl) ambSetLbl.textContent = isEn ? 'Ambient Score' : 'Som Ambiente';
+        if (ambSetLbl) ambSetLbl.textContent = isEn ? 'Ambient Sound' : 'Som Ambiente';
         const mixAmbBtn = document.getElementById('mix-ambient-btn');
         const mixAmbLbl = document.getElementById('mix-amb-label');
         if (mixAmbBtn) {
           mixAmbBtn.classList.toggle('ambient-on', ambOn);
           mixAmbBtn.setAttribute('aria-pressed', String(ambOn));
         }
-        if (mixAmbLbl) mixAmbLbl.textContent = isEn ? 'Ambient Score' : 'Som Ambiente';
+        if (mixAmbLbl) mixAmbLbl.textContent = isEn ? 'Ambient Sound' : 'Som Ambiente';
         if (ambSetBtn) {
           ambSetBtn.classList.toggle('ambient-on', ambOn);
           ambSetBtn.setAttribute('aria-pressed', String(ambOn));
@@ -5750,22 +5460,33 @@
         updateAmbientPill(miniPlayer && miniPlayer.classList.contains('visible'));
       }
 
-      async function startAmbient() {
-        if (!initAmbientGraph()) {
-          showToast(curLang === 'en' ? 'Audio unavailable in this browser' : 'Áudio indisponível neste navegador');
-          return;
+      function playSceneOnNextDeck(src, fadeMs) {
+        const nextSlot = 1 - ambActiveSlot;
+        const nextA = ambDecks[nextSlot];
+        nextA.src = src;
+        nextA.currentTime = 0;
+        nextA.volume = 0;
+        const p = nextA.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            ambActiveSlot = nextSlot;
+            ambCurrentSrc = src;
+            fadeAmbVolumes(ambTargetVol(), 0, fadeMs, true);
+          }).catch(() => {
+            if (!ambCurrentSrc) {
+              ambOn = false;
+              syncAmbientUI();
+              showToast(curLang === 'en' ? 'Tap again to allow audio' : 'Toque novamente para liberar o áudio');
+            }
+          });
+        } else {
+          ambActiveSlot = nextSlot;
+          ambCurrentSrc = src;
+          fadeAmbVolumes(ambTargetVol(), 0, fadeMs, true);
         }
-        // Destrava o AudioContext de forma síncrona dentro do clique (iOS/Chrome)
-        let resumePromise = Promise.resolve();
-        try {
-          const ping = ambCtx.createBufferSource();
-          ping.buffer = ambCtx.createBuffer(1, 1, ambCtx.sampleRate);
-          ping.connect(ambCtx.destination);
-          ping.start(0);
-          if (ambCtx.state === 'suspended') resumePromise = ambCtx.resume();
-        } catch (e) {}
+      }
 
-        // Pausa a Mixtape '96 para os dois sons nunca se atropelarem
+      function startAmbient() {
         try {
           if (typeof mode !== 'undefined' && mode === 'yt' && ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
             ytPlayer.pauseVideo();
@@ -5773,59 +5494,45 @@
           if (typeof audio !== 'undefined' && audio && !audio.paused) audio.pause();
         } catch (e) {}
 
-        try { await resumePromise; } catch (e) {}
-        if (ambCtx.state !== 'running') {
-          showToast(curLang === 'en' ? 'Tap again to allow audio' : 'Toque novamente para liberar o áudio');
-          return;
-        }
-
-        ambOn = true;
         if (ambVol <= 0) {
           ambVol = 75;
           if (ambVolEl) ambVolEl.value = '75';
           if (ambVolVal) ambVolVal.textContent = '75%';
           try { localStorage.setItem(AMB_VOL_KEY, '75'); } catch (e) {}
         }
-        const now = ambCtx.currentTime;
-        const targetGain = Math.max(0.0001, (ambVol / 100) * 0.90);
-        ambMaster.gain.cancelScheduledValues(now);
-        ambMaster.gain.setTargetAtTime(targetGain, now, 0.25);
-        applyAmbientSceneParams();
-        triggerAmbientChord(true);
-        setTimeout(() => { if (ambOn) playAmbientNote(); }, 180);
-        scheduleAmbientPluck();
+        ambOn = true;
+        const sc = AMBIENT_SCENES[ambActIdx];
+        playSceneOnNextDeck(sc.src, 650);
         syncAmbientUI();
-        showToast('♪ ' + getSceneMood(ambActIdx));
+        showToast('☁ ' + getSceneMood(ambActIdx));
       }
 
       function stopAmbient(silent) {
-        if (!ambOn && !ambPadGroup) return;
+        if (!ambOn && ambDecks.every(a => a.paused)) return;
         ambOn = false;
-        clearTimeout(ambChordTimer);
-        clearTimeout(ambPluckTimer);
-        if (ambCtx && ambMaster) {
-          const now = ambCtx.currentTime;
-          ambMaster.gain.cancelScheduledValues(now);
-          ambMaster.gain.setTargetAtTime(0.0001, now, 0.45);
-        }
-        if (ambCtx && ambTexGain) {
-          ambTexGain.gain.setTargetAtTime(0.0001, ambCtx.currentTime, 0.45);
-        }
-        if (ambPadGroup) {
-          stopPadGroup(ambPadGroup, 1.4);
-          ambPadGroup = null;
-        }
+        ambCurrentSrc = '';
+        cancelAnimationFrame(ambFadeRaf);
+        const start0 = ambDecks[0].volume;
+        const start1 = ambDecks[1].volume;
+        const t0 = performance.now();
+        const fadeOut = (now) => {
+          const p = Math.min(1, (now - t0) / 550);
+          ambDecks[0].volume = Math.max(0, start0 * (1 - p));
+          ambDecks[1].volume = Math.max(0, start1 * (1 - p));
+          if (p < 1) {
+            ambFadeRaf = requestAnimationFrame(fadeOut);
+          } else {
+            ambDecks.forEach(a => { try { a.pause(); } catch (e) {} });
+          }
+        };
+        ambFadeRaf = requestAnimationFrame(fadeOut);
         syncAmbientUI();
-        if (!silent) showToast(curLang === 'en' ? 'Ambient score off' : 'Som ambiente desligado');
+        if (!silent) showToast(curLang === 'en' ? 'Ambient sound off' : 'Som ambiente desligado');
       }
 
-      let ambDucked = false;
       function duckAmbient(on) {
         ambDucked = Boolean(on);
-        if (ambOn && ambCtx && ambMaster) {
-          const scale = ambDucked ? 0.18 : 1.0;
-          ambMaster.gain.setTargetAtTime(Math.max(0.0001, (ambVol / 100) * 0.90 * scale), ambCtx.currentTime, 0.22);
-        }
+        if (ambOn) fadeAmbVolumes(ambTargetVol(), 0, 260, true);
       }
 
       function toggleAmbient() {
@@ -5837,11 +5544,12 @@
         const clamped = Math.max(0, Math.min(AMBIENT_SCENES.length - 1, idx));
         if (clamped === ambActIdx) return;
         ambActIdx = clamped;
-        ambChordIdx = 0;
-        if (ambOn && ambCtx) {
-          applyAmbientSceneParams();
-          triggerAmbientChord();
-          showToast('♪ ' + getSceneMood(ambActIdx));
+        const sc = AMBIENT_SCENES[ambActIdx];
+        if (ambOn) {
+          if (sc.src !== ambCurrentSrc) {
+            playSceneOnNextDeck(sc.src, 1800);
+          }
+          showToast('☁ ' + getSceneMood(ambActIdx));
         }
         syncAmbientUI();
       }
@@ -5854,17 +5562,13 @@
           ambVol = Number(ambVolEl.value);
           if (ambVolVal) ambVolVal.textContent = ambVol + '%';
           try { localStorage.setItem(AMB_VOL_KEY, String(ambVol)); } catch (e) {}
-          if (ambOn && ambCtx && ambMaster) {
-            const scale = ambDucked ? 0.18 : 1.0;
-            ambMaster.gain.setTargetAtTime(Math.max(0.0001, (ambVol / 100) * 0.90 * scale), ambCtx.currentTime, 0.12);
-          }
+          if (ambOn) fadeAmbVolumes(ambTargetVol(), 0, 120, false);
         });
       }
       document.querySelectorAll('[data-toggle-lang], [data-set-lang]').forEach(btn => {
         btn.addEventListener('click', () => setTimeout(syncAmbientUI, 0));
       });
       syncAmbientUI();
-
       /* ---------- Scrubber rápido por porcentagem (segurar e deslizar / tocar no %) ---------- */
       const scrubHud      = document.getElementById('scrub-hud');
       const scrubBackdrop = document.getElementById('scrub-backdrop');

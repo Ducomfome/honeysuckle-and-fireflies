@@ -9,9 +9,18 @@ const PARA_RE = /^p-\d{1,4}$/;
 
 const TTS_MODEL = 'eleven_v4';
 const TTS_FORMAT = 'mp3_44100_128';
-const VOICE_SETTINGS = {
-  stability: 0.0,
-  similarity_boost: 0.86
+const VOICE_PROFILES = {
+  lottie:    { stability: 0.35, similarity_boost: 0.88 },
+  natalie:   { stability: 0.42, similarity_boost: 0.90 },
+  taissa:    { stability: 0.50, similarity_boost: 0.88 },
+  van:       { stability: 0.34, similarity_boost: 0.88 },
+  shauna:    { stability: 0.48, similarity_boost: 0.90 },
+  jackie:    { stability: 0.30, similarity_boost: 0.88 },
+  misty:     { stability: 0.25, similarity_boost: 0.88 },
+  travis:    { stability: 0.55, similarity_boost: 0.90 },
+  akilah:    { stability: 0.38, similarity_boost: 0.88 },
+  mari:      { stability: 0.32, similarity_boost: 0.88 },
+  laura_lee: { stability: 0.40, similarity_boost: 0.88 }
 };
 
 function jsonResp(data, status = 200) {
@@ -48,15 +57,17 @@ export async function GET(request) {
 
   const voiceId = VOICE_IDS[entry.s];
   const spokenText = (lang === 'en' ? entry.en : entry.pt || '').trim();
+  const prevContext = (lang === 'en' ? entry.ce : entry.cp || '').trim();
+  const voiceSettings = VOICE_PROFILES[entry.s] || { stability: 0.40, similarity_boost: 0.88 };
   if (!voiceId || !spokenText) {
     return jsonResp({ ok: false, error: 'Voice or text unavailable' }, 404);
   }
 
   const hash8 = createHash('sha256')
-    .update(`${voiceId}|${TTS_MODEL}|${lang}|${spokenText}`)
+    .update(`${voiceId}|${TTS_MODEL}|v3|${voiceSettings.stability}|${lang}|${spokenText}|${prevContext}`)
     .digest('hex')
     .slice(0, 8);
-  const pathname = `voices/v2/ch-${ch}/${p}-${lang}-${entry.s}-${hash8}.mp3`;
+  const pathname = `voices/v3/ch-${ch}/${p}-${lang}-${entry.s}-${hash8}.mp3`;
 
   // 1) Serve from permanent Vercel Blob cache (0 ElevenLabs credits spent)
   try {
@@ -98,7 +109,8 @@ export async function GET(request) {
         text: spokenText,
         model_id: TTS_MODEL,
         language_code: lang,
-        voice_settings: VOICE_SETTINGS
+        voice_settings: voiceSettings,
+        ...(prevContext ? { previous_text: prevContext } : {})
       })
     });
 
